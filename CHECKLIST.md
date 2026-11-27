@@ -9,58 +9,62 @@ Screen-level checklist: `docs/SCREEN_INVENTORY.md`.
 - [x] Screen inventory and design gaps (`docs/SCREEN_INVENTORY.md`)
 - [x] Python 3.12 environment, dependencies locked (`backend/uv.lock`)
 
-## Phase 01 — Backend
-- [ ] Architecture + ER diagram + table specification docs
-- [ ] Core: config, database, security, errors, logging, permissions
-- [ ] Authentication: register, login, OTP, password reset, JWT rotation, sessions, 2FA, rate limit
-- [ ] Users, roles, permissions (RBAC), suspension
-- [ ] Customers: profile, addresses, preferences, favorites
-- [ ] Tailors & workshops: registration, verification, services, hours, holidays, capacity, portfolio
-- [ ] Riders: profile, vehicle, documents, availability, location
-- [ ] Services & garment catalog, pricing
-- [ ] Files: upload validation, private storage, signed URLs
-- [ ] Measurements: profiles, versions, approval, validation
-- [ ] AI measurement engine (pose adapter, geometry, calibration, validation)
-- [ ] Orders: quote, create, status machine, cancel, history
-- [ ] Assignment engine (tailor + rider, weights, override)
-- [ ] Production stages, WIP photos, quality checklist
-- [ ] Fittings and revisions
-- [ ] Pickup & delivery: QR, OTP, failure, reschedule, tracking
-- [ ] Deadlines & SLA, extensions, escalation
-- [ ] Payments, webhooks, idempotency, refunds
-- [ ] Commissions, wallet ledger, payouts, withdrawals
-- [ ] Notifications: templates, preferences, channels, campaigns, retries
-- [ ] Messaging (chat) + WebSockets
-- [ ] Reviews and ratings
-- [ ] Support tickets and FAQ
-- [ ] AI design consultation
-- [ ] Virtual try-on jobs
-- [ ] Analytics and reports (CSV / XLSX / PDF)
-- [ ] Admin: platform settings, audit logs, sessions, API keys, webhooks, health, backups, search
-- [ ] Background workers (Celery) and scheduler
-- [ ] Alembic migrations verified on PostgreSQL (upgrade + downgrade)
-- [ ] Seed script
-- [ ] Unit + integration + end-to-end tests pass
-- [ ] API documentation (OpenAPI export)
-- [ ] Backend handoff report
+## Phase 01 — Backend (verified 2026-11-28: 72 tests pass, 85% coverage, live server check)
+- [x] Architecture + ER diagram + table specification docs
+- [x] Core: config, database, security, errors, logging, permissions
+- [x] Authentication: register, login, OTP, password reset, JWT rotation, sessions, 2FA, rate limit
+- [~] Google sign-in (implemented; needs OAuth client IDs, not tested)
+- [x] Users, roles, permissions (RBAC), suspension, deactivation, deletion, data export
+- [x] Customers: profile, addresses, preferences, favorites, saved designs
+- [x] Tailors & workshops: registration, verification, services, hours, holidays, capacity, portfolio
+- [x] Riders: profile, vehicle, documents, availability, location
+- [x] Services & garment catalog, pricing, coupons
+- [x] Files: upload validation, private storage, signed URLs
+- [~] S3-compatible storage (adapter written; only local storage tested)
+- [x] Measurements: profiles, versions, approval, validation
+- [~] AI measurement engine (tested with synthetic poses; real MediaPipe model not downloaded / not calibrated)
+- [x] Orders: quote, create, status machine, cancel, history, receipt PDF
+- [x] Assignment engine (tailor + rider, weights, override)
+- [x] Production stages, WIP photos, quality checklist
+- [x] Fittings and revisions
+- [x] Pickup & delivery: QR, OTP, failure, reschedule, tracking
+- [x] Deadlines & SLA, extensions, escalation
+- [~] Payments: flow, webhooks, idempotency, refunds tested with mock gateway; real gateway adapters pending
+- [x] Commissions, wallet ledger, withdrawals / payouts
+- [~] Notifications: templates, preferences, campaigns, retries (console providers; Twilio/SMTP/FCM untested)
+- [x] Messaging (chat) + WebSockets
+- [x] Reviews and ratings
+- [x] Support tickets and FAQ
+- [~] AI design consultation (mock tested; real LLM untested; design image generation not implemented)
+- [~] Virtual try-on jobs (mock tested; real provider untested)
+- [x] Analytics and reports (CSV / XLSX / PDF)
+- [x] Admin: platform settings, audit logs, sessions, API keys, webhooks, health, backups, search
+- [~] Partner API keys (issued and stored; no partner endpoint accepts them yet)
+- [~] Background workers (jobs run and tested in-process; Celery + Redis not run)
+- [x] Alembic migrations verified on PostgreSQL (upgrade + downgrade)
+- [x] Seed script and demo data
+- [x] Unit + integration + end-to-end tests pass
+- [x] API documentation (OpenAPI export)
+- [x] Backend handoff report (`docs/DEVELOPMENT_PROGRESS.md`)
 
 ## Phase 02 — Admin Dashboard (Flutter Web, 140 screens)
-- [ ] Project, design system package, API client, routing, auth guard
-- [ ] 001–010 Auth & access
-- [ ] 011–020 Customers
-- [ ] 021–030 Tailors
-- [ ] 031–040 Riders
-- [ ] 041–050 Orders
-- [ ] 051–060 Assignment
-- [ ] 061–070 Operations
-- [ ] 071–080 Deadlines & SLA
-- [ ] 081–090 Reports
-- [ ] 091–100 AI monitoring
-- [ ] 101–110 Platform settings
-- [ ] 111–120 Notifications
-- [ ] 121–130 Security & system
-- [ ] 131–140 Profile & global
-- [ ] Responsive (desktop / tablet / mobile), tests, web build
+- [x] Project, design system package, API client, routing, auth guard
+- [~] 001–010 Auth & access (no Google button on login)
+- [x] 011–020 Customers
+- [x] 021–030 Tailors
+- [x] 031–040 Riders
+- [x] 041–050 Orders
+- [x] 051–060 Assignment
+- [~] 061–070 Operations (live maps have no street tiles)
+- [x] 071–080 Deadlines & SLA
+- [~] 081–090 Reports (browser file download not exercised)
+- [x] 091–100 AI monitoring
+- [x] 101–110 Platform settings
+- [x] 111–120 Notifications
+- [~] 121–130 Security & system (no restore button, no resource history)
+- [~] 131–140 Profile & global (English only, dark theme not reviewed)
+- [x] Responsive (desktop / tablet / mobile), realtime updates, tests, web build
+- [ ] Owner visual review of every screen against `design/Admin App UI/`
 
 ## Phase 03 — Customer App (150 screens)
 - [ ] Project, architecture, routing
@@ -96,7 +100,7 @@ Screen-level checklist: `docs/SCREEN_INVENTORY.md`.
 - [ ] Cross-app end-to-end workflow (order → delivery → settlement → review)
 - [ ] Failure paths: cancel, reassign, refund, reschedule
 - [ ] Docker Compose, CI workflows, deployment & backup docs
-- [ ] README, progress report, changelog
+- [~] README, progress report, changelog
 
 ## Waiting on the owner (credentials / approvals)
 - [ ] MediaPipe pose model file download (`backend/scripts/download_models.py`)

@@ -37,6 +37,21 @@ docs/             Documentation; SCREEN_INVENTORY.md lists all screens and desig
 - Responses: success `{"data": ...}` or `{"data": [...], "meta": {...}}`; errors `{"error": {"code","message","details"}}`.
 - Flutter: MVVM + clean architecture, Riverpod, GoRouter, Dio, Freezed. Widgets never call APIs.
 
+## Flutter commands (from `apps/<app>/`)
+
+```powershell
+dart run build_runner build
+```
+```powershell
+flutter analyze
+```
+```powershell
+flutter test
+```
+
+Live checks against a dev backend: see `apps/admin_dashboard/README.md`. `.claude/launch.json` serves the
+built admin dashboard on port 5000. Endpoint paths live only in each app's `domain/` layer.
+
 ## Design system rules
 
 - Tokens: `design/Assets/StitchLink_UI_Assets/design_system/design_tokens.json` (primary `#7A0D2C`, background `#FFF8F4`, Poppins, 4pt spacing).

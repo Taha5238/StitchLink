@@ -16,6 +16,12 @@ Numbers match the labels inside the design collages.
 | G7 | Customer alteration flow has two variants (Storyboard-1, Workflow-2) both numbered 59–68 | **Workflow Screens-2** (urgency + calendar, matches stitching flow) is primary |
 | G8 | Commission: tailor screens show flat 10%, admin 106 shows 15% / tiers | Configurable: percentage, fixed or tiered; seed = percentage 10% |
 | G9 | Fonts in collages are not named | Poppins per `design_tokens.json` |
+| G10 | Admin login shows "Continue with Google" | Not built: needs OAuth client IDs and an admin account-linking rule |
+| G11 | Admin live maps show street maps | No map provider/key chosen: positions and path are drawn on a plain grid |
+| G12 | Language screens list several languages | Only English exists; no translations supplied |
+| G13 | Admin 128 shows "Restore" | Restore is deliberately not exposed over HTTP (`scripts/restore_backup.py`) |
+| G14 | Admin 129 shows 24 h resource graphs | The API reports current values only; no metrics store |
+| G15 | Collages contain photographs (login mannequin, people) | No separate photo files used; brand panel and initials avatars instead |
 
 ## Customer App (150) — `design/Customer APP UI/`
 
@@ -437,170 +443,174 @@ Numbers match the labels inside the design collages.
 
 ## Admin Dashboard (140) — `design/Admin App UI/`
 
+`[x]` = built, wired to the API and opened against the live development backend at 1440 / 820 / 390 px.
+Pixel comparison with the collages was done by eye on a few screens only (login, dashboard, order list),
+so visual fidelity of the rest still needs owner review. `[~]` = partial, with the reason.
+
 ### Auth & access — *Authentication UI Showcase*
-- [ ] 001 Login
-- [ ] 002 Forgot Password
-- [ ] 003 OTP
-- [ ] 004 Reset Password
-- [ ] 005 2FA (authenticator / SMS)
-- [ ] 006 Profile Setup
-- [ ] 007 Profile Details
-- [ ] 008 Users & Roles
-- [ ] 009 Create Admin User
-- [ ] 010 Role Permissions
+- [~] 001 Login — no "Continue with Google" button for admins (G10)
+- [x] 002 Forgot Password
+- [x] 003 OTP
+- [x] 004 Reset Password
+- [x] 005 2FA (authenticator / SMS)
+- [x] 006 Profile Setup
+- [x] 007 Profile Details
+- [x] 008 Users & Roles
+- [x] 009 Create Admin User
+- [x] 010 Role Permissions
 
 ### Customers
-- [ ] 011 Dashboard
-- [ ] 012 Listing
-- [ ] 013 Profile
-- [ ] 014 Order History
-- [ ] 015 Measurements
-- [ ] 016 Activity
-- [ ] 017 Reviews
-- [ ] 018 Support Issues
-- [ ] 019 Edit
-- [ ] 020 Block/Suspend
+- [x] 011 Dashboard
+- [x] 012 Listing
+- [x] 013 Profile
+- [x] 014 Order History
+- [x] 015 Measurements
+- [x] 016 Activity
+- [x] 017 Reviews
+- [x] 018 Support Issues
+- [x] 019 Edit
+- [x] 020 Block/Suspend
 
 ### Tailors
-- [ ] 021 Dashboard
-- [ ] 022 Listing
-- [ ] 023 Profile
-- [ ] 024 Registration Requests
-- [ ] 025 Verification Documents
-- [ ] 026 Approve/Reject
-- [ ] 027 Services & Specializations
-- [ ] 028 Portfolio
-- [ ] 029 Performance
-- [ ] 030 Suspend/Deactivate
+- [x] 021 Dashboard
+- [x] 022 Listing
+- [x] 023 Profile
+- [x] 024 Registration Requests
+- [x] 025 Verification Documents
+- [x] 026 Approve/Reject
+- [x] 027 Services & Specializations
+- [x] 028 Portfolio
+- [x] 029 Performance
+- [x] 030 Suspend/Deactivate
 
 ### Riders
-- [ ] 031 Dashboard
-- [ ] 032 Listing
-- [ ] 033 Profile
-- [ ] 034 Registration Requests
-- [ ] 035 CNIC & Vehicle Verification
-- [ ] 036 Approve/Reject
-- [ ] 037 Vehicle & Documents
-- [ ] 038 Performance & History
-- [ ] 039 Earnings & Payments
-- [ ] 040 Suspend/Deactivate
+- [x] 031 Dashboard
+- [x] 032 Listing
+- [x] 033 Profile
+- [x] 034 Registration Requests
+- [x] 035 CNIC & Vehicle Verification
+- [x] 036 Approve/Reject
+- [x] 037 Vehicle & Documents
+- [x] 038 Performance & History
+- [x] 039 Earnings & Payments
+- [x] 040 Suspend/Deactivate
 
 ### Orders
-- [ ] 041 Dashboard
-- [ ] 042 All Orders
-- [ ] 043 Details
-- [ ] 044 Stitching Details
-- [ ] 045 Alteration Details
-- [ ] 046 Assign Tailor
-- [ ] 047 Status & Timeline
-- [ ] 048 Pricing & Payment
-- [ ] 049 Cancellation/Refund
-- [ ] 050 Issue & Dispute
+- [x] 041 Dashboard
+- [x] 042 All Orders
+- [x] 043 Details
+- [x] 044 Stitching Details
+- [x] 045 Alteration Details
+- [x] 046 Assign Tailor
+- [x] 047 Status & Timeline
+- [x] 048 Pricing & Payment
+- [x] 049 Cancellation/Refund
+- [x] 050 Issue & Dispute
 
 ### Assignment
-- [ ] 051 Dashboard
-- [ ] 052 Unassigned
-- [ ] 053 Assignment Details
-- [ ] 054 AI Recommendation
-- [ ] 055 Compare Tailors
-- [ ] 056 Manual Assignment
-- [ ] 057 Auto Configuration
-- [ ] 058 Rider Assignment
-- [ ] 059 History & Logs
-- [ ] 060 Reassign
+- [x] 051 Dashboard
+- [x] 052 Unassigned
+- [x] 053 Assignment Details
+- [x] 054 AI Recommendation
+- [x] 055 Compare Tailors
+- [x] 056 Manual Assignment
+- [x] 057 Auto Configuration
+- [x] 058 Rider Assignment
+- [x] 059 History & Logs
+- [x] 060 Reassign
 
 ### Operations
-- [ ] 061 Operations Dashboard
-- [ ] 062 Pickup Dashboard
-- [ ] 063 All Pickups
-- [ ] 064 Pickup Details
-- [ ] 065 Assign Rider
-- [ ] 066 Live Pickup Map
-- [ ] 067 Delivery Dashboard
-- [ ] 068 All Deliveries
-- [ ] 069 Live Delivery Map
-- [ ] 070 Failed Pickup/Delivery
+- [x] 061 Operations Dashboard
+- [x] 062 Pickup Dashboard
+- [x] 063 All Pickups
+- [x] 064 Pickup Details
+- [x] 065 Assign Rider
+- [~] 066 Live Pickup Map — plotted positions, no map tiles (G11)
+- [x] 067 Delivery Dashboard
+- [x] 068 All Deliveries
+- [~] 069 Live Delivery Map — plotted positions, no map tiles (G11)
+- [x] 070 Failed Pickup/Delivery
 
 ### Deadlines & SLA
-- [ ] 071 Dashboard
-- [ ] 072 Approaching
-- [ ] 073 At Risk
-- [ ] 074 Order Deadline Details
-- [ ] 075 Workload & Capacity
-- [ ] 076 Production Progress
-- [ ] 077 Delayed
-- [ ] 078 Extension Approval
-- [ ] 079 Escalation
-- [ ] 080 Alert Configuration
+- [x] 071 Dashboard
+- [x] 072 Approaching
+- [x] 073 At Risk
+- [x] 074 Order Deadline Details
+- [x] 075 Workload & Capacity
+- [x] 076 Production Progress
+- [x] 077 Delayed
+- [x] 078 Extension Approval
+- [x] 079 Escalation
+- [x] 080 Alert Configuration
 
 ### Reports
-- [ ] 081 Business Analytics
-- [ ] 082 Orders & Revenue
-- [ ] 083 Customer Analytics
-- [ ] 084 Tailor Performance
-- [ ] 085 Rider Performance
-- [ ] 086 Pickup & Delivery
-- [ ] 087 Financial
-- [ ] 088 Commission
-- [ ] 089 Custom Builder
-- [ ] 090 Export PDF/XLSX/CSV
+- [x] 081 Business Analytics
+- [x] 082 Orders & Revenue
+- [x] 083 Customer Analytics
+- [x] 084 Tailor Performance
+- [x] 085 Rider Performance
+- [x] 086 Pickup & Delivery
+- [x] 087 Financial
+- [x] 088 Commission
+- [x] 089 Custom Builder
+- [~] 090 Export PDF/XLSX/CSV — server files tested; browser download not exercised
 
 ### AI monitoring
-- [ ] 091 Dashboard
-- [ ] 092 Recommendation Analytics
-- [ ] 093 Assignment Performance
-- [ ] 094 Risk Prediction
-- [ ] 095 Model Usage & Cost
-- [ ] 096 Request Logs
-- [ ] 097 Response Monitoring
-- [ ] 098 Failure Logs
-- [ ] 099 Configuration
-- [ ] 100 Alert Rules
+- [x] 091 Dashboard
+- [x] 092 Recommendation Analytics
+- [x] 093 Assignment Performance
+- [x] 094 Risk Prediction
+- [x] 095 Model Usage & Cost
+- [x] 096 Request Logs
+- [x] 097 Response Monitoring
+- [x] 098 Failure Logs
+- [x] 099 Configuration
+- [x] 100 Alert Rules
 
 ### Settings
-- [ ] 101 Dashboard
-- [ ] 102 Business
-- [ ] 103 Service Categories
-- [ ] 104 Service Configuration
-- [ ] 105 Pricing & Fees
-- [ ] 106 Commission
-- [ ] 107 Tax & Payment
-- [ ] 108 Locations
-- [ ] 109 Hours & Holidays
-- [ ] 110 Maintenance & App Config
+- [x] 101 Dashboard
+- [x] 102 Business
+- [x] 103 Service Categories
+- [x] 104 Service Configuration
+- [x] 105 Pricing & Fees
+- [x] 106 Commission
+- [x] 107 Tax & Payment
+- [x] 108 Locations
+- [x] 109 Hours & Holidays
+- [x] 110 Maintenance & App Config
 
 ### Notifications
-- [ ] 111 Dashboard
-- [ ] 112 Customer Templates
-- [ ] 113 Tailor Templates
-- [ ] 114 Rider Templates
-- [ ] 115 Email Templates
-- [ ] 116 SMS Templates
-- [ ] 117 Push Campaign
-- [ ] 118 Broadcast
-- [ ] 119 Delivery Logs
-- [ ] 120 Provider Settings
+- [x] 111 Dashboard
+- [x] 112 Customer Templates
+- [x] 113 Tailor Templates
+- [x] 114 Rider Templates
+- [x] 115 Email Templates
+- [x] 116 SMS Templates
+- [x] 117 Push Campaign
+- [x] 118 Broadcast
+- [x] 119 Delivery Logs
+- [x] 120 Provider Settings
 
 ### Security & system
-- [ ] 121 System Dashboard
-- [ ] 122 Audit Logs
-- [ ] 123 Login History
-- [ ] 124 Sessions & Devices
-- [ ] 125 Roles Overview
-- [ ] 126 API Keys & Integrations
-- [ ] 127 Webhooks
-- [ ] 128 Backup & Restore
-- [ ] 129 Health
-- [ ] 130 Security Policies
+- [x] 121 System Dashboard
+- [x] 122 Audit Logs
+- [x] 123 Login History
+- [x] 124 Sessions & Devices
+- [x] 125 Roles Overview
+- [x] 126 API Keys & Integrations
+- [x] 127 Webhooks
+- [~] 128 Backup & Restore — restore is a server-side script by design, not run (G13)
+- [~] 129 Health — no 24 h resource history chart (G14)
+- [x] 130 Security Policies
 
 ### Profile & global
-- [ ] 131 My Profile
-- [ ] 132 Edit Profile
-- [ ] 133 Notification Preferences
-- [ ] 134 Language & Region
-- [ ] 135 Appearance
-- [ ] 136 Help Center
-- [ ] 137 Support & Issue Reporting
-- [ ] 138 Global Search
-- [ ] 139 Activity Center
-- [ ] 140 Logout / Terminate Sessions
+- [x] 131 My Profile
+- [x] 132 Edit Profile
+- [x] 133 Notification Preferences
+- [~] 134 Language & Region — English only (G12)
+- [~] 135 Appearance — dark theme not visually reviewed
+- [x] 136 Help Center
+- [x] 137 Support & Issue Reporting
+- [x] 138 Global Search
+- [x] 139 Activity Center
+- [x] 140 Logout / Terminate Sessions

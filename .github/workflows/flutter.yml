@@ -1,0 +1,38 @@
+name: flutter
+
+on:
+  push:
+    paths: ["apps/**", "packages/**", ".github/workflows/flutter.yml"]
+  pull_request:
+    paths: ["apps/**", "packages/**", ".github/workflows/flutter.yml"]
+
+jobs:
+  design-system:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/stitchlink_design_system
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.44.7"
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+
+  admin-dashboard:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/admin_dashboard
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.44.7"
+      - run: flutter pub get
+      - run: dart run build_runner build
+      - run: flutter analyze
+      - run: flutter test
+      - run: flutter build web --release --dart-define=API_BASE_URL=${{ vars.API_BASE_URL || 'http://localhost:8000/api/v1' }}
