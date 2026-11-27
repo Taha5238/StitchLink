@@ -1,0 +1,30 @@
+# secrets and local state
+.env
+.env.*
+!.env.example
+backend/var/
+*.pem
+*.keystore
+google-services.json
+GoogleService-Info.plist
+
+# python
+__pycache__/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# flutter
+.dart_tool/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+.idea/
+.vscode/
+**/android/.gradle/
+**/android/local.properties
+**/ios/Pods/
+.claude/settings.local.json
