@@ -1,0 +1,62 @@
+[project]
+name = "stitchlink-backend"
+version = "0.1.0"
+description = "StitchLink tailoring platform API"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "sqlalchemy>=2",
+    "alembic",
+    "psycopg[binary]",
+    "pydantic>=2",
+    "pydantic-settings",
+    "email-validator",
+    "pyjwt",
+    "argon2-cffi",
+    "pyotp",
+    "cryptography",
+    "python-multipart",
+    "httpx",
+    "redis",
+    "celery",
+    "boto3",
+    "pillow",
+    "openpyxl",
+    "reportlab",
+    "tzdata",
+    "anthropic>=2.14.0",
+    "psutil>=7.2.2",
+]
+
+[project.optional-dependencies]
+# Pose estimation is heavy; only the AI worker/API needs it.
+ai = ["mediapipe", "numpy"]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "pytest-cov",
+    "ruff",
+    "pgserver",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+filterwarnings = ["error::sqlalchemy.exc.SAWarning"]
+
+[tool.ruff]
+line-length = 115
+target-version = "py312"
+extend-exclude = ["migrations/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["B008", "SIM102"]
+
+[tool.ruff.lint.per-file-ignores]
+"app/modules/notifications/templates.py" = ["E501"]
