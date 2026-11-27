@@ -3,6 +3,8 @@
 ## Unreleased
 
 ### Added
+- Customer app foundation with onboarding and authentication (screens 01–10).
+- `stitchlink_core` package shared by the apps.
 - Admin dashboard (Flutter Web) with all 140 screens, shared design system package, realtime updates,
   unit / widget / live tests and a Flutter CI workflow.
 - Backend 1.0: modular FastAPI application, PostgreSQL schema (initial migration), authentication and RBAC,

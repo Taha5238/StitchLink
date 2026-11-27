@@ -26,16 +26,16 @@ Numbers match the labels inside the design collages.
 ## Customer App (150) — `design/Customer APP UI/`
 
 ### Onboarding & auth — *Tailoring App UI Showcase*
-- [ ] 01 Splash
-- [ ] 02 Onboarding 1 (Perfect Fit)
-- [ ] 03 Onboarding 2 (Measurements)
-- [ ] 04 Onboarding 3 (Preview / Try-On)
-- [ ] 05 Onboarding 4 (Find Tailor)
-- [ ] 06 Welcome (Sign in / Create / Google)
-- [ ] 07 Create Account
-- [ ] 08 Login
-- [ ] 09 OTP Verification
-- [ ] 10 Reset Password
+- [~] 01 Splash — plain brand gradient, no fabric photograph
+- [~] 02 Onboarding 1 (Perfect Fit) — icon instead of photograph
+- [~] 03 Onboarding 2 (Measurements) — icon instead of photograph
+- [~] 04 Onboarding 3 (Preview / Try-On) — icon instead of photograph
+- [~] 05 Onboarding 4 (Find Tailor) — icon instead of photograph
+- [~] 06 Welcome (Sign in / Create / Google) — no Google button, no mannequin photograph
+- [x] 07 Create Account
+- [~] 08 Login — no Google button; no "Email / Mobile | Password" toggle
+- [~] 09 OTP Verification — uses the system keypad
+- [x] 10 Reset Password
 
 ### Setup, home, discovery — *Tailoring App UI Journey*
 - [ ] 11 Profile Setup

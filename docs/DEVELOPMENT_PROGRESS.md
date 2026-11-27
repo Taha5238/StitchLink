@@ -7,10 +7,20 @@ Statuses: Not Started · In Progress · Implemented · Tested · Verified · Blo
 | 00 Analysis & setup | Verified |
 | 01 Backend | **Tested** (external providers blocked on credentials) |
 | 02 Admin dashboard | **Tested** (visual review pending) |
-| 03 Customer app | Not Started |
+| 03 Customer app | In Progress (screens 01–10 of 150) |
 | 04 Tailor app | Not Started |
 | 05 Rider app | Not Started |
 | 06 Integration | Not Started |
+
+## Phase 03 — customer app, in progress (2026-11-28)
+
+Done: app project, session view model, routing guard, screens 01–10 and legal pages; shared `stitchlink_core`
+package (HTTP, tokens, realtime, auth endpoints). `flutter analyze` clean, 8 tests pass, and a demo customer
+signed in against the development backend from the web build.
+
+Not done: screens 11–150. After sign-in the app shows a **temporary placeholder**
+(`lib/app/home_placeholder.dart`) that must be removed when screen 15 is built. Registration, OTP and password
+reset are tested with a fake repository only. No Android / iOS build.
 
 ## Phase 02 handoff — admin dashboard (2026-11-28)
 

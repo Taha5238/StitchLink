@@ -4,8 +4,30 @@
     {
       "name": "admin-web",
       "runtimeExecutable": "backend/.venv/Scripts/python.exe",
-      "runtimeArgs": ["-m", "http.server", "5000", "--bind", "127.0.0.1", "--directory", "apps/admin_dashboard/build/web"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5000",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "apps/admin_dashboard/build/web"
+      ],
       "port": 5000
+    },
+    {
+      "name": "customer-web",
+      "runtimeExecutable": "backend/.venv/Scripts/python.exe",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "3000",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "apps/customer_app/build/web"
+      ],
+      "port": 3000
     }
   ]
 }

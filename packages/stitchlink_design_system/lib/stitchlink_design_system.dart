@@ -6,5 +6,6 @@ export 'src/theme.dart';
 export 'src/tokens.dart';
 export 'src/widgets/brand.dart';
 export 'src/widgets/cards.dart';
+export 'src/widgets/inputs.dart';
 export 'src/widgets/states.dart';
 export 'src/widgets/status_badge.dart';

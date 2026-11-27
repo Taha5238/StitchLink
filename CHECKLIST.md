@@ -67,8 +67,8 @@ Screen-level checklist: `docs/SCREEN_INVENTORY.md`.
 - [ ] Owner visual review of every screen against `design/Admin App UI/`
 
 ## Phase 03 — Customer App (150 screens)
-- [ ] Project, architecture, routing
-- [ ] 01–20 Onboarding, auth, home, discovery
+- [x] Project, architecture, routing
+- [~] 01–20 Onboarding, auth, home, discovery (01–10 done without photos / Google sign-in; 11–20 not started)
 - [ ] 21–38 Measurements + AI measurement
 - [ ] 39–68 Stitching + alteration
 - [ ] 69–84 AI studio + try-on
