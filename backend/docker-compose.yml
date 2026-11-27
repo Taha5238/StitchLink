@@ -1,0 +1,79 @@
+# Local development stack:  docker compose up --build
+x-app: &app
+  build: .
+  env_file: .env
+  environment:
+    DATABASE_URL: postgresql+psycopg://stitchlink:stitchlink@postgres:5432/stitchlink
+    REDIS_URL: redis://redis:6379/0
+    STORAGE_BACKEND: s3
+    S3_ENDPOINT_URL: http://minio:9000
+    S3_ACCESS_KEY: stitchlink
+    S3_SECRET_KEY: stitchlink-dev-secret
+    S3_BUCKET: stitchlink
+    PG_DUMP_PATH: pg_dump
+  volumes:
+    - appdata:/app/var
+
+services:
+  api:
+    <<: *app
+    ports: ["8000:8000"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      redis: {condition: service_started}
+
+  migrate:
+    <<: *app
+    command: sh -c "alembic upgrade head && python scripts/seed.py"
+    depends_on:
+      postgres: {condition: service_healthy}
+      create-bucket: {condition: service_completed_successfully}
+
+  worker:
+    <<: *app
+    command: celery -A app.workers.celery_app worker --loglevel=info
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+
+  scheduler:
+    <<: *app
+    command: celery -A app.workers.celery_app beat --loglevel=info --schedule=/app/var/celerybeat-schedule
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: stitchlink
+      POSTGRES_PASSWORD: stitchlink
+      POSTGRES_DB: stitchlink
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U stitchlink"]
+      interval: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+
+  # Public links point at the API host; signed object URLs point at MinIO.
+  minio:
+    image: minio/minio
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: stitchlink
+      MINIO_ROOT_PASSWORD: stitchlink-dev-secret
+    ports: ["9000:9000", "9001:9001"]
+    volumes: [objects:/data]
+
+  create-bucket:
+    image: minio/mc
+    depends_on: [minio]
+    entrypoint: >
+      sh -c "until mc alias set local http://minio:9000 stitchlink stitchlink-dev-secret; do sleep 1; done;
+      mc mb --ignore-existing local/stitchlink"
+
+volumes:
+  pgdata:
+  objects:
+  appdata:
