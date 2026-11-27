@@ -6,13 +6,9 @@ import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:stitchlink_core/stitchlink_core.dart';
 
-import '../core/api_client.dart';
-import '../core/api_exception.dart';
 import '../core/config.dart';
-import '../core/download/download.dart';
-import '../core/realtime.dart';
-import '../core/token_store.dart';
 import '../data/repositories_impl.dart';
 import '../domain/admin_api.dart';
 import '../domain/entities.dart';
@@ -20,7 +16,7 @@ import '../domain/repositories.dart';
 
 part 'view_models.freezed.dart';
 
-final tokenStoreProvider = Provider<TokenStore>((ref) => const SecureTokenStore());
+final tokenStoreProvider = Provider<TokenStore>((ref) => const SecureTokenStore('stitchlink.admin.refresh'));
 final apiBaseUrlProvider = Provider<String>((ref) => AppConfig.apiBaseUrl);
 final apiClientProvider = Provider<ApiClient>(
   (ref) => ApiClient(baseUrl: ref.watch(apiBaseUrlProvider), store: ref.watch(tokenStoreProvider)),

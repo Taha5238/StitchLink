@@ -8,12 +8,12 @@ import 'dart:io';
 
 import 'package:admin_dashboard/app/app.dart';
 import 'package:admin_dashboard/app/router.dart';
-import 'package:admin_dashboard/core/token_store.dart';
 import 'package:admin_dashboard/presentation/view_models.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:stitchlink_core/stitchlink_core.dart';
 import 'package:stitchlink_design_system/stitchlink_design_system.dart';
 
 const liveApi = String.fromEnvironment('LIVE_API');

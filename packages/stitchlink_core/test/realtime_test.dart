@@ -1,7 +1,7 @@
-import 'package:admin_dashboard/core/realtime.dart';
+import 'package:stitchlink_core/stitchlink_core.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'support/fakes.dart';
+import 'fake_socket.dart';
 
 void main() {
   late List<FakeSocket> sockets;

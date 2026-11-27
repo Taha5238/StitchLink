@@ -1,6 +1,7 @@
+import 'package:stitchlink_core/stitchlink_core.dart';
+
 import 'dart:typed_data';
 
-import '../core/api_client.dart';
 import '../domain/entities.dart';
 import '../domain/repositories.dart';
 

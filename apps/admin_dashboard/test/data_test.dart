@@ -1,14 +1,12 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:admin_dashboard/core/api_client.dart';
-import 'package:admin_dashboard/core/api_exception.dart';
-import 'package:admin_dashboard/core/token_store.dart';
 import 'package:admin_dashboard/data/repositories_impl.dart';
 import 'package:admin_dashboard/domain/admin_api.dart';
 import 'package:admin_dashboard/domain/entities.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:stitchlink_core/stitchlink_core.dart';
 
 /// Answers requests from [handler] without any network.
 class _Adapter implements HttpClientAdapter {

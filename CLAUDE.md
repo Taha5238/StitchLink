@@ -21,7 +21,8 @@ Not allowed: Node/Express backend, React admin, new frameworks without justifica
 ```
 backend/          FastAPI modular monolith (app/core, app/modules/<domain>, app/ai, app/workers)
 apps/             admin_dashboard, customer_app, tailor_app, rider_app (independent Flutter projects)
-packages/stitchlink_design_system/
+packages/stitchlink_design_system/  tokens, theme, shared widgets
+packages/stitchlink_core/           HTTP client, tokens, realtime, file saving (no business rules)
 design/           Approved UI — visual source of truth (do not redesign)
 docs/             Documentation; SCREEN_INVENTORY.md lists all screens and design gaps
 ```

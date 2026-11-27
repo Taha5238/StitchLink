@@ -14,15 +14,14 @@ dependencies:
   flutter_riverpod: ^3.5.0
   go_router: ^18.1.4
   dio: ^5.11.1
-  flutter_secure_storage: ^11.2.0
   fl_chart: ^1.3.1
-  web_socket_channel: ^3.0.3
   freezed_annotation: ^3.1.0
   json_annotation: ^4.12.0
+  stitchlink_core:
+    path: ../../packages/stitchlink_core
   stitchlink_design_system:
     path: ../../packages/stitchlink_design_system
   file_picker: ^13.4.1
-  web: ^1.1.1
 
 dev_dependencies:
   flutter_test:

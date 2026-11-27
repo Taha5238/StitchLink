@@ -4,11 +4,11 @@ library;
 
 import 'dart:convert';
 
-import 'package:admin_dashboard/core/realtime.dart';
 import 'package:admin_dashboard/domain/admin_api.dart';
 import 'package:admin_dashboard/presentation/view_models.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:stitchlink_core/stitchlink_core.dart';
 import 'package:stitchlink_design_system/stitchlink_design_system.dart';
 
 import 'harness.dart';

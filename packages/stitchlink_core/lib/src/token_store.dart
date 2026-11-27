@@ -8,10 +8,11 @@ abstract interface class TokenStore {
 
 /// Persists the refresh token for "Remember me". Access tokens stay in memory only.
 class SecureTokenStore implements TokenStore {
-  const SecureTokenStore([this._storage = const FlutterSecureStorage()]);
+  const SecureTokenStore(this._key, [this._storage = const FlutterSecureStorage()]);
 
+  /// Separate per app, e.g. `stitchlink.customer.refresh`.
+  final String _key;
   final FlutterSecureStorage _storage;
-  static const _key = 'stitchlink.admin.refresh';
 
   @override
   Future<String?> readRefreshToken() => _storage.read(key: _key);
