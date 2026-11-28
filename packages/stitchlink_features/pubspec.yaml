@@ -1,0 +1,30 @@
+name: stitchlink_features
+description: Screens every service provider app needs - sign in, notifications, support, chat and account settings.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.12.2
+  flutter: ">=3.44.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^3.5.0
+  go_router: ^18.1.4
+  geolocator: ^14.1.2
+  share_plus: ^13.3.1
+  shared_preferences: ^2.5.6
+  url_launcher: ^6.3.3
+  stitchlink_core:
+    path: ../stitchlink_core
+  stitchlink_design_system:
+    path: ../stitchlink_design_system
+  stitchlink_mobile_kit:
+    path: ../stitchlink_mobile_kit
+  # Used only by `testing.dart`.
+  flutter_test:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_lints: ^6.0.0

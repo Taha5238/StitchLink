@@ -12,6 +12,38 @@ Statuses: Not Started · In Progress · Implemented · Tested · Verified · Blo
 | 05 Rider app | Not Started |
 | 06 Integration | Not Started |
 
+## Phases 04–06 handoff — tailor app, rider app, integration (2026-11-28)
+
+### Delivered
+`apps/tailor_app` (100 screens), `apps/rider_app` (96 screens), the shared `stitchlink_features` package
+(sign-in, notifications, chat, support, settings, two-step verification, wallet) and CI jobs for them.
+
+### Screen status (all four apps, 486 screens)
+| App | Complete | Partly complete |
+|---|---|---|
+| Admin | 132 | 8 |
+| Customer | 109 | 41 |
+| Tailor | 88 | 12 |
+| Rider | 79 | 17 |
+
+Each partly complete screen states its reason in `SCREEN_INVENTORY.md`.
+
+### Verified (against `scripts/dev.py --demo`)
+- `flutter analyze` clean and `flutter test` passing in every app and package (110 offline tests).
+- Backend: 72 tests pass, `ruff` clean.
+- Live screen suites: tailor 127 routes at 390 px and 110 at 320 px with large text (the route list follows the
+  data); rider 77 routes at both sizes. The tailor 390 px run reported four load errors for orders that were not
+  yet accepted or completed; the screens were changed, and the later 320 px run passed.
+- Live actions: tailor registration to submission, workshop settings, accepting a request, production to ready,
+  measurements, payment method, review response; rider registration to submission, availability, bank account.
+- Cross-role workflow: order → tailor acceptance → rider pickup (parcel code) → production → delivery (delivery
+  code, cash) → rider earning → customer confirmation and review.
+
+### Not verified
+Android / iOS builds and any real device; camera scanning, GPS, dialler, share and push; background location;
+pixel comparison with the design collages for most screens; Docker, GitHub Actions, Redis / Celery; real external
+providers. Failure paths such as refunds and reassignment are covered by backend tests, not from the apps.
+
 ## Phase 03 handoff — customer app (2026-11-28)
 
 ### Delivered

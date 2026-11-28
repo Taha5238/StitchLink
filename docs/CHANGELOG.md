@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Added
+- Tailor app (100 screens) and rider app (96 screens) with the shared `stitchlink_features` package.
 - Customer app: all 150 screens, booking, measurements, AI studio, try-on, orders, tracking, chat and account.
 - `stitchlink_mobile_kit` package and `scripts/scenario.py` for staged development data.
 - `stitchlink_core` package shared by the apps.

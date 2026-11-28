@@ -79,30 +79,35 @@ Screen-level checklist: `docs/SCREEN_INVENTORY.md`.
 - [ ] Android / iOS build and a run on a real device
 - [ ] Owner visual review of every screen against `design/Customer APP UI/`
 
-## Phase 04 — Tailor App (100 screens)
-- [ ] Project, architecture, routing
-- [ ] 01–20 Auth + registration
-- [ ] 21–40 Orders + production
-- [ ] 41–60 Measurements, chat, workshop
-- [ ] 61–80 Earnings + growth
-- [ ] 81–100 Support, settings, states
-- [ ] Tests and build
+## Phase 04 — Tailor App (100 screens; see `docs/SCREEN_INVENTORY.md`)
+- [x] Project, architecture, routing, shared provider screens (`packages/stitchlink_features`)
+- [~] 01–20 Auth + registration (screens 01–10 had no design, see G1)
+- [~] 21–40 Orders + production (no nearby filter, no garment illustration)
+- [~] 41–60 Measurements, chat, workshop (chat attachments are photos only)
+- [~] 61–80 Earnings + growth
+- [x] 81–100 Support, settings, states (no design, see G1)
+- [x] Offline tests, live tests against the dev backend, analyze
+- [ ] Android / iOS build and a run on a real device
+- [ ] Owner visual review against `design/tailor app/`
 
 ## Phase 05 — Rider App (96 screens)
-- [ ] Project, architecture, routing
-- [ ] 01–20 Auth + setup
-- [ ] 21–40 Pickup + delivery
-- [ ] 41–60 Earnings + schedule
-- [ ] 61–80 Notifications, support, settings
-- [ ] 81–96 States
-- [ ] Tests and build
+- [x] Project, architecture, routing
+- [~] 01–20 Auth + setup (no rider artwork)
+- [~] 21–40 Pickup + delivery (camera scanning not run on a device; no street map)
+- [~] 41–60 Earnings + schedule (summary shared as text, no PDF)
+- [~] 61–80 Notifications, support, settings (device push needs FCM; English only)
+- [~] 81–96 States
+- [x] Offline tests, live tests against the dev backend, analyze
+- [ ] Background location while the app is closed
+- [ ] Android / iOS build and a run on a real device
+- [ ] Owner visual review against `design/Rider App UI/`
 
 ## Phase 06 — Integration & handoff
-- [ ] All apps against the real backend
-- [ ] Cross-app end-to-end workflow (order → delivery → settlement → review)
-- [ ] Failure paths: cancel, reassign, refund, reschedule
-- [ ] Docker Compose, CI workflows, deployment & backup docs
-- [~] README, progress report, changelog
+- [x] All four apps run against the real backend (widget-level live suites, not device builds)
+- [x] Cross-role workflow: order → pickup → production → delivery (code + cash) → earnings → review
+- [~] Failure paths: cancel, reject, reschedule from the apps; refund and reassignment covered by backend tests only
+- [~] Docker Compose, CI workflows, deployment & backup docs (written; Docker and GitHub Actions never run)
+- [x] README, progress report, changelog
 
 ## Waiting on the owner (credentials / approvals)
 - [ ] MediaPipe pose model file download (`backend/scripts/download_models.py`)

@@ -8,8 +8,8 @@ and riders.
 | Backend | `backend/` | Built and tested; external providers need credentials |
 | Admin dashboard | `apps/admin_dashboard/` | 140 screens built and tested against the dev backend; visual review pending |
 | Customer app | `apps/customer_app/` | 150 screens (some partly, see the inventory); no device build yet |
-| Tailor app | `apps/tailor_app/` | Not started |
-| Rider app | `apps/rider_app/` | Not started |
+| Tailor app | `apps/tailor_app/` | 100 screens (some partly); no device build yet |
+| Rider app | `apps/rider_app/` | 96 screens (some partly); no device build yet |
 | Shared packages | `packages/` | Design system and infrastructure |
 
 ## Start the backend with demo data (from `backend/`)

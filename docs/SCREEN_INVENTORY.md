@@ -206,240 +206,240 @@ Numbers match the labels inside the design collages.
 ## Tailor App (100) — `design/tailor app/`
 
 ### Auth (no design — G1)
-- [ ] 01 Splash
-- [ ] 02 Onboarding
-- [ ] 03 Login
-- [ ] 04 Registration
-- [ ] 05 OTP
-- [ ] 06 Forgot Password
-- [ ] 07 Reset Password
-- [ ] 08 Verification Pending
-- [ ] 09 Verification Approved / Rejected (state of the planned auth group)
-- [ ] 10 Session Expired
+- [x] 01 Splash
+- [x] 02 Onboarding
+- [x] 03 Login
+- [x] 04 Registration
+- [x] 05 OTP
+- [x] 06 Forgot Password
+- [x] 07 Reset Password
+- [x] 08 Verification Pending
+- [x] 09 Verification Approved / Rejected (state of the planned auth group)
+- [x] 10 Session Expired
 
 ### Registration — *Tailor Registration Flow*
-- [ ] 11 Profile Setup Intro
-- [ ] 12 Personal Information
-- [ ] 13 Workshop Information
-- [ ] 14 Address & Location
-- [ ] 15 Specializations
-- [ ] 16 Services & Pricing
-- [ ] 17 Working Hours
-- [ ] 18 Portfolio Upload
-- [ ] 19 Verification Documents
-- [ ] 20 Registration Review
+- [~] 11 Profile Setup Intro — no illustration
+- [x] 12 Personal Information
+- [x] 13 Workshop Information
+- [~] 14 Address & Location — location from the device; no map preview (G11)
+- [x] 15 Specializations
+- [x] 16 Services & Pricing
+- [x] 17 Working Hours
+- [x] 18 Portfolio Upload
+- [x] 19 Verification Documents
+- [x] 20 Registration Review
 
 ### Dashboard & orders — *Tailor Dashboard UI Showcase*
-- [ ] 21 Home
-- [ ] 22 New Requests
-- [ ] 23 Request Details
-- [ ] 24 Accept/Reject (sheet)
-- [ ] 25 Active Orders
-- [ ] 26 Order Details
-- [ ] 27 Garment Images
-- [ ] 28 Customer Measurements
-- [ ] 29 Instructions & Notes
-- [ ] 30 Accepted Confirmation
+- [x] 21 Home
+- [~] 22 New Requests — all and urgent filters; no nearby filter
+- [x] 23 Request Details
+- [x] 24 Accept/Reject (sheet)
+- [x] 25 Active Orders
+- [x] 26 Order Details
+- [x] 27 Garment Images
+- [~] 28 Customer Measurements — values list; no garment illustration
+- [x] 29 Instructions & Notes
+- [x] 30 Accepted Confirmation
 
 ### Production — *Production Progress Screens*
-- [ ] 31 Production Dashboard
-- [ ] 32 Work Started
-- [ ] 33 Progress Update
-- [ ] 34 Stage Selection
-- [ ] 35 WIP Photos (max 5)
-- [ ] 36 Production Notes
-- [ ] 37 Quality Checklist
-- [ ] 38 Final Finishing
-- [ ] 39 Ready for Pickup
-- [ ] 40 Completed
+- [x] 31 Production Dashboard
+- [x] 32 Work Started
+- [x] 33 Progress Update
+- [x] 34 Stage Selection
+- [x] 35 WIP Photos (max 5)
+- [x] 36 Production Notes
+- [x] 37 Quality Checklist
+- [x] 38 Final Finishing
+- [x] 39 Ready for Pickup
+- [x] 40 Completed
 
 ### Measurements & chat — *Tailor App Screens 41–50*
-- [ ] 41 Measurement Dashboard
-- [ ] 42 Customer Measurement Profile
-- [ ] 43 History & Versions
-- [ ] 44 Add/Edit
-- [ ] 45 Notes & Instructions
-- [ ] 46 Chat List
-- [ ] 47 Conversation
-- [ ] 48 Send Attachments
-- [ ] 49 Clarification Request
-- [ ] 50 Communication History
+- [x] 41 Measurement Dashboard
+- [~] 42 Customer Measurement Profile — customer phone, email and address are not part of the measurement profile
+- [x] 43 History & Versions
+- [x] 44 Add/Edit
+- [~] 45 Notes & Instructions — measurement note only; no instruction checklist
+- [~] 46 Chat List — no search field
+- [x] 47 Conversation
+- [~] 48 Send Attachments — photos only; no file, measurement, design or location attachments
+- [x] 49 Clarification Request
+- [x] 50 Communication History
 
 ### Workshop — *Workshop Management Showcase*
-- [ ] 51 Workshop Dashboard
-- [ ] 52 Workshop Profile
-- [ ] 53 Edit Workshop
-- [ ] 54 Working Hours
-- [ ] 55 Availability Calendar
-- [ ] 56 Acceptance Settings
-- [ ] 57 Temporary Closure
-- [ ] 58 Holidays & Leave
-- [ ] 59 Capacity
-- [ ] 60 Updated Confirmation
+- [x] 51 Workshop Dashboard
+- [x] 52 Workshop Profile
+- [x] 53 Edit Workshop
+- [~] 54 Working Hours — one time range for all working days; days not set individually
+- [x] 55 Availability Calendar
+- [~] 56 Acceptance Settings — no order preferences screen
+- [x] 57 Temporary Closure
+- [x] 58 Holidays & Leave
+- [x] 59 Capacity
+- [x] 60 Updated Confirmation
 
 ### Earnings — *Earnings & Payments UI Showcase*
-- [ ] 61 Earnings Dashboard
-- [ ] 62 Daily
-- [ ] 63 Weekly
-- [ ] 64 Monthly
-- [ ] 65 Transactions
-- [ ] 66 Order Payment Details
-- [ ] 67 Commission & Deductions
-- [ ] 68 Payout Dashboard
-- [ ] 69 Payment Methods
-- [ ] 70 Withdrawal
+- [x] 61 Earnings Dashboard
+- [~] 62 Daily — totals only; no list of the day's completed orders
+- [x] 63 Weekly
+- [x] 64 Monthly
+- [x] 65 Transactions
+- [x] 66 Order Payment Details
+- [~] 67 Commission & Deductions — shown inside payment details; commission rate not displayed
+- [x] 68 Payout Dashboard
+- [x] 69 Payment Methods
+- [x] 70 Withdrawal
 
 ### Growth — *Tailor Business Growth Dashboard*
-- [ ] 71 Ratings Dashboard
-- [ ] 72 Reviews
-- [ ] 73 Review Details
-- [ ] 74 Feedback
-- [ ] 75 Respond
-- [ ] 76 Performance Analytics
-- [ ] 77 Completion Statistics
-- [ ] 78 Customer Retention
-- [ ] 79 Portfolio
-- [ ] 80 Growth Insights
+- [x] 71 Ratings Dashboard
+- [x] 72 Reviews
+- [x] 73 Review Details
+- [x] 74 Feedback
+- [x] 75 Respond
+- [x] 76 Performance Analytics
+- [x] 77 Completion Statistics
+- [x] 78 Customer Retention
+- [x] 79 Portfolio
+- [x] 80 Growth Insights
 
 ### Support & settings (no design — G1)
-- [ ] 81 Notifications
-- [ ] 82 Notification Details
-- [ ] 83 Help & Support
-- [ ] 84 Create Ticket
-- [ ] 85 My Tickets
-- [ ] 86 FAQ
-- [ ] 87 App Settings
-- [ ] 88 Profile & Account
-- [ ] 89 Security & Privacy
-- [ ] 90 Logout & Account Actions
+- [x] 81 Notifications
+- [x] 82 Notification Details
+- [x] 83 Help & Support
+- [x] 84 Create Ticket
+- [x] 85 My Tickets
+- [x] 86 FAQ
+- [x] 87 App Settings
+- [x] 88 Profile & Account
+- [x] 89 Security & Privacy
+- [x] 90 Logout & Account Actions
 
 ### Global states (no design — G1)
-- [ ] 91 Logout Confirmation
-- [ ] 92 Deactivate Account
-- [ ] 93 Delete Account
-- [ ] 94 Reject Order
-- [ ] 95 Cancel Accepted Order
-- [ ] 96 Pause New Requests
-- [ ] 97 Network Error
-- [ ] 98 No Orders
-- [ ] 99 Loading & Skeletons
-- [ ] 100 Error & Success Toasts
+- [x] 91 Logout Confirmation
+- [x] 92 Deactivate Account
+- [x] 93 Delete Account
+- [x] 94 Reject Order
+- [x] 95 Cancel Accepted Order
+- [x] 96 Pause New Requests
+- [x] 97 Network Error
+- [x] 98 No Orders
+- [x] 99 Loading & Skeletons
+- [x] 100 Error & Success Toasts
 
 ## Rider App (96) — `design/Rider App UI/`
 
 ### Onboarding & auth — *Screen Showcase*
-- [ ] 01 Splash
-- [ ] 02 Onboarding Earn
-- [ ] 03 Onboarding Manage Orders
-- [ ] 04 Onboarding Grow Income
-- [ ] 05 Get Started
-- [ ] 06 Sign Up
-- [ ] 07 OTP (4 digit)
-- [ ] 08 Login
-- [ ] 09 Forgot Password
-- [ ] 10 Reset Password
+- [~] 01 Splash — plain brand gradient; no rider artwork
+- [~] 02 Onboarding Earn — icon instead of artwork
+- [~] 03 Onboarding Manage Orders — icon instead of artwork
+- [~] 04 Onboarding Grow Income — icon instead of artwork
+- [x] 05 Get Started
+- [x] 06 Sign Up
+- [x] 07 OTP (4 digit)
+- [x] 08 Login
+- [x] 09 Forgot Password
+- [x] 10 Reset Password
 
 ### Profile setup — *Profile Setup Screens*
-- [ ] 11 Setup Intro
-- [ ] 12 Profile Photo
-- [ ] 13 Personal Information
-- [ ] 14 Vehicle Type
-- [ ] 15 Vehicle Details
-- [ ] 16 Vehicle Registration
-- [ ] 17 CNIC
-- [ ] 18 Documents
-- [ ] 19 Emergency Contact
-- [ ] 20 Submitted
+- [~] 11 Setup Intro — no illustration
+- [x] 12 Profile Photo
+- [x] 13 Personal Information
+- [x] 14 Vehicle Type
+- [x] 15 Vehicle Details
+- [x] 16 Vehicle Registration
+- [x] 17 CNIC
+- [x] 18 Documents
+- [x] 19 Emergency Contact
+- [x] 20 Submitted
 
 ### Dashboard & pickup — *Dashboard Showcase*
-- [ ] 21 Dashboard
-- [ ] 22 Today's Tasks
-- [ ] 23 New Pickup Requests
-- [ ] 24 Request Details
-- [ ] 25 Accept/Reject
-- [ ] 26 Active Pickup
-- [ ] 27 Navigation
-- [ ] 28 Arrived
-- [ ] 29 Scan QR
-- [ ] 30 Pickup Successful
+- [x] 21 Dashboard
+- [x] 22 Today's Tasks
+- [x] 23 New Pickup Requests
+- [x] 24 Request Details
+- [x] 25 Accept/Reject
+- [x] 26 Active Pickup
+- [~] 27 Navigation — route sketch; street navigation opens the phone's map app (G11)
+- [x] 28 Arrived
+- [~] 29 Scan QR — camera scanning not run on a device; typed code verified
+- [x] 30 Pickup Successful
 
 ### Delivery — *Delivery Management*
-- [ ] 31 Active Deliveries
-- [ ] 32 Delivery Details
-- [ ] 33 Pickup Verification
-- [ ] 34 Navigation
-- [ ] 35 Arrived
-- [ ] 36 Contact Options
-- [ ] 37 Scan Delivery QR
-- [ ] 38 Customer OTP
-- [ ] 39 Delivery Successful
-- [ ] 40 Delivery Failed
+- [x] 31 Active Deliveries
+- [x] 32 Delivery Details
+- [x] 33 Pickup Verification
+- [~] 34 Navigation — route sketch; street navigation opens the phone's map app (G11)
+- [x] 35 Arrived
+- [x] 36 Contact Options
+- [~] 37 Scan Delivery QR — camera scanning not run on a device; typed code verified
+- [x] 38 Customer OTP
+- [x] 39 Delivery Successful
+- [x] 40 Delivery Failed
 
 ### Earnings — *Earnings Dashboard Collection*
-- [ ] 41 Dashboard
-- [ ] 42 Today
-- [ ] 43 Weekly
-- [ ] 44 Monthly
-- [ ] 45 Transactions
-- [ ] 46 Payment Details
-- [ ] 47 Withdraw
-- [ ] 48 Bank Account
-- [ ] 49 Performance & Ratings
-- [ ] 50 Summary (PDF)
+- [x] 41 Dashboard
+- [x] 42 Today
+- [x] 43 Weekly
+- [x] 44 Monthly
+- [x] 45 Transactions
+- [x] 46 Payment Details
+- [x] 47 Withdraw
+- [x] 48 Bank Account
+- [x] 49 Performance & Ratings
+- [~] 50 Summary (PDF) — shared as text; no PDF download
 
 ### Schedule & profile — *Schedule & Profile*
-- [ ] 51 Availability Dashboard
-- [ ] 52 Online/Offline
-- [ ] 53 Weekly Schedule
-- [ ] 54 Working Hours
-- [ ] 55 Break Time
-- [ ] 56 Profile
-- [ ] 57 Edit Personal
-- [ ] 58 Edit Vehicle
-- [ ] 59 Profile Photo
-- [ ] 60 Account Details
+- [x] 51 Availability Dashboard
+- [x] 52 Online/Offline
+- [x] 53 Weekly Schedule
+- [x] 54 Working Hours
+- [x] 55 Break Time
+- [x] 56 Profile
+- [x] 57 Edit Personal
+- [x] 58 Edit Vehicle
+- [x] 59 Profile Photo
+- [x] 60 Account Details
 
 ### Notifications & support — *Support Screens*
-- [ ] 61 Notification Center
-- [ ] 62 New Pickup Alert
-- [ ] 63 New Delivery Alert
-- [ ] 64 Task Reminder
-- [ ] 65 Preferences
-- [ ] 66 Help Dashboard
-- [ ] 67 FAQ
-- [ ] 68 Report Issue
-- [ ] 69 Ticket Details
-- [ ] 70 Contact Support
+- [x] 61 Notification Center
+- [~] 62 New Pickup Alert — in-app alert while open; device push needs FCM
+- [~] 63 New Delivery Alert — in-app alert while open; device push needs FCM
+- [~] 64 Task Reminder — appears in the notification centre; device push needs FCM
+- [x] 65 Preferences
+- [x] 66 Help Dashboard
+- [x] 67 FAQ
+- [x] 68 Report Issue
+- [x] 69 Ticket Details
+- [x] 70 Contact Support
 
 ### Settings — *Settings App Screens*
-- [ ] 71 Settings
-- [ ] 72 Account & Privacy
-- [ ] 73 Change Password
-- [ ] 74 Two-Factor
-- [ ] 75 Document Status
-- [ ] 76 Language
-- [ ] 77 Theme
-- [ ] 78 Terms
-- [ ] 79 Privacy Policy
-- [ ] 80 Logout / Deactivate
+- [x] 71 Settings
+- [x] 72 Account & Privacy
+- [x] 73 Change Password
+- [x] 74 Two-Factor
+- [x] 75 Document Status
+- [~] 76 Language — English only (G12)
+- [x] 77 Theme
+- [~] 78 Terms — plain text page; no accept checkbox
+- [~] 79 Privacy Policy — plain text page; no accept checkbox
+- [x] 80 Logout / Deactivate
 
 ### Sheets & states — *UI Storyboard*
-- [ ] 81 Logout
-- [ ] 82 Go Offline
-- [ ] 83 Reject Request
-- [ ] 84 Cancel Task
-- [ ] 85 Contact Customer
-- [ ] 86 Report Problem
-- [ ] 87 Permissions
-- [ ] 88 GPS Error
-- [ ] 89 Network Error
-- [ ] 90 No Tasks
-- [ ] 91 No Earnings
-- [ ] 92 No Notifications
-- [ ] 93 Skeletons
-- [ ] 94 Session Expired
-- [ ] 95 General Error
-- [ ] 96 Toasts
+- [x] 81 Logout
+- [x] 82 Go Offline
+- [x] 83 Reject Request
+- [x] 84 Cancel Task
+- [x] 85 Contact Customer
+- [x] 86 Report Problem
+- [~] 87 Permissions — location prompt only; camera permission is asked by the system
+- [x] 88 GPS Error
+- [x] 89 Network Error
+- [x] 90 No Tasks
+- [x] 91 No Earnings
+- [x] 92 No Notifications
+- [x] 93 Skeletons
+- [x] 94 Session Expired
+- [x] 95 General Error
+- [x] 96 Toasts
 
 ## Admin Dashboard (140) — `design/Admin App UI/`
 

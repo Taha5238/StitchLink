@@ -79,3 +79,44 @@ jobs:
       - run: dart run build_runner build
       - run: flutter analyze
       - run: flutter test
+
+  features:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/stitchlink_features
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.44.7"
+      - run: flutter pub get
+      - run: flutter analyze
+
+  tailor-app:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/tailor_app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.44.7"
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+
+  rider-app:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/rider_app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.44.7"
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
