@@ -28,6 +28,34 @@
         "apps/customer_app/build/web"
       ],
       "port": 3000
+    },
+    {
+      "name": "tailor-web",
+      "runtimeExecutable": "backend/.venv/Scripts/python.exe",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8080",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "apps/tailor_app/build/web"
+      ],
+      "port": 8080
+    },
+    {
+      "name": "rider-web",
+      "runtimeExecutable": "backend/.venv/Scripts/python.exe",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "3000",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "apps/rider_app/build/web"
+      ],
+      "port": 3000
     }
   ]
 }

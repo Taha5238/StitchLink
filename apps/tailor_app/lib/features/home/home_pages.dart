@@ -157,27 +157,35 @@ class HomePage extends ConsumerWidget {
         },
       ),
       const SectionTitle('Quick Actions'),
-      SlGrid(
-        minWidth: 100,
-        spacing: SlSpace.xs,
+      Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           for (final (label, icon, route) in const [
+            ('My Orders', Icons.assignment_outlined, '/orders'),
+            ('Earnings', Icons.payments_outlined, '/earnings'),
             ('Availability', Icons.event_available_outlined, '/workshop/calendar'),
             ('Messages', Icons.chat_bubble_outline, '/chats'),
-            ('Measurements', Icons.straighten, '/measurements'),
-            ('Workshop', Icons.storefront_outlined, '/workshop'),
           ])
-            Card(
-              child: InkWell(
-                onTap: () => context.push(route),
-                child: Padding(
-                  padding: const EdgeInsets.all(SlSpace.sm),
-                  child: Column(
-                    children: [
-                      Icon(icon, color: Theme.of(context).colorScheme.primary),
-                      const Gap(SlSpace.xxs),
-                      Text(label, style: const TextStyle(fontSize: 11), maxLines: 1, overflow: TextOverflow.ellipsis),
-                    ],
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 2),
+                child: Card(
+                  child: InkWell(
+                    onTap: () => context.push(route),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: SlSpace.sm, horizontal: 2),
+                      child: Column(
+                        children: [
+                          Icon(icon, color: Theme.of(context).colorScheme.primary),
+                          const Gap(SlSpace.xxs),
+                          // Shrinks instead of cutting a word on narrow phones.
+                          FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(label, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w500)),
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
               ),
