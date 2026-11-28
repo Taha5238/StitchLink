@@ -8,6 +8,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stitchlink_core/stitchlink_core.dart';
 import 'package:stitchlink_design_system/stitchlink_design_system.dart';
+import 'package:stitchlink_mobile_kit/stitchlink_mobile_kit.dart';
+import 'package:stitchlink_mobile_kit/testing.dart';
 
 const _user = CustomerUser(id: 'c1', fullName: 'Ayesha Khan');
 const _password = 'Right-Pass-1';
@@ -99,6 +101,16 @@ void main() {
           authRepositoryProvider.overrideWithValue(auth),
           contentRepositoryProvider.overrideWithValue(_Content()),
           launchStoreProvider.overrideWithValue(launch),
+          dataRepositoryProvider.overrideWithValue(
+            FakeData({
+              '/me/profile': {'full_name': 'Ayesha Khan', 'theme': 'light'},
+              '/notifications/counts': {'unread': 0, 'total': 0, 'by_category': <String, int>{}},
+              '/customers/me/addresses': <Object>[],
+              '/services/garments': <Object>[],
+              '/orders': <Object>[],
+              '/customers/me': {'orders': 0, 'fittings': 0, 'revisions': 0},
+            }),
+          ),
         ],
         child: const CustomerApp(useGoogleFonts: false),
       ),
@@ -122,6 +134,8 @@ void main() {
     expect(guard(signedOut, '/home'), '/welcome');
     expect(guard(signedOut, '/register'), isNull);
     expect(guard(const SessionState.signedIn(_user), '/login'), '/home');
+    expect(guard(const SessionState.signedIn(_user, isNew: true), '/verify'), '/setup/profile');
+    expect(guard(const SessionState.signedIn(_user), '/orders/1'), isNull);
     expect(guard(signedOut, '/legal/terms'), isNull);
   });
 
@@ -148,9 +162,14 @@ void main() {
     expect(find.text('Incorrect details.'), findsOneWidget);
     await tester.enterText(field('Password'), _password);
     await tapText(tester, 'Sign In');
-    expect(find.text('Signed in as Ayesha Khan'), findsOneWidget);
-    await tapText(tester, 'Sign out');
+    expect(find.text('Hi, Ayesha 👋'), findsOneWidget);
+
+    await tapText(tester, 'Profile');
+    await tapText(tester, 'Settings');
+    await tapText(tester, 'Log Out');
+    await tapText(tester, 'Logout');
     expect(auth.calls, contains('logout'));
+    expect(find.text('Create Account'), findsOneWidget);
   });
 
   testWidgets('registration validates, asks for the code and can resend it', (tester) async {
@@ -178,7 +197,8 @@ void main() {
     expect(find.text('The code is incorrect.'), findsOneWidget);
     await tester.enterText(find.byType(TextField), '123456');
     await tester.pumpAndSettle();
-    expect(find.text('Signed in as Ayesha Khan'), findsOneWidget);
+    // A new account continues with its profile.
+    expect(find.text('Complete Your Profile'), findsOneWidget);
   });
 
   testWidgets('an unverified account is taken to the code screen', (tester) async {

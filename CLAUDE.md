@@ -23,6 +23,7 @@ backend/          FastAPI modular monolith (app/core, app/modules/<domain>, app/
 apps/             admin_dashboard, customer_app, tailor_app, rider_app (independent Flutter projects)
 packages/stitchlink_design_system/  tokens, theme, shared widgets
 packages/stitchlink_core/           HTTP client, tokens, realtime, file saving (no business rules)
+packages/stitchlink_mobile_kit/     Query/Command data layer, providers, mobile widgets (tailor and rider reuse it)
 design/           Approved UI — visual source of truth (do not redesign)
 docs/             Documentation; SCREEN_INVENTORY.md lists all screens and design gaps
 ```
@@ -52,6 +53,9 @@ flutter test
 
 Live checks against a dev backend: see `apps/admin_dashboard/README.md`. `.claude/launch.json` serves the
 built admin dashboard on port 5000. Endpoint paths live only in each app's `domain/` layer.
+
+Live checks for the customer app: see `apps/customer_app/README.md`. `backend/scripts/scenario.py` drives demo
+orders to "in production" and "delivered" through the public API.
 
 ## Design system rules
 

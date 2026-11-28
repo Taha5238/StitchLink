@@ -3,7 +3,8 @@
 ## Unreleased
 
 ### Added
-- Customer app foundation with onboarding and authentication (screens 01–10).
+- Customer app: all 150 screens, booking, measurements, AI studio, try-on, orders, tracking, chat and account.
+- `stitchlink_mobile_kit` package and `scripts/scenario.py` for staged development data.
 - `stitchlink_core` package shared by the apps.
 - Admin dashboard (Flutter Web) with all 140 screens, shared design system package, realtime updates,
   unit / widget / live tests and a Flutter CI workflow.

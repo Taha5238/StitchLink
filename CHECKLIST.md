@@ -66,16 +66,18 @@ Screen-level checklist: `docs/SCREEN_INVENTORY.md`.
 - [x] Responsive (desktop / tablet / mobile), realtime updates, tests, web build
 - [ ] Owner visual review of every screen against `design/Admin App UI/`
 
-## Phase 03 — Customer App (150 screens)
-- [x] Project, architecture, routing
-- [~] 01–20 Onboarding, auth, home, discovery (01–10 done without photos / Google sign-in; 11–20 not started)
-- [ ] 21–38 Measurements + AI measurement
-- [ ] 39–68 Stitching + alteration
-- [ ] 69–84 AI studio + try-on
-- [ ] 85–104 Orders, fitting, revision
-- [ ] 105–120 Addresses, tracking, notifications
-- [ ] 121–150 Account, support, global states
-- [ ] Tests and build
+## Phase 03 — Customer App (150 screens; see `docs/SCREEN_INVENTORY.md` for each one)
+- [x] Project, architecture, routing, shared mobile package (`packages/stitchlink_mobile_kit`)
+- [~] 01–20 Onboarding, auth, home, discovery (photographs and Google sign-in missing)
+- [~] 21–38 Measurements + AI measurement (AI success path only with fake data: pose model not downloaded)
+- [~] 39–68 Stitching + alteration (artwork missing; no 360° preview)
+- [~] 69–84 AI studio + try-on (no cropping or comparison slider; outfit catalogue empty in dev)
+- [~] 85–104 Orders, fitting, revision (tracking has no street map)
+- [~] 105–120 Addresses, tracking, notifications (device push needs FCM)
+- [~] 121–150 Account, support, global states (English only; legal pages are plain text)
+- [x] Offline tests, live tests against the dev backend, analyze
+- [ ] Android / iOS build and a run on a real device
+- [ ] Owner visual review of every screen against `design/Customer APP UI/`
 
 ## Phase 04 — Tailor App (100 screens)
 - [ ] Project, architecture, routing

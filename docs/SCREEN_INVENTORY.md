@@ -38,170 +38,170 @@ Numbers match the labels inside the design collages.
 - [x] 10 Reset Password
 
 ### Setup, home, discovery — *Tailoring App UI Journey*
-- [ ] 11 Profile Setup
-- [ ] 12 Location Permission
-- [ ] 13 Add Address
-- [ ] 14 Address Saved (sheet)
-- [ ] 15 Home Dashboard
-- [ ] 16 Global Search
-- [ ] 17 Search Results
-- [ ] 18 Filter Tailors (sheet)
-- [ ] 19 Tailor Profile (Overview/Portfolio/Reviews/Info)
-- [ ] 20 Book Service – Garment Type
+- [x] 11 Profile Setup
+- [x] 12 Location Permission
+- [x] 13 Add Address
+- [x] 14 Address Saved (sheet)
+- [~] 15 Home Dashboard — banner and category photographs replaced by icons; single banner, no carousel
+- [x] 16 Global Search
+- [x] 17 Search Results
+- [x] 18 Filter Tailors (sheet)
+- [x] 19 Tailor Profile (Overview/Portfolio/Reviews/Info)
+- [x] 20 Book Service – Garment Type
 
 ### Measurements — *Digital Measurement Screens*
-- [ ] 21 Measurement Center
-- [ ] 22 Measurement Profiles
-- [ ] 23 Create Profile
-- [ ] 24 Manual Entry (Upper/Lower/Review)
-- [ ] 25 Measurement Guide
-- [ ] 26 Profile Details
-- [ ] 27 Edit Measurements
-- [ ] 28 History & Compare
+- [x] 21 Measurement Center
+- [x] 22 Measurement Profiles
+- [x] 23 Create Profile
+- [~] 24 Manual Entry (Upper/Lower/Review) — no body illustration beside the fields
+- [~] 25 Measurement Guide — text guide; no annotated body illustration
+- [x] 26 Profile Details
+- [x] 27 Edit Measurements
+- [x] 28 History & Compare
 
 ### AI measurement — *AI Measurement App Flow*
-- [ ] 29 Intro
-- [ ] 30 Enter Height
-- [ ] 31 Camera Permission
-- [ ] 32 Front Capture
-- [ ] 33 Side Capture
-- [ ] 34 Photo Review
-- [ ] 35 Processing
-- [ ] 36 Results
-- [ ] 37 Confirm & Save
-- [ ] 38 Failure
+- [~] 29 Intro — no model illustration
+- [~] 30 Enter Height — no height illustration
+- [x] 31 Camera Permission
+- [~] 32 Front Capture — system camera with a tips list; no live camera frame
+- [~] 33 Side Capture — system camera with a tips list; no live camera frame
+- [x] 34 Photo Review
+- [x] 35 Processing
+- [~] 36 Results — success path tested with fake data only: pose model not downloaded
+- [~] 37 Confirm & Save — success path tested with fake data only: pose model not downloaded
+- [x] 38 Failure
 
 ### New stitching — *New Stitching Order Flow*, *Order Journey Screens*
-- [ ] 39 Intro
-- [ ] 40 Garment Category
-- [ ] 41 Garment Type
-- [ ] 42 Fabric Details
-- [ ] 43 Design & Style
-- [ ] 44 Design Preview
-- [ ] 45 Select Measurements
-- [ ] 46 Instructions & Reference Images
-- [ ] 47 Deadline & Urgency
-- [ ] 48 Select Tailor / Auto Assign
-- [ ] 49 Pickup Preference
-- [ ] 50 Pickup Address
-- [ ] 51 Pickup Date & Slot
-- [ ] 52 Order Review
-- [ ] 53 Price Breakdown
-- [ ] 54 Confirm Order (sheet)
-- [ ] 55 Order Placed
-- [ ] 56 Order Details (placed)
-- [ ] 57 Assignment Pending
-- [ ] 58 Tailor Assigned
+- [~] 39 Intro — no mannequin artwork
+- [x] 40 Garment Category
+- [x] 41 Garment Type
+- [x] 42 Fabric Details
+- [x] 43 Design & Style
+- [~] 44 Design Preview — reference photo and summary; no 360-degree preview
+- [x] 45 Select Measurements
+- [x] 46 Instructions & Reference Images
+- [x] 47 Deadline & Urgency
+- [x] 48 Select Tailor / Auto Assign
+- [x] 49 Pickup Preference
+- [x] 50 Pickup Address
+- [x] 51 Pickup Date & Slot
+- [x] 52 Order Review
+- [x] 53 Price Breakdown
+- [x] 54 Confirm Order (sheet)
+- [x] 55 Order Placed
+- [x] 56 Order Details (placed)
+- [x] 57 Assignment Pending
+- [x] 58 Tailor Assigned
 
 ### Alteration — *Alteration Workflow Screens-2*
-- [ ] 59 Intro
-- [ ] 60 Select Garment
-- [ ] 61 Upload Photos
-- [ ] 62 Alteration Type
-- [ ] 63 Describe
-- [ ] 64 Pickup Preference
-- [ ] 65 Deadline
-- [ ] 66 Select Tailor
-- [ ] 67 Review
-- [ ] 68 Submitted
+- [~] 59 Intro — no mannequin artwork
+- [x] 60 Select Garment
+- [x] 61 Upload Photos
+- [x] 62 Alteration Type
+- [x] 63 Describe
+- [x] 64 Pickup Preference
+- [x] 65 Deadline
+- [x] 66 Select Tailor
+- [x] 67 Review
+- [x] 68 Submitted
 
 ### AI Studio — *AI Fashion Studio Screens*
-- [ ] 69 Studio Home
-- [ ] 70 Design Chat
-- [ ] 71 Prompt Suggestions
-- [ ] 72 Recommendations
-- [ ] 73 Conversation History
-- [ ] 74 Generated Design Details
+- [~] 69 Studio Home — no artwork
+- [~] 70 Design Chat — text chat only; no image attachment
+- [x] 71 Prompt Suggestions
+- [~] 72 Recommendations — merged into design details (74); images only when the provider returns them
+- [x] 73 Conversation History
+- [~] 74 Generated Design Details — single image; no gallery thumbnails
 
 ### Virtual try-on — *Virtual Try-On UI Collage*
-- [ ] 75 Intro
-- [ ] 76 Upload Photo
-- [ ] 77 Review & Crop
-- [ ] 78 Select Outfit
-- [ ] 79 Garment Details
-- [ ] 80 Processing
-- [ ] 81 Result
-- [ ] 82 Before/After
-- [ ] 83 Saved Looks
-- [ ] 84 Error
+- [~] 75 Intro — no artwork
+- [x] 76 Upload Photo
+- [~] 77 Review & Crop — photo review only; no cropping
+- [~] 78 Select Outfit — development catalogue has no outfits: tested with fake data; no hearts
+- [~] 79 Garment Details — tested with fake data only; no rating
+- [x] 80 Processing
+- [x] 81 Result
+- [~] 82 Before/After — side by side; no slider
+- [~] 83 Saved Looks — saved / all filter instead of garment categories
+- [x] 84 Error
 
 ### Orders — *My Orders & Order Management*
-- [ ] 85 My Orders
-- [ ] 86 Order Details
-- [ ] 87 Timeline
-- [ ] 88 Tailor Information
-- [ ] 89 Cancel Request
-- [ ] 90 Cancel Confirmation (sheet)
-- [ ] 91 Report Issue
-- [ ] 92 Receipt (PDF/share)
-- [ ] 93 Order Support
-- [ ] 94 Tracking
+- [x] 85 My Orders
+- [x] 86 Order Details
+- [x] 87 Timeline
+- [x] 88 Tailor Information
+- [x] 89 Cancel Request
+- [x] 90 Cancel Confirmation (sheet)
+- [x] 91 Report Issue
+- [~] 92 Receipt (PDF/share) — PDF download and share not run on a device
+- [x] 93 Order Support
+- [~] 94 Tracking — route sketch without street map (G11)
 
 ### Fitting & revision — *Fitting and Revision Storyboard*
-- [ ] 95 Fitting Request
-- [ ] 96 Appointment Details
-- [ ] 97 Reschedule (sheet)
-- [ ] 98 Fitting Feedback
-- [ ] 99 Fit Satisfaction
-- [ ] 100 Revision Request
-- [ ] 101 Revision Photos
-- [ ] 102 Revision Details
-- [ ] 103 Revision Tracking
-- [ ] 104 Revision Completed
+- [x] 95 Fitting Request
+- [x] 96 Appointment Details
+- [x] 97 Reschedule (sheet)
+- [x] 98 Fitting Feedback
+- [x] 99 Fit Satisfaction
+- [x] 100 Revision Request
+- [x] 101 Revision Photos
+- [x] 102 Revision Details
+- [x] 103 Revision Tracking
+- [x] 104 Revision Completed
 
 ### Addresses, pickup, delivery — *Pickup and Delivery Screens*
-- [ ] 105 Address Book
-- [ ] 106 Add Address
-- [ ] 107 Edit Address
-- [ ] 108 Pickup Scheduling
-- [ ] 109 Delivery Details
-- [ ] 110 Pickup Tracking
-- [ ] 111 Rider Information
-- [ ] 112 Delivery Tracking
-- [ ] 113 Delivery Confirmation
-- [ ] 114 Delivery Failed
+- [x] 105 Address Book
+- [x] 106 Add Address
+- [x] 107 Edit Address
+- [x] 108 Pickup Scheduling
+- [x] 109 Delivery Details
+- [~] 110 Pickup Tracking — route sketch without street map (G11)
+- [x] 111 Rider Information
+- [~] 112 Delivery Tracking — route sketch without street map (G11)
+- [x] 113 Delivery Confirmation
+- [x] 114 Delivery Failed
 
 ### Notifications — *Notification Suite*
-- [ ] 115 Center
-- [ ] 116 Categories
-- [ ] 117 Details
-- [ ] 118 Preferences & Quiet Hours
-- [ ] 119 Push Permission
-- [ ] 120 Empty
+- [x] 115 Center
+- [x] 116 Categories
+- [x] 117 Details
+- [x] 118 Preferences & Quiet Hours
+- [~] 119 Push Permission — enables the preference; device push needs FCM
+- [x] 120 Empty
 
 ### Account — *Customer Account Screens*
-- [ ] 121 Profile Dashboard
-- [ ] 122 Edit Profile
-- [ ] 123 Saved Designs
-- [ ] 124 Favorite Tailors
-- [ ] 125 Help & Support
-- [ ] 126 FAQ
-- [ ] 127 Contact Support
-- [ ] 128 Tickets
-- [ ] 129 Ticket Details
-- [ ] 130 Settings
-- [ ] 131 Privacy & Data
-- [ ] 132 Change Password
-- [ ] 133 Language
-- [ ] 134 Theme
-- [ ] 135 Terms
-- [ ] 136 Privacy Policy
-- [ ] 137 About
+- [x] 121 Profile Dashboard
+- [x] 122 Edit Profile
+- [x] 123 Saved Designs
+- [x] 124 Favorite Tailors
+- [x] 125 Help & Support
+- [x] 126 FAQ
+- [x] 127 Contact Support
+- [x] 128 Tickets
+- [x] 129 Ticket Details
+- [x] 130 Settings
+- [~] 131 Privacy & Data — data export not run on a device
+- [x] 132 Change Password
+- [~] 133 Language — English only (G12)
+- [x] 134 Theme
+- [~] 135 Terms — plain text page; no section accordion
+- [~] 136 Privacy Policy — plain text page; no section accordion
+- [~] 137 About — no store rating link
 
 ### Global states — *Mobile UI States Collage*
-- [ ] 138 Logout (sheet)
-- [ ] 139 Exit App (sheet)
-- [ ] 140 Delete Account (sheet)
-- [ ] 141 Delete Measurement Profile (sheet)
-- [ ] 142 Discard Changes (sheet)
-- [ ] 143 Image Source (sheet)
-- [ ] 144 Report Issue (sheet)
-- [ ] 145 No Internet
-- [ ] 146 General Error
-- [ ] 147 Session Expired
-- [ ] 148 Search Empty
-- [ ] 149 Loading & Skeletons
-- [ ] 150 Toasts
+- [x] 138 Logout (sheet)
+- [x] 139 Exit App (sheet)
+- [x] 140 Delete Account (sheet)
+- [x] 141 Delete Measurement Profile (sheet)
+- [x] 142 Discard Changes (sheet)
+- [~] 143 Image Source (sheet) — camera / gallery sheet; system picker faked in tests; no file browser
+- [x] 144 Report Issue (sheet)
+- [x] 145 No Internet
+- [x] 146 General Error
+- [x] 147 Session Expired
+- [x] 148 Search Empty
+- [x] 149 Loading & Skeletons
+- [x] 150 Toasts
 
 ## Tailor App (100) — `design/tailor app/`
 

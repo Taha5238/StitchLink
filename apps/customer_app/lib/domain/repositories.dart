@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:stitchlink_core/stitchlink_core.dart';
 
 import 'entities.dart';
@@ -45,4 +47,29 @@ abstract interface class ContentRepository {
 abstract interface class LaunchStore {
   Future<bool> seenOnboarding();
   Future<void> markOnboardingSeen();
+}
+
+/// A device feature that is unavailable or was refused.
+class DeviceException implements Exception {
+  const DeviceException(this.message);
+
+  final String message;
+
+  @override
+  String toString() => message;
+}
+
+/// What the app asks of the phone.
+abstract interface class DeviceActions {
+  /// Latitude and longitude. Throws [DeviceException].
+  Future<(double, double)> position();
+  Future<void> call(String phone);
+  Future<void> open(String url);
+  Future<void> shareFile(Uint8List bytes, String filename, String mimeType);
+  Future<void> shareText(String text);
+}
+
+abstract interface class SearchHistory {
+  Future<List<String>> read();
+  Future<void> write(List<String> terms);
 }

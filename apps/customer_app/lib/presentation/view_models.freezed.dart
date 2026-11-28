@@ -137,15 +137,15 @@ return signedIn(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  starting,TResult Function()?  onboarding,TResult Function( String? notice)?  signedOut,TResult Function( String identifier,  OtpInfo otp)?  verifying,TResult Function( String challenge,  String method,  bool remember)?  secondFactor,TResult Function( CustomerUser user)?  signedIn,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  starting,TResult Function()?  onboarding,TResult Function( String? notice)?  signedOut,TResult Function( String identifier,  OtpInfo otp,  bool registered)?  verifying,TResult Function( String challenge,  String method,  bool remember)?  secondFactor,TResult Function( CustomerUser user,  bool isNew)?  signedIn,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case Starting() when starting != null:
 return starting();case Onboarding() when onboarding != null:
 return onboarding();case SignedOut() when signedOut != null:
 return signedOut(_that.notice);case Verifying() when verifying != null:
-return verifying(_that.identifier,_that.otp);case SecondFactor() when secondFactor != null:
+return verifying(_that.identifier,_that.otp,_that.registered);case SecondFactor() when secondFactor != null:
 return secondFactor(_that.challenge,_that.method,_that.remember);case SignedIn() when signedIn != null:
-return signedIn(_that.user);case _:
+return signedIn(_that.user,_that.isNew);case _:
   return orElse();
 
 }
@@ -163,15 +163,15 @@ return signedIn(_that.user);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  starting,required TResult Function()  onboarding,required TResult Function( String? notice)  signedOut,required TResult Function( String identifier,  OtpInfo otp)  verifying,required TResult Function( String challenge,  String method,  bool remember)  secondFactor,required TResult Function( CustomerUser user)  signedIn,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  starting,required TResult Function()  onboarding,required TResult Function( String? notice)  signedOut,required TResult Function( String identifier,  OtpInfo otp,  bool registered)  verifying,required TResult Function( String challenge,  String method,  bool remember)  secondFactor,required TResult Function( CustomerUser user,  bool isNew)  signedIn,}) {final _that = this;
 switch (_that) {
 case Starting():
 return starting();case Onboarding():
 return onboarding();case SignedOut():
 return signedOut(_that.notice);case Verifying():
-return verifying(_that.identifier,_that.otp);case SecondFactor():
+return verifying(_that.identifier,_that.otp,_that.registered);case SecondFactor():
 return secondFactor(_that.challenge,_that.method,_that.remember);case SignedIn():
-return signedIn(_that.user);}
+return signedIn(_that.user,_that.isNew);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -185,15 +185,15 @@ return signedIn(_that.user);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  starting,TResult? Function()?  onboarding,TResult? Function( String? notice)?  signedOut,TResult? Function( String identifier,  OtpInfo otp)?  verifying,TResult? Function( String challenge,  String method,  bool remember)?  secondFactor,TResult? Function( CustomerUser user)?  signedIn,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  starting,TResult? Function()?  onboarding,TResult? Function( String? notice)?  signedOut,TResult? Function( String identifier,  OtpInfo otp,  bool registered)?  verifying,TResult? Function( String challenge,  String method,  bool remember)?  secondFactor,TResult? Function( CustomerUser user,  bool isNew)?  signedIn,}) {final _that = this;
 switch (_that) {
 case Starting() when starting != null:
 return starting();case Onboarding() when onboarding != null:
 return onboarding();case SignedOut() when signedOut != null:
 return signedOut(_that.notice);case Verifying() when verifying != null:
-return verifying(_that.identifier,_that.otp);case SecondFactor() when secondFactor != null:
+return verifying(_that.identifier,_that.otp,_that.registered);case SecondFactor() when secondFactor != null:
 return secondFactor(_that.challenge,_that.method,_that.remember);case SignedIn() when signedIn != null:
-return signedIn(_that.user);case _:
+return signedIn(_that.user,_that.isNew);case _:
   return null;
 
 }
@@ -353,11 +353,12 @@ as String?,
 
 
 class Verifying with DiagnosticableTreeMixin implements SessionState {
-  const Verifying({required this.identifier, required this.otp});
+  const Verifying({required this.identifier, required this.otp, this.registered = false});
   
 
  final  String identifier;
  final  OtpInfo otp;
+@JsonKey() final  bool registered;
 
 /// Create a copy of SessionState
 /// with the given fields replaced by the non-null parameter values.
@@ -370,21 +371,21 @@ $VerifyingCopyWith<Verifying> get copyWith => _$VerifyingCopyWithImpl<Verifying>
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
   properties
     ..add(DiagnosticsProperty('type', 'SessionState.verifying'))
-    ..add(DiagnosticsProperty('identifier', identifier))..add(DiagnosticsProperty('otp', otp));
+    ..add(DiagnosticsProperty('identifier', identifier))..add(DiagnosticsProperty('otp', otp))..add(DiagnosticsProperty('registered', registered));
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Verifying&&(identical(other.identifier, identifier) || other.identifier == identifier)&&(identical(other.otp, otp) || other.otp == otp));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Verifying&&(identical(other.identifier, identifier) || other.identifier == identifier)&&(identical(other.otp, otp) || other.otp == otp)&&(identical(other.registered, registered) || other.registered == registered));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,identifier,otp);
+int get hashCode => Object.hash(runtimeType,identifier,otp,registered);
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'SessionState.verifying(identifier: $identifier, otp: $otp)';
+  return 'SessionState.verifying(identifier: $identifier, otp: $otp, registered: $registered)';
 }
 
 
@@ -395,7 +396,7 @@ abstract mixin class $VerifyingCopyWith<$Res> implements $SessionStateCopyWith<$
   factory $VerifyingCopyWith(Verifying value, $Res Function(Verifying) _then) = _$VerifyingCopyWithImpl;
 @useResult
 $Res call({
- String identifier, OtpInfo otp
+ String identifier, OtpInfo otp, bool registered
 });
 
 
@@ -412,11 +413,12 @@ class _$VerifyingCopyWithImpl<$Res>
 
 /// Create a copy of SessionState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? identifier = null,Object? otp = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? identifier = null,Object? otp = null,Object? registered = null,}) {
   return _then(Verifying(
 identifier: null == identifier ? _self.identifier : identifier // ignore: cast_nullable_to_non_nullable
 as String,otp: null == otp ? _self.otp : otp // ignore: cast_nullable_to_non_nullable
-as OtpInfo,
+as OtpInfo,registered: null == registered ? _self.registered : registered // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -503,10 +505,11 @@ as bool,
 
 
 class SignedIn with DiagnosticableTreeMixin implements SessionState {
-  const SignedIn(this.user);
+  const SignedIn(this.user, {this.isNew = false});
   
 
  final  CustomerUser user;
+@JsonKey() final  bool isNew;
 
 /// Create a copy of SessionState
 /// with the given fields replaced by the non-null parameter values.
@@ -519,21 +522,21 @@ $SignedInCopyWith<SignedIn> get copyWith => _$SignedInCopyWithImpl<SignedIn>(thi
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
   properties
     ..add(DiagnosticsProperty('type', 'SessionState.signedIn'))
-    ..add(DiagnosticsProperty('user', user));
+    ..add(DiagnosticsProperty('user', user))..add(DiagnosticsProperty('isNew', isNew));
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SignedIn&&(identical(other.user, user) || other.user == user));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SignedIn&&(identical(other.user, user) || other.user == user)&&(identical(other.isNew, isNew) || other.isNew == isNew));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,user);
+int get hashCode => Object.hash(runtimeType,user,isNew);
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'SessionState.signedIn(user: $user)';
+  return 'SessionState.signedIn(user: $user, isNew: $isNew)';
 }
 
 
@@ -544,7 +547,7 @@ abstract mixin class $SignedInCopyWith<$Res> implements $SessionStateCopyWith<$R
   factory $SignedInCopyWith(SignedIn value, $Res Function(SignedIn) _then) = _$SignedInCopyWithImpl;
 @useResult
 $Res call({
- CustomerUser user
+ CustomerUser user, bool isNew
 });
 
 
@@ -561,10 +564,11 @@ class _$SignedInCopyWithImpl<$Res>
 
 /// Create a copy of SessionState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? user = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? user = null,Object? isNew = null,}) {
   return _then(SignedIn(
 null == user ? _self.user : user // ignore: cast_nullable_to_non_nullable
-as CustomerUser,
+as CustomerUser,isNew: null == isNew ? _self.isNew : isNew // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

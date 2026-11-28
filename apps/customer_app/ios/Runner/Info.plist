@@ -6,8 +6,14 @@
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>NSCameraUsageDescription</key>
+	<string>StitchLink uses the camera for garment, try-on and measurement photos that you choose to take.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>StitchLink lets you attach photos you select to your orders, try-ons and messages.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>StitchLink uses your location to show nearby tailors and to fill in pickup addresses.</string>
 	<key>CFBundleDisplayName</key>
-	<string>Customer App</string>
+	<string>StitchLink</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>

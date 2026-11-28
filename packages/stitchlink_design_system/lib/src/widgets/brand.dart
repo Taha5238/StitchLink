@@ -100,9 +100,13 @@ class SlLogo extends StatelessWidget {
     return Semantics(
       label: 'StitchLink',
       excludeSemantics: true,
-      child: stacked
-          ? Column(mainAxisSize: MainAxisSize.min, children: children)
-          : Row(mainAxisSize: MainAxisSize.min, children: children),
+      // Shrinks as one mark rather than overflowing narrow bars or large text settings.
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: stacked
+            ? Column(mainAxisSize: MainAxisSize.min, children: children)
+            : Row(mainAxisSize: MainAxisSize.min, children: children),
+      ),
     );
   }
 }

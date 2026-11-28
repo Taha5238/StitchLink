@@ -80,6 +80,7 @@ class ApiClient {
     Json? query,
     Object? body,
     ResponseType type = ResponseType.json,
+    Json? headers,
     bool retried = false,
   }) async {
     final Response<dynamic> response;
@@ -92,7 +93,7 @@ class ApiClient {
         options: Options(
           method: method,
           responseType: type,
-          headers: {if (_accessToken != null) 'Authorization': 'Bearer $_accessToken'},
+          headers: {...?headers, if (_accessToken != null) 'Authorization': 'Bearer $_accessToken'},
         ),
       );
     } on DioException {
@@ -103,7 +104,7 @@ class ApiClient {
     final error = _error(response, status);
     if (status == 401 && !path.startsWith('/auth/login') && _accessToken != null) {
       if (error.code == 'token_expired' && !retried && await _refresh()) {
-        return _send(method, path, query: query, body: body, type: type, retried: true);
+        return _send(method, path, query: query, body: body, type: type, headers: headers, retried: true);
       }
       await clearSession();
       onSessionExpired?.call();
@@ -135,8 +136,8 @@ class ApiClient {
   }
 
   /// The full envelope: `{"data": ...}` and, for lists, `"meta"`.
-  Future<Json> request(String method, String path, {Json? query, Object? body}) async {
-    final response = await _send(method, path, query: query, body: body);
+  Future<Json> request(String method, String path, {Json? query, Object? body, Json? headers}) async {
+    final response = await _send(method, path, query: query, body: body, headers: headers);
     final data = response.data;
     if (data is Map<String, dynamic>) return data;
     throw const ApiException('The server returned an unexpected response.');

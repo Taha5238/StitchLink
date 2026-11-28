@@ -21,6 +21,12 @@ dependencies:
   stitchlink_design_system:
     path: ../../packages/stitchlink_design_system
   shared_preferences: ^2.5.6
+  image_picker: ^1.2.4
+  geolocator: ^14.1.2
+  url_launcher: ^6.3.3
+  share_plus: ^13.3.1
+  stitchlink_mobile_kit:
+    path: ../../packages/stitchlink_mobile_kit
 
 dev_dependencies:
   flutter_test:

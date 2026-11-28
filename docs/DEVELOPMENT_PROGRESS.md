@@ -12,15 +12,26 @@ Statuses: Not Started · In Progress · Implemented · Tested · Verified · Blo
 | 05 Rider app | Not Started |
 | 06 Integration | Not Started |
 
-## Phase 03 — customer app, in progress (2026-11-28)
+## Phase 03 handoff — customer app (2026-11-28)
 
-Done: app project, session view model, routing guard, screens 01–10 and legal pages; shared `stitchlink_core`
-package (HTTP, tokens, realtime, auth endpoints). `flutter analyze` clean, 8 tests pass, and a demo customer
-signed in against the development backend from the web build.
+### Delivered
+All 150 inventory screens in `apps/customer_app` (see the inventory for the partly complete ones), the shared
+`stitchlink_mobile_kit` package, Android / iOS permission texts, and `backend/scripts/scenario.py` to create
+staged orders for testing.
 
-Not done: screens 11–150. After sign-in the app shows a **temporary placeholder**
-(`lib/app/home_placeholder.dart`) that must be removed when screen 15 is built. Registration, OTP and password
-reset are tested with a fake repository only. No Android / iOS build.
+### Verified (against `scripts/dev.py --demo`)
+- `flutter analyze`: no issues. Offline: sign-in, booking rules, confirmations and failure states.
+- `test/live` screens: 116 routes open without errors or layout overflow at 390x844 and at 320x640 with 1.3 text.
+- `test/live` actions (each passed; not all in one run, because of the sign-in rate limit and test data):
+  address book, stitching order and cancellation, alteration order with photos, measurement versions and
+  deletion, search / filter / favourite, profile, preferences, theme, ticket, AI chat, try-on, chat, fitting
+  cancellation, revision, issue, tracking, delivery confirmation and review.
+- Found and fixed by these runs: overflow on narrow screens, back navigation on screens opened from a link,
+  delivery address not preselected, own-garment try-on photo rejected by the server.
+
+### Not verified
+Android / iOS builds and devices, camera, location, dialler and share plugins on a device, pixel comparison with
+the collages, online payment checkout, successful AI measurement with the real pose model.
 
 ## Phase 02 handoff — admin dashboard (2026-11-28)
 

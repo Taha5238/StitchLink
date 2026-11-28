@@ -1,0 +1,23 @@
+name: stitchlink_mobile_kit
+description: Data plumbing and widgets shared by the StitchLink mobile apps. No business rules, no endpoint paths.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.12.2
+  flutter: ">=3.44.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^3.5.0
+  image_picker: ^1.2.1
+  stitchlink_core:
+    path: ../stitchlink_core
+  stitchlink_design_system:
+    path: ../stitchlink_design_system
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0

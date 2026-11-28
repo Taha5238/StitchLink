@@ -5,18 +5,70 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:stitchlink_core/stitchlink_core.dart';
+import 'package:stitchlink_mobile_kit/stitchlink_mobile_kit.dart';
 
 import '../core/config.dart';
 import '../data/repositories_impl.dart';
+import '../domain/customer_api.dart';
 import '../domain/entities.dart';
 import '../domain/repositories.dart';
 
 part 'view_models.freezed.dart';
 
-final tokenStoreProvider = Provider<TokenStore>((ref) => const SecureTokenStore('stitchlink.customer.refresh'));
-final apiClientProvider = Provider<ApiClient>(
-  (ref) => ApiClient(baseUrl: AppConfig.apiBaseUrl, store: ref.watch(tokenStoreProvider)),
+/// The app's own settings for the shared providers.
+final appOverrides = [
+  apiBaseUrlProvider.overrideWithValue(AppConfig.apiBaseUrl),
+  tokenStoreProvider.overrideWithValue(const SecureTokenStore('stitchlink.customer.refresh')),
+  signedInProvider.overrideWith((ref) => ref.watch(sessionProvider) is SignedIn),
+];
+
+final deviceProvider = Provider<DeviceActions>((ref) => PluginDeviceActions());
+final searchHistoryProvider = Provider<SearchHistory>((ref) => PrefsSearchHistory());
+
+final platformProvider = FutureProvider<JsonMap>(
+  (ref) async => asMap(await ref.watch(dataRepositoryProvider).read(Queries.platform())),
 );
+
+/// The device position once the visitor has allowed it.
+class LocationViewModel extends Notifier<(double, double)?> {
+  @override
+  (double, double)? build() => null;
+
+  /// Returns null on success, otherwise why the position is not available.
+  Future<String?> request() async {
+    try {
+      state = await ref.read(deviceProvider).position();
+      return null;
+    } on DeviceException catch (e) {
+      return e.message;
+    }
+  }
+}
+
+final locationProvider = NotifierProvider<LocationViewModel, (double, double)?>(LocationViewModel.new);
+
+/// The light or dark choice from the profile settings.
+class ThemeViewModel extends Notifier<String> {
+  @override
+  String build() {
+    if (ref.watch(signedInProvider)) _load();
+    return 'light';
+  }
+
+  Future<void> _load() async {
+    try {
+      final profile = asMap(await ref.read(dataRepositoryProvider).read(Queries.profile()));
+      if (ref.mounted) state = profile.text('theme', 'light');
+    } on ApiException {
+      // The default theme is fine until the profile can be read.
+    }
+  }
+
+  void choose(String value) => state = value;
+}
+
+final themeProvider = NotifierProvider<ThemeViewModel, String>(ThemeViewModel.new);
+
 final authRepositoryProvider = Provider<AuthRepository>(
   (ref) => ApiAuthRepository(
     AuthApi(
@@ -35,6 +87,8 @@ final contentPageProvider = FutureProvider.autoDispose.family<ContentPage, Strin
   (ref, slug) => ref.watch(contentRepositoryProvider).page(slug),
 );
 
+const sessionExpiredNotice = 'Your session has expired. Please sign in again.';
+
 /// Where the visitor is in signing in.
 @freezed
 sealed class SessionState with _$SessionState {
@@ -45,10 +99,16 @@ sealed class SessionState with _$SessionState {
   const factory SessionState.signedOut({String? notice}) = SignedOut;
 
   /// A one-time code was sent to confirm a new account.
-  const factory SessionState.verifying({required String identifier, required OtpInfo otp}) = Verifying;
+  const factory SessionState.verifying({
+    required String identifier,
+    required OtpInfo otp,
+    @Default(false) bool registered,
+  }) = Verifying;
   const factory SessionState.secondFactor({required String challenge, required String method, required bool remember}) =
       SecondFactor;
-  const factory SessionState.signedIn(CustomerUser user) = SignedIn;
+
+  /// [isNew] sends a freshly verified account through profile setup.
+  const factory SessionState.signedIn(CustomerUser user, {@Default(false) bool isNew}) = SignedIn;
 }
 
 class SessionViewModel extends Notifier<SessionState> {
@@ -57,7 +117,7 @@ class SessionViewModel extends Notifier<SessionState> {
   @override
   SessionState build() {
     ref.watch(apiClientProvider).onSessionExpired = () =>
-        state = const SessionState.signedOut(notice: 'Your session has expired. Please sign in again.');
+        state = const SessionState.signedOut(notice: sessionExpiredNotice);
     Future.microtask(_start);
     return const SessionState.starting();
   }
@@ -119,13 +179,13 @@ class SessionViewModel extends Notifier<SessionState> {
       password: password,
       acceptTerms: acceptTerms,
     );
-    state = SessionState.verifying(identifier: otp.destination, otp: otp);
+    state = SessionState.verifying(identifier: otp.destination, otp: otp, registered: true);
   }
 
   Future<void> submitCode(String code) async {
     switch (state) {
-      case Verifying(:final identifier):
-        state = SessionState.signedIn(await _auth.verify(identifier, code));
+      case Verifying(:final identifier, :final registered):
+        state = SessionState.signedIn(await _auth.verify(identifier, code), isNew: registered);
       case SecondFactor(:final challenge, :final remember):
         state = SessionState.signedIn(await _auth.completeTwoFactor(challenge, code, remember: remember));
       default:
@@ -138,6 +198,12 @@ class SessionViewModel extends Notifier<SessionState> {
   }
 
   void cancel() => state = const SessionState.signedOut();
+
+  /// The server has ended the account's session (deactivation or deletion).
+  Future<void> ended(String notice) async {
+    await ref.read(apiClientProvider).clearSession();
+    state = SessionState.signedOut(notice: notice);
+  }
 
   Future<void> signOut() async {
     try {

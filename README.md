@@ -7,7 +7,7 @@ and riders.
 |---|---|---|
 | Backend | `backend/` | Built and tested; external providers need credentials |
 | Admin dashboard | `apps/admin_dashboard/` | 140 screens built and tested against the dev backend; visual review pending |
-| Customer app | `apps/customer_app/` | In progress: screens 01–10 of 150 |
+| Customer app | `apps/customer_app/` | 150 screens (some partly, see the inventory); no device build yet |
 | Tailor app | `apps/tailor_app/` | Not started |
 | Rider app | `apps/rider_app/` | Not started |
 | Shared packages | `packages/` | Design system and infrastructure |

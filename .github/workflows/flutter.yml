@@ -35,6 +35,20 @@ jobs:
       - run: flutter analyze
       - run: flutter test
 
+  mobile-kit:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/stitchlink_mobile_kit
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.44.7"
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+
   admin-dashboard:
     runs-on: ubuntu-latest
     defaults:

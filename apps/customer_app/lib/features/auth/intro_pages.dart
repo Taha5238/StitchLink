@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:stitchlink_design_system/stitchlink_design_system.dart';
 
 import '../../presentation/view_models.dart';
+import '../states/states.dart';
 
 /// 01.
 class SplashPage extends StatelessWidget {
@@ -157,11 +158,28 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
 }
 
 /// 06.
-class WelcomePage extends ConsumerWidget {
+class WelcomePage extends ConsumerStatefulWidget {
   const WelcomePage({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<WelcomePage> createState() => _WelcomePageState();
+}
+
+class _WelcomePageState extends ConsumerState<WelcomePage> {
+  @override
+  void initState() {
+    super.initState();
+    // 147: an ended session is announced once.
+    final session = ref.read(sessionProvider);
+    if (session is SignedOut && session.notice == sessionExpiredNotice) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) showSessionExpired(context);
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final theme = Theme.of(context).textTheme;
     final session = ref.watch(sessionProvider);
     final notice = session is SignedOut ? session.notice : null;
