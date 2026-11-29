@@ -316,6 +316,29 @@ void main() {
     expect(app.data.command('PATCH /workshops/me/settings').body, containsPair('accepting_orders', false));
   });
 
+  testWidgets('working hours are saved day by day', (tester) async {
+    final app = await _App.start(
+      tester,
+      responses: {
+        '/tailors/me': {
+          ..._tailor('approved'),
+          'workshop': {
+            'hours': [
+              {'weekday': 0, 'is_open': true, 'opens': '09:00:00', 'closes': '17:00:00'},
+              {'weekday': 5, 'is_open': true, 'opens': '12:00:00', 'closes': '15:00:00'},
+            ],
+          },
+        },
+      },
+    );
+    await app.open('/workshop/hours');
+    await app.tap(find.byType(Switch).first);
+    await app.press('Save Working Hours');
+    final days = (app.data.command('PUT /workshops/me/hours').body! as Map)['days'] as List;
+    expect(days.first, {'weekday': 0, 'is_open': false});
+    expect(days[5], {'weekday': 5, 'is_open': true, 'opens': '12:00:00', 'closes': '15:00:00'});
+  });
+
   testWidgets('a withdrawal is confirmed and sent once', (tester) async {
     final app = await _App.start(
       tester,

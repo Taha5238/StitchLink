@@ -498,7 +498,7 @@ class _SetupPageState extends ConsumerState<SetupPage> {
       0 => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Icon(Icons.assignment_ind_outlined, size: 96, color: SlColors.primary),
+          const SlGlyph(Icons.assignment_ind_outlined, size: 96, color: SlColors.primary),
           const Gap(),
           const Text(
             "Let's set up your rider profile so you can start receiving pickup and delivery orders.",
@@ -534,7 +534,7 @@ class _SetupPageState extends ConsumerState<SetupPage> {
           IconButton(
             tooltip: 'Settings',
             onPressed: () => context.push('/settings'),
-            icon: const Icon(Icons.settings_outlined),
+            icon: const SlGlyph(Icons.settings_outlined),
           ),
         ],
         children: [
@@ -573,7 +573,7 @@ class _Review extends ConsumerWidget {
           for (final (title, step, done) in rows)
             SlTile(
               title: title,
-              trailing: Icon(
+              trailing: SlGlyph(
                 done ? Icons.check_circle : Icons.error_outline,
                 color: done ? SlColors.success : SlColors.warning,
                 semanticLabel: done ? 'Complete' : 'Incomplete',
@@ -612,7 +612,7 @@ class PendingPage extends ConsumerWidget {
         IconButton(
           tooltip: 'Settings',
           onPressed: () => context.push('/settings'),
-          icon: const Icon(Icons.settings_outlined),
+          icon: const SlGlyph(Icons.settings_outlined),
         ),
       ],
       onRefresh: () async => ref.invalidate(riderProvider),

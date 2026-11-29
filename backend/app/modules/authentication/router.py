@@ -32,6 +32,16 @@ def register(body: s.RegisterIn, db: Session = Depends(get_db)):
     return {"data": service.register(db, body)}
 
 
+@router.post(
+    "/register-firebase",
+    status_code=201,
+    response_model=Data[s.TokenOut],
+    dependencies=[rate_limit("register", 10)],
+)
+def register_firebase(body: s.RegisterFirebaseIn, request: Request, db: Session = Depends(get_db)):
+    return {"data": service.register_firebase(db, body, *_origin(request))}
+
+
 @router.post("/verify", response_model=Data[s.TokenOut], dependencies=[rate_limit("verify", 20)])
 def verify(body: s.VerifyOtpIn, request: Request, db: Session = Depends(get_db)):
     return {"data": service.verify_contact(db, body, *_origin(request))}
@@ -56,6 +66,11 @@ def login_two_factor(body: s.TwoFactorLoginIn, request: Request, db: Session = D
 @router.post("/google", response_model=Data[s.TokenOut], dependencies=[rate_limit("google", 20)])
 def google(body: s.GoogleLoginIn, request: Request, db: Session = Depends(get_db)):
     return {"data": service.google_login(db, body, *_origin(request))}
+
+
+@router.post("/firebase-phone", response_model=Data[s.TokenOut], dependencies=[rate_limit("firebase-phone", 20)])
+def firebase_phone(body: s.FirebasePhoneLoginIn, request: Request, db: Session = Depends(get_db)):
+    return {"data": service.firebase_phone_login(db, body, *_origin(request))}
 
 
 @router.post("/refresh", response_model=Data[s.TokenOut], dependencies=[rate_limit("refresh", 60)])
@@ -98,6 +113,14 @@ def logout_all(keep_current: bool = False, auth: Auth = Depends(current_auth), d
 def change_password(body: s.ChangePasswordIn, auth: Auth = Depends(current_auth), db: Session = Depends(get_db)):
     service.change_password(db, auth.user, auth.session.id, body)
     return _ok("Password updated.")
+
+
+@router.post("/verify-phone-firebase", response_model=OK)
+def verify_phone_firebase(
+    body: s.FirebaseVerifyPhoneIn, auth: Auth = Depends(current_auth), db: Session = Depends(get_db)
+):
+    phone = service.verify_phone_firebase(db, auth.user, body.id_token)
+    return _ok(f"Phone number {phone} verified.")
 
 
 @router.get("/sessions", response_model=Data[list[s.SessionOut]])

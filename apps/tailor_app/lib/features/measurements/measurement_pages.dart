@@ -35,17 +35,17 @@ class _MeasurementsPageState extends State<MeasurementsPage> {
             minWidth: 140,
             spacing: SlSpace.xs,
             children: [
-              Metric('Customers', '${s['customers']}', icon: Icons.people_outline),
-              Metric('Measurement Profiles', '${s['profiles']}', icon: Icons.layers_outlined),
-              Metric('Total Versions', '${s['versions']}', icon: Icons.description_outlined),
-              Metric('Recent Updates', '${s['recent_updates']}', icon: Icons.update),
+              Metric('Customers', '${s['customers']}', icon: Icons.people_outline, stacked: true),
+              Metric('Measurement Profiles', '${s['profiles']}', icon: Icons.layers_outlined, stacked: true),
+              Metric('Total Versions', '${s['versions']}', icon: Icons.description_outlined, stacked: true),
+              Metric('Recent Updates', '${s['recent_updates']}', icon: Icons.update, stacked: true),
             ],
           );
         },
       ),
       const Gap(),
       TextField(
-        decoration: const InputDecoration(labelText: 'Search customer', prefixIcon: Icon(Icons.search)),
+        decoration: const InputDecoration(labelText: 'Search customer', prefixIcon: SlGlyph(Icons.search)),
         onChanged: (v) => setState(() => _search = v.trim().toLowerCase()),
       ),
       const Gap(),
@@ -104,7 +104,7 @@ class _MeasurementProfilePageState extends ConsumerState<MeasurementProfilePage>
           ? null
           : FilledButton.icon(
               onPressed: () => context.push('/measurements/${widget.profileId}/edit'),
-              icon: const Icon(Icons.edit_outlined),
+              icon: const SlGlyph(Icons.edit_outlined),
               label: const Text('Update Measurements'),
             ),
       children: [
@@ -118,6 +118,7 @@ class _MeasurementProfilePageState extends ConsumerState<MeasurementProfilePage>
           ),
           const Gap(),
           SlChoices<int>(
+            row: true,
             options: const {0: 'Profile', 1: 'Measurements', 2: 'History'},
             value: _tab,
             onChanged: (v) => setState(() => _tab = v),
@@ -161,7 +162,7 @@ class _MeasurementProfilePageState extends ConsumerState<MeasurementProfilePage>
                     Commands.confirmVersion('${current['id']}'),
                     success: 'Measurements confirmed',
                   ),
-                  icon: const Icon(Icons.verified_outlined),
+                  icon: const SlGlyph(Icons.verified_outlined),
                   label: const Text('Confirm These Measurements'),
                 )
               else

@@ -76,11 +76,7 @@ class _TryOnPageState extends ConsumerState<TryOnPage> {
         <Widget>[
           const Text('See how outfits look on you before stitching.', textAlign: TextAlign.center),
           const Gap(SlSpace.lg),
-          const CircleAvatar(
-            radius: 72,
-            backgroundColor: SlColors.blush,
-            child: Icon(Icons.checkroom, size: 72, color: SlColors.primary),
-          ),
+          const Center(child: SlArt(SlArtwork.mannequin, height: 180)),
           const Gap(SlSpace.lg),
           const SlTiles([
             SlTile(title: 'Try any design virtually on your photo', icon: Icons.photo_outlined),
@@ -89,7 +85,7 @@ class _TryOnPageState extends ConsumerState<TryOnPage> {
           ]),
           OutlinedButton.icon(
             onPressed: () => context.push('/tryon/looks'),
-            icon: const Icon(Icons.favorite_border),
+            icon: const SlGlyph(Icons.favorite_border),
             label: const Text('My Try-On Looks'),
           ),
         ],
@@ -125,7 +121,7 @@ class _TryOnPageState extends ConsumerState<TryOnPage> {
           const Gap(),
           OutlinedButton.icon(
             onPressed: _photo,
-            icon: const Icon(Icons.refresh),
+            icon: const SlGlyph(Icons.refresh),
             label: const Text('Choose Another Photo'),
           ),
         ],
@@ -134,7 +130,7 @@ class _TryOnPageState extends ConsumerState<TryOnPage> {
         'Select Outfit',
         OutlinedButton.icon(
           onPressed: busy ? null : _ownGarment,
-          icon: const Icon(Icons.add_photo_alternate_outlined),
+          icon: const SlGlyph(Icons.add_photo_alternate_outlined),
           label: const Text('Use My Own Garment Photo'),
         ),
         <Widget>[
@@ -156,6 +152,7 @@ class _TryOnPageState extends ConsumerState<TryOnPage> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   SlChoices<String>(
+                    row: true,
                     options: {'': 'All', for (final c in categories) c: SlFormat.title(c)},
                     value: _category,
                     onChanged: (v) => setState(() => _category = v),
@@ -270,7 +267,7 @@ class _TryOnJobPageState extends ConsumerState<TryOnJobPage> {
       title: _compare ? 'Compare Look' : 'Virtual Try-On',
       actions: job == null
           ? null
-          : [IconButton(tooltip: 'Delete look', onPressed: _delete, icon: const Icon(Icons.delete_outline))],
+          : [IconButton(tooltip: 'Delete look', onPressed: _delete, icon: const SlGlyph(Icons.delete_outline))],
       bottom: !done
           ? null
           : Row(
@@ -278,7 +275,7 @@ class _TryOnJobPageState extends ConsumerState<TryOnJobPage> {
                 Expanded(
                   child: OutlinedButton.icon(
                     onPressed: () => context.leave(),
-                    icon: const Icon(Icons.refresh),
+                    icon: const SlGlyph(Icons.refresh),
                     label: const Text('Try Another'),
                   ),
                 ),
@@ -291,7 +288,7 @@ class _TryOnJobPageState extends ConsumerState<TryOnJobPage> {
                       Commands.saveLook(widget.jobId, !job.flag('is_saved')),
                       success: job.flag('is_saved') ? 'Removed from your looks' : 'Look saved',
                     ),
-                    icon: Icon(job!.flag('is_saved') ? Icons.bookmark : Icons.bookmark_border),
+                    icon: SlGlyph(job!.flag('is_saved') ? Icons.bookmark : Icons.bookmark_border),
                     label: Text(job.flag('is_saved') ? 'Saved' : 'Save Look'),
                   ),
                 ),
@@ -318,7 +315,7 @@ class _TryOnJobPageState extends ConsumerState<TryOnJobPage> {
           ),
         ] else if (!done) ...[
           const Gap(SlSpace.xxl),
-          const Icon(Icons.checkroom, size: 80, color: SlColors.primary),
+          const SlGlyph(Icons.checkroom, size: 80, color: SlColors.primary),
           const Gap(),
           Text('Creating Your Look...', style: Theme.of(context).textTheme.titleLarge, textAlign: TextAlign.center),
           const Gap(),
@@ -374,13 +371,13 @@ class _TryOnJobPageState extends ConsumerState<TryOnJobPage> {
                 );
               }
             },
-            icon: const Icon(Icons.share_outlined),
+            icon: const SlGlyph(Icons.share_outlined),
             label: const Text('Share'),
           ),
           const Gap(SlSpace.xs),
           OutlinedButton.icon(
             onPressed: () => context.push('/book/stitching'),
-            icon: const Icon(Icons.content_cut),
+            icon: const SlGlyph(Icons.content_cut),
             label: const Text('Continue with a Stitching Order'),
           ),
         ],
@@ -405,6 +402,7 @@ class _SavedLooksPageState extends State<SavedLooksPage> {
     title: 'My Try-On Looks',
     children: [
       SlChoices<bool>(
+        row: true,
         options: const {true: 'Saved', false: 'All Looks'},
         value: _saved,
         onChanged: (v) => setState(() => _saved = v),

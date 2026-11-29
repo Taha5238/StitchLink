@@ -207,7 +207,7 @@ class LiveMapPage extends ConsumerWidget {
       actions: [
         OutlinedButton.icon(
           onPressed: () => ref.read(dataVersionProvider.notifier).bump(),
-          icon: const Icon(Icons.refresh),
+          icon: const SlGlyph(Icons.refresh),
           label: const Text('Refresh'),
         ),
       ],
@@ -283,7 +283,7 @@ class TaskDetailPage extends ConsumerWidget {
               if (const {'pending', 'assigned', 'accepted', 'failed'}.contains(status))
                 OutlinedButton.icon(
                   onPressed: () => rescheduleTask(context, id),
-                  icon: const Icon(Icons.event_repeat),
+                  icon: const SlGlyph(Icons.event_repeat),
                   label: const Text('Reschedule'),
                 ),
               if (open)
@@ -294,7 +294,7 @@ class TaskDetailPage extends ConsumerWidget {
                     fields: [Field('amount', 'Amount', type: FieldType.decimal, initial: t['incentive'])],
                     submit: (b) => Commands.incentive(id, '${b['amount']}'),
                   ),
-                  icon: const Icon(Icons.add_card),
+                  icon: const SlGlyph(Icons.add_card),
                   label: const Text('Incentive'),
                 ),
               if (open && beforePickup)
@@ -306,7 +306,7 @@ class TaskDetailPage extends ConsumerWidget {
                     action: 'Cancel trip',
                     submit: (b) => Commands.cancelTask(id, '${b['reason']}'),
                   ),
-                  icon: const Icon(Icons.cancel_outlined),
+                  icon: const SlGlyph(Icons.cancel_outlined),
                   label: const Text('Cancel trip'),
                 ),
             ],

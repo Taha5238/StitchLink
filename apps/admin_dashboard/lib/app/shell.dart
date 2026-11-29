@@ -43,13 +43,16 @@ class _AdminShellState extends ConsumerState<AdminShell> {
       drawer: mobile
           ? Drawer(
               backgroundColor: SlColors.primaryDark,
-              child: SafeArea(
-                child: Builder(
-                  builder: (context) => _Sidebar(
-                    user: user,
-                    path: path,
-                    expanded: true,
-                    onSelected: () => Scaffold.of(context).closeDrawer(),
+              child: Container(
+                decoration: const BoxDecoration(gradient: SlGradients.burgundy),
+                child: SafeArea(
+                  child: Builder(
+                    builder: (context) => _Sidebar(
+                      user: user,
+                      path: path,
+                      expanded: true,
+                      onSelected: () => Scaffold.of(context).closeDrawer(),
+                    ),
                   ),
                 ),
               ),
@@ -70,12 +73,10 @@ class _AdminShellState extends ConsumerState<AdminShell> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   if (!mobile)
-                    Material(
-                      color: SlColors.primaryDark,
-                      child: SizedBox(
-                        width: expanded ? _sidebarWidth : _railWidth,
-                        child: _Sidebar(user: user, path: path, expanded: expanded),
-                      ),
+                    Container(
+                      width: expanded ? _sidebarWidth : _railWidth,
+                      decoration: const BoxDecoration(gradient: SlGradients.burgundy),
+                      child: _Sidebar(user: user, path: path, expanded: expanded),
                     ),
                   Expanded(child: widget.child),
                 ],
@@ -127,13 +128,23 @@ class _Sidebar extends StatelessWidget {
         height: 44,
         padding: const EdgeInsets.symmetric(horizontal: SlSpace.sm),
         decoration: BoxDecoration(
-          color: selected ? SlColors.primaryLight : null,
+          gradient: selected ? SlGradients.burgundySoft : null,
+          color: selected ? null : Colors.transparent,
           borderRadius: BorderRadius.circular(SlRadius.medium),
+          boxShadow: selected
+              ? [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.18),
+                    blurRadius: 4,
+                    offset: const Offset(0, 2),
+                  ),
+                ]
+              : null,
         ),
         child: Row(
           mainAxisAlignment: expanded ? MainAxisAlignment.start : MainAxisAlignment.center,
           children: [
-            Icon(item.icon, color: white, size: 20, semanticLabel: expanded ? null : item.label),
+            SlGlyph(item.icon, color: white, size: 20, semanticLabel: expanded ? null : item.label),
             if (expanded) ...[
               const SizedBox(width: SlSpace.sm),
               Expanded(
@@ -172,14 +183,14 @@ class _TopBar extends ConsumerWidget {
     final wide = width >= SlBreakpoints.tablet;
 
     return Container(
-      color: SlColors.primary,
+      decoration: const BoxDecoration(gradient: SlGradients.burgundy),
       height: 64,
       padding: const EdgeInsets.symmetric(horizontal: SlSpace.xs),
       child: IconTheme(
         data: const IconThemeData(color: white),
         child: Row(
           children: [
-            IconButton(tooltip: 'Menu', color: white, onPressed: onMenu, icon: const Icon(Icons.menu)),
+            IconButton(tooltip: 'Menu', color: white, onPressed: onMenu, icon: const SlGlyph(Icons.menu)),
             if (width < 480) const SlMark(size: 26, color: white) else const SlLogo(height: 26, color: white),
             if (wide) ...[
               Container(
@@ -202,13 +213,26 @@ class _TopBar extends ConsumerWidget {
                         child: TextField(
                           style: const TextStyle(color: SlColors.textPrimary),
                           textInputAction: TextInputAction.search,
-                          decoration: const InputDecoration(
+                          decoration: InputDecoration(
                             isDense: true,
                             filled: true,
                             fillColor: SlColors.surface,
                             hintText: 'Search anything...',
-                            hintStyle: TextStyle(color: SlColors.textSecondary),
-                            prefixIcon: Icon(Icons.search, color: SlColors.textSecondary),
+                            hintStyle: const TextStyle(color: SlColors.textSecondary),
+                            prefixIcon: const SlGlyph(Icons.search, color: SlColors.textSecondary),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(SlRadius.xlarge),
+                              borderSide: BorderSide.none,
+                            ),
+                            enabledBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(SlRadius.xlarge),
+                              borderSide: BorderSide.none,
+                            ),
+                            focusedBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(SlRadius.xlarge),
+                              borderSide: const BorderSide(color: SlColors.primary, width: 1.5),
+                            ),
+                            contentPadding: const EdgeInsets.symmetric(horizontal: SlSpace.md, vertical: SlSpace.sm),
                           ),
                           onSubmitted: (v) =>
                               context.go(Uri(path: '/search', queryParameters: {'q': v.trim()}).toString()),
@@ -222,14 +246,14 @@ class _TopBar extends ConsumerWidget {
                 tooltip: 'Search',
                 color: white,
                 onPressed: () => context.go('/search'),
-                icon: const Icon(Icons.search),
+                icon: const SlGlyph(Icons.search),
               ),
             if (search && wide)
               IconButton(
                 tooltip: 'Activity Center',
                 color: white,
                 onPressed: () => context.go('/activity'),
-                icon: const Icon(Icons.history),
+                icon: const SlGlyph(Icons.history),
               ),
             IconButton(
               tooltip: unread == 0 ? 'Notifications' : '$unread unread notifications',
@@ -238,7 +262,7 @@ class _TopBar extends ConsumerWidget {
               icon: Badge(
                 isLabelVisible: unread > 0,
                 label: Text(unread > 99 ? '99+' : '$unread'),
-                child: const Icon(Icons.notifications_outlined),
+                child: const SlGlyph(Icons.notifications_outlined),
               ),
             ),
             _UserMenu(user: user, showName: wide),
@@ -287,7 +311,7 @@ class _UserMenu extends ConsumerWidget {
                   Text(user.roleName, style: const TextStyle(color: white, fontSize: 11)),
                 ],
               ),
-              const Icon(Icons.expand_more, color: white),
+              const SlGlyph(Icons.expand_more, color: white),
             ],
           ],
         ),
@@ -304,7 +328,7 @@ Future<void> showLogoutDialog(BuildContext context, WidgetRef ref) async {
     context: context,
     builder: (context) => StatefulBuilder(
       builder: (context, setState) => AlertDialog(
-        icon: const Icon(Icons.logout, color: SlColors.primary),
+        icon: const SlGlyph(Icons.logout, color: SlColors.primary),
         title: const Text('Logout', textAlign: TextAlign.center),
         content: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 380),

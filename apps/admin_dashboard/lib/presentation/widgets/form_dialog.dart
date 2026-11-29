@@ -226,7 +226,7 @@ class _FormDialogState extends ConsumerState<_FormDialog> {
                 Text(id.isEmpty ? 'No file selected' : 'File ready'),
                 TextButton.icon(
                   onPressed: _busy ? null : () => _pickFile(field),
-                  icon: const Icon(Icons.upload_file),
+                  icon: const SlGlyph(Icons.upload_file),
                   label: Text(id.isEmpty ? 'Choose image' : 'Replace'),
                 ),
               ],

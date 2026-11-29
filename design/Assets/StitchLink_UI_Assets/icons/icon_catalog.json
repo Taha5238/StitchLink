@@ -1,0 +1,8 @@
+{
+  "format": "SVG",
+  "viewBox": "0 0 24 24",
+  "stroke": "#7A0D2C",
+  "strokeWidth": 1.7,
+  "count": 90,
+  "usage": "Use flutter_svg in Flutter projects. Icons are editable SVG line icons."
+}

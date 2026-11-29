@@ -94,7 +94,7 @@ class _RegistrationPageState extends ConsumerState<RegistrationPage> {
           IconButton(
             tooltip: 'Settings',
             onPressed: () => context.push('/settings'),
-            icon: const Icon(Icons.settings_outlined),
+            icon: const SlGlyph(Icons.settings_outlined),
           ),
         ],
         children: [
@@ -129,11 +129,7 @@ class _Intro extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      const CircleAvatar(
-        radius: 64,
-        backgroundColor: SlColors.blush,
-        child: Icon(Icons.content_cut, size: 64, color: SlColors.primary),
-      ),
+      const Center(child: SlArt(SlArtwork.sewingMachine, height: 180)),
       const Gap(),
       const Text(
         "Let's set up your profile, workshop and services to start receiving stitching orders.",
@@ -193,7 +189,7 @@ class _Review extends ConsumerWidget {
           for (final (title, step, done) in rows)
             SlTile(
               title: title,
-              trailing: Icon(
+              trailing: SlGlyph(
                 done ? Icons.check_circle : Icons.error_outline,
                 color: done ? SlColors.success : SlColors.warning,
                 semanticLabel: done ? 'Complete' : 'Incomplete',
@@ -230,7 +226,7 @@ class PendingPage extends ConsumerWidget {
         IconButton(
           tooltip: 'Settings',
           onPressed: () => context.push('/settings'),
-          icon: const Icon(Icons.settings_outlined),
+          icon: const SlGlyph(Icons.settings_outlined),
         ),
       ],
       onRefresh: () async => ref.invalidate(tailorProvider),

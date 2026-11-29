@@ -44,6 +44,37 @@ class ApiAuthRepository implements AuthRepository {
   }
 
   @override
+  Future<SessionUser> firebasePhoneLogin(
+    String idToken, {
+    String? adminEmail,
+    String? adminPassword,
+    bool remember = true,
+  }) async {
+    final response = await _api.request(
+      'POST',
+      '/auth/firebase-phone',
+      body: {
+        'account_type': 'admin',
+        'id_token': idToken,
+        if (adminEmail != null && adminEmail.trim().isNotEmpty) 'admin_email': adminEmail.trim(),
+        if (adminPassword != null && adminPassword.isNotEmpty) 'admin_password': adminPassword,
+        ..._device,
+      },
+    );
+    final data = response['data'] as Json;
+    return _open(data, remember);
+  }
+
+  @override
+  Future<void> verifyPhoneFirebase(String idToken) async {
+    await _api.request(
+      'POST',
+      '/auth/verify-phone-firebase',
+      body: {'id_token': idToken},
+    );
+  }
+
+  @override
   Future<SessionUser?> restore() async {
     final tokens = await _api.restore();
     return tokens == null ? null : SessionUser.fromJson(tokens['user'] as Json);

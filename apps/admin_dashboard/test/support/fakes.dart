@@ -39,6 +39,17 @@ class FakeAuthRepository implements AuthRepository {
   }
 
   @override
+  Future<SessionUser> firebasePhoneLogin(
+    String idToken, {
+    String? adminEmail,
+    String? adminPassword,
+    bool remember = true,
+  }) async => superAdmin;
+
+  @override
+  Future<void> verifyPhoneFirebase(String idToken) async {}
+
+  @override
   Future<SessionUser?> restore() async => saved;
 
   @override

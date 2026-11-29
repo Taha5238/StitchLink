@@ -87,7 +87,7 @@ class _AccountEndFormState extends ConsumerState<_AccountEndForm> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Icon(Icons.delete_forever_outlined, size: 56, color: SlColors.error),
+        const SlGlyph(Icons.delete_forever_outlined, size: 56, color: SlColors.error),
         const Gap(),
         Text(
           widget.permanent ? 'Delete Your Account?' : 'Deactivate Account?',
@@ -125,7 +125,7 @@ class SettingsPage extends ConsumerWidget {
     title: 'App Settings',
     bottom: OutlinedButton.icon(
       onPressed: () => confirmLogout(context, ref),
-      icon: const Icon(Icons.logout),
+      icon: const SlGlyph(Icons.logout),
       label: const Text('Log Out'),
     ),
     children: [
@@ -217,7 +217,7 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
                           final id = await pickAndUpload(context, ref, 'avatar');
                           if (id != null && mounted) setState(() => _avatar = id);
                         },
-                  icon: const Icon(Icons.photo_camera, size: 18),
+                  icon: const SlGlyph(Icons.photo_camera, size: 18),
                 ),
               ),
             ],
@@ -226,7 +226,7 @@ class _ProfileFormState extends ConsumerState<ProfileForm> {
         const Gap(SlSpace.lg),
         TextField(
           controller: _name,
-          decoration: const InputDecoration(labelText: 'Full Name', prefixIcon: Icon(Icons.person_outline)),
+          decoration: const InputDecoration(labelText: 'Full Name', prefixIcon: SlGlyph(Icons.person_outline)),
         ),
         const Gap(),
         if (widget.profile['phone'] != null) SlInfoRow('Phone Number', widget.profile.text('phone')),
@@ -304,7 +304,7 @@ class SecurityPage extends ConsumerWidget {
                         SharedCommands.revokeSession('${s['id']}'),
                         success: 'Device signed out',
                       ),
-                      icon: const Icon(Icons.logout),
+                      icon: const SlGlyph(Icons.logout),
                     ),
             ),
         ]),
@@ -562,7 +562,7 @@ class _TwoFactorPageState extends ConsumerState<TwoFactorPage> {
         onPressed: setup == null ? () => _start(method) : () => _confirm(method),
       ),
       children: [
-        const Icon(Icons.verified_user_outlined, size: 64, color: SlColors.primary),
+        const SlGlyph(Icons.verified_user_outlined, size: 64, color: SlColors.primary),
         const Text('Add an extra layer of security to your account.', textAlign: TextAlign.center),
         const Gap(),
         if (setup == null) ...[

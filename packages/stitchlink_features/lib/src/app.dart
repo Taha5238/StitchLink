@@ -98,8 +98,8 @@ class ProviderApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) => MaterialApp.router(
     title: ref.watch(appSpecProvider).name,
     debugShowCheckedModeBanner: false,
-    theme: buildStitchLinkTheme(useGoogleFonts: useGoogleFonts),
-    darkTheme: buildStitchLinkTheme(useGoogleFonts: useGoogleFonts, brightness: Brightness.dark),
+    theme: _theme(Brightness.light),
+    darkTheme: _theme(Brightness.dark),
     themeMode: switch (ref.watch(themeProvider)) {
       'dark' => ThemeMode.dark,
       'system' => ThemeMode.system,
@@ -107,4 +107,7 @@ class ProviderApp extends ConsumerWidget {
     },
     routerConfig: router,
   );
+
+  ThemeData _theme(Brightness brightness) =>
+      buildStitchLinkTheme(useGoogleFonts: useGoogleFonts, brightness: brightness, switchColor: SlColors.success);
 }

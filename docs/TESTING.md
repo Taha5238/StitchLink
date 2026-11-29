@@ -38,6 +38,14 @@ a tailor, collected by the rider (parcel code), produced, delivered (delivery co
 and reviewed. The rider's steps run in the rider app; the customer's and tailor's steps use the public API (they are
 exercised through their own apps in those apps' suites).
 
+### Comparing screens with the designs
+
+Each app's `test/design/shots_test.dart` opens screens against the running backend and saves screenshots; it is
+skipped unless `--dart-define=SHOTS=<folder>` is given. `--dart-define=BATCH=<name>` picks the group of screens
+(see `_routes` / `_steps` in the file), together with the same `LIVE_*` values as the live suites.
+`python tool/contact_sheet.py <sheet.png> <screenshots...>` (needs Pillow) lays them out like a design collage.
+Test runs only load Roboto, so emoji and a few symbols appear as boxes. The comparison itself is done by eye.
+
 Live suites create records in the development database, sign-ins are limited to 20 per minute, and
 `backend/scripts/scenario.py` prepares orders in later stages. They are not run in CI. No test runs on an Android or
 iOS device: camera, location, dialler, share and scanning plugins are replaced by stand-ins.

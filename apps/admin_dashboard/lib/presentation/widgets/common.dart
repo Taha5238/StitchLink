@@ -76,7 +76,7 @@ class PageBody extends StatelessWidget {
                   IconButton(
                     tooltip: 'Back',
                     onPressed: () => context.canPop() ? context.pop() : context.go('/dashboard'),
-                    icon: const Icon(Icons.arrow_back),
+                    icon: const SlGlyph(Icons.arrow_back),
                   ),
                 Flexible(
                   child: Column(
@@ -184,7 +184,7 @@ Future<bool> confirm(
   final answer = await showDialog<bool>(
     context: context,
     builder: (context) => AlertDialog(
-      icon: Icon(
+      icon: SlGlyph(
         destructive ? Icons.warning_amber_rounded : Icons.help_outline,
         color: destructive ? SlColors.error : null,
       ),
@@ -265,16 +265,16 @@ class StoredImage extends ConsumerWidget {
       child: child,
     );
     final id = fileId;
-    if (id == null) return box(const Icon(Icons.image_not_supported_outlined, color: SlColors.muted));
+    if (id == null) return box(const SlGlyph(Icons.image_not_supported_outlined, color: SlColors.muted));
     final link = ref.watch(queryProvider(Queries.fileUrl(id)));
     final url = link.hasValue ? asMap(link.value)['url'] as String? : null;
     if (url == null) {
-      return box(Icon(link.hasError ? Icons.lock_outline : Icons.hourglass_empty, color: SlColors.muted));
+      return box(SlGlyph(link.hasError ? Icons.lock_outline : Icons.hourglass_empty, color: SlColors.muted));
     }
     final image = Image.network(
       url,
       fit: BoxFit.cover,
-      errorBuilder: (_, _, _) => const Icon(Icons.description_outlined, color: SlColors.primary),
+      errorBuilder: (_, _, _) => const SlGlyph(Icons.description_outlined, color: SlColors.primary),
     );
     if (!openOnTap) return box(image);
     return InkWell(

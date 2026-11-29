@@ -27,6 +27,36 @@ class SlIcon extends StatelessWidget {
   }
 }
 
+/// The tailoring illustrations of the asset pack.
+enum SlArtwork { sewingMachine, mannequin, thread, fabricRolls, tape, pinCushion }
+
+const _artFiles = {
+  SlArtwork.sewingMachine: 'sewing_machine',
+  SlArtwork.mannequin: 'mannequin',
+  SlArtwork.thread: 'thread',
+  SlArtwork.fabricRolls: 'fabric_rolls',
+  SlArtwork.tape: 'tape',
+  SlArtwork.pinCushion: 'pin_cushion',
+};
+
+/// One illustration, decorative only.
+class SlArt extends StatelessWidget {
+  const SlArt(this.art, {super.key, this.height = 160});
+
+  final SlArtwork art;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) => Image.asset(
+    'assets/art/${_artFiles[art]}.png',
+    package: _package,
+    height: height,
+    fit: BoxFit.contain,
+    filterQuality: FilterQuality.medium,
+    excludeFromSemantics: true,
+  );
+}
+
 /// Needle-and-thread mark.
 class SlMark extends StatelessWidget {
   const SlMark({super.key, this.size = 32, this.color});
@@ -93,7 +123,10 @@ class SlLogo extends StatelessWidget {
           ),
         ),
         if (caption != null)
-          Text(caption!, style: TextStyle(fontSize: height * 0.36, color: tint, fontWeight: FontWeight.w600)),
+          Text(
+            caption!,
+            style: TextStyle(fontSize: height * 0.36, color: tint, fontWeight: FontWeight.w600),
+          ),
       ],
     );
     final children = [SlMark(size: height, color: tint), SizedBox(width: height * 0.2, height: height * 0.2), words];

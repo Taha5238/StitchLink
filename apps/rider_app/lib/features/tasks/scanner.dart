@@ -67,7 +67,7 @@ class _CameraScannerState extends State<_CameraScanner> {
             child: IconButton.filled(
               tooltip: 'Flash',
               onPressed: _controller.toggleTorch,
-              icon: const Icon(Icons.flash_on),
+              icon: const SlGlyph(Icons.flash_on),
             ),
           ),
         ],

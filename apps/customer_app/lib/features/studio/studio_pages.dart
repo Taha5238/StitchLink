@@ -99,6 +99,7 @@ class _PromptsPageState extends State<PromptsPage> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               SlChoices<String>(
+                row: true,
                 options: {'': 'All', for (final c in categories) c: SlFormat.title(c)},
                 value: _category,
                 onChanged: (v) => setState(() => _category = v),
@@ -188,7 +189,7 @@ class _DesignChatPageState extends ConsumerState<DesignChatPage> {
           IconButton(
             tooltip: 'Conversation history',
             onPressed: () => context.push('/studio/history'),
-            icon: const Icon(Icons.history),
+            icon: const SlGlyph(Icons.history),
           ),
         ],
       ),
@@ -215,7 +216,7 @@ class _DesignChatPageState extends ConsumerState<DesignChatPage> {
             IconButton.filled(
               tooltip: 'Send',
               onPressed: _sending == null ? _send : null,
-              icon: const Icon(Icons.arrow_forward),
+              icon: const SlGlyph(Icons.arrow_forward),
             ),
           ],
         ),
@@ -325,7 +326,7 @@ class _ConversationHistoryPageState extends ConsumerState<ConversationHistoryPag
     children: [
       TextField(
         textInputAction: TextInputAction.search,
-        decoration: const InputDecoration(labelText: 'Search conversations', prefixIcon: Icon(Icons.search)),
+        decoration: const InputDecoration(labelText: 'Search conversations', prefixIcon: SlGlyph(Icons.search)),
         onSubmitted: (v) => setState(() => _search = v.trim()),
       ),
       const Gap(),
@@ -339,7 +340,7 @@ class _ConversationHistoryPageState extends ConsumerState<ConversationHistoryPag
           trailing: IconButton(
             tooltip: 'Delete conversation',
             onPressed: () => _delete('${c['id']}'),
-            icon: const Icon(Icons.delete_outline),
+            icon: const SlGlyph(Icons.delete_outline),
           ),
           onTap: () => context.push(chatRoute(conversationId: '${c['id']}')),
         ),
@@ -401,7 +402,7 @@ class DesignDetailsPage extends ConsumerWidget {
               );
               context.push('/book/flow');
             },
-            icon: const Icon(Icons.shopping_cart_outlined),
+            icon: const SlGlyph(Icons.shopping_cart_outlined),
             label: const Text('Use in New Order'),
           ),
           const Gap(SlSpace.xs),
@@ -412,13 +413,13 @@ class DesignDetailsPage extends ConsumerWidget {
               Commands.saveDesign(design.text('title'), designId: designId),
               success: 'Saved to your collection',
             ),
-            icon: const Icon(Icons.bookmark_border),
+            icon: const SlGlyph(Icons.bookmark_border),
             label: const Text('Save to Collection'),
           ),
           const Gap(SlSpace.xs),
           OutlinedButton.icon(
             onPressed: () => context.push(chatRoute(prompt: 'Suggest another version of "${design.text('title')}"')),
-            icon: const Icon(Icons.refresh),
+            icon: const SlGlyph(Icons.refresh),
             label: const Text('Generate Another Version'),
           ),
           const Gap(SlSpace.xs),
@@ -427,7 +428,7 @@ class DesignDetailsPage extends ConsumerWidget {
               context,
               () => ref.read(deviceProvider).shareText('${design.text('title')} — ${design.text('description')}'),
             ),
-            icon: const Icon(Icons.share_outlined),
+            icon: const SlGlyph(Icons.share_outlined),
             label: const Text('Share Design'),
           ),
         ],

@@ -58,17 +58,25 @@ class WorkshopPage extends ConsumerWidget {
               minWidth: 140,
               spacing: SlSpace.xs,
               children: [
-                Metric('Active Orders', '${c['active_orders']}', icon: Icons.shopping_bag_outlined),
+                Metric('Active Orders', '${c['active_orders']}', icon: Icons.shopping_bag_outlined, stacked: true),
                 Metric(
                   'Capacity (Today)',
                   '${c['accepted_today']} / ${c['daily_capacity']}',
                   icon: Icons.layers_outlined,
+                  stacked: true,
                 ),
-                Metric('Weekly Utilisation', '${c['utilization_percent']}%', icon: Icons.event_available_outlined),
+                Metric(
+                  'Weekly Utilisation',
+                  '${c['utilization_percent']}%',
+                  icon: Icons.event_available_outlined,
+                  stacked: true,
+                ),
                 Metric(
                   'Workshop Rating',
                   shop.number('rating_count') == 0 ? '—' : '${shop['rating_avg']}',
                   icon: Icons.star_outline,
+                  stacked: true,
+
                   onTap: () => context.push('/ratings'),
                 ),
               ],
@@ -283,7 +291,7 @@ class _CalendarPageState extends ConsumerState<CalendarPage> {
             IconButton(
               tooltip: 'Previous month',
               onPressed: () => setState(() => _month = DateTime(_month.year, _month.month - 1)),
-              icon: const Icon(Icons.chevron_left),
+              icon: const SlGlyph(Icons.chevron_left),
             ),
             Expanded(
               child: Text(
@@ -295,7 +303,7 @@ class _CalendarPageState extends ConsumerState<CalendarPage> {
             IconButton(
               tooltip: 'Next month',
               onPressed: () => setState(() => _month = DateTime(_month.year, _month.month + 1)),
-              icon: const Icon(Icons.chevron_right),
+              icon: const SlGlyph(Icons.chevron_right),
             ),
           ],
         ),
@@ -328,7 +336,7 @@ class _CalendarPageState extends ConsumerState<CalendarPage> {
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.square_rounded, color: value.withValues(alpha: 0.4)),
+                  SlGlyph(Icons.square_rounded, color: value.withValues(alpha: 0.4)),
                   const Gap(SlSpace.xxs),
                   Text(SlFormat.title(key)),
                 ],
@@ -386,13 +394,13 @@ class _Counter extends StatelessWidget {
           IconButton.outlined(
             tooltip: 'Decrease $label',
             onPressed: value <= 1 ? null : () => onChanged(value - 1),
-            icon: const Icon(Icons.remove),
+            icon: const SlGlyph(Icons.remove),
           ),
           SizedBox(width: 48, child: Text('$value', textAlign: TextAlign.center)),
           IconButton.outlined(
             tooltip: 'Increase $label',
             onPressed: value >= max ? null : () => onChanged(value + 1),
-            icon: const Icon(Icons.add),
+            icon: const SlGlyph(Icons.add),
           ),
         ],
       ),
@@ -618,7 +626,7 @@ class ClosurePage extends StatelessWidget {
   Widget build(BuildContext context) => SlPage(
     title: 'Temporary Workshop Closure',
     children: [
-      const Icon(Icons.door_front_door_outlined, size: 72, color: SlColors.primary),
+      const SlGlyph(Icons.door_front_door_outlined, size: 72, color: SlColors.primary),
       Text('Temporarily Close Workshop?', style: Theme.of(context).textTheme.titleLarge, textAlign: TextAlign.center),
       const Text('You can pause receiving new orders for a specific period.', textAlign: TextAlign.center),
       const Gap(),
@@ -664,7 +672,7 @@ class _HolidaysPageState extends ConsumerState<HolidaysPage> {
     title: 'Holiday & Leave Management',
     bottom: OutlinedButton.icon(
       onPressed: _edit,
-      icon: const Icon(Icons.add),
+      icon: const SlGlyph(Icons.add),
       label: const Text('Add Holiday / Leave'),
     ),
     children: [
@@ -677,6 +685,7 @@ class _HolidaysPageState extends ConsumerState<HolidaysPage> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               SlChoices<String>(
+                row: true,
                 options: {
                   for (final (kind, label) in const [
                     ('holiday', 'Holidays'),
@@ -699,7 +708,7 @@ class _HolidaysPageState extends ConsumerState<HolidaysPage> {
                     trailing: IconButton(
                       tooltip: 'Remove ${c['title']}',
                       onPressed: () => _delete('${c['id']}'),
-                      icon: const Icon(Icons.delete_outline),
+                      icon: const SlGlyph(Icons.delete_outline),
                     ),
                     onTap: () => _edit(c),
                   ),
@@ -754,7 +763,7 @@ class _CapacityFormState extends ConsumerState<_CapacityForm> {
     title: 'Workshop Capacity',
     bottom: SlSubmitButton('Save Capacity', icon: Icons.check, busy: ref.watch(actionProvider), onPressed: _save),
     children: [
-      const Icon(Icons.layers_outlined, size: 56, color: SlColors.primary),
+      const SlGlyph(Icons.layers_outlined, size: 56, color: SlColors.primary),
       const Text('Manage your daily and weekly capacity to receive orders.', textAlign: TextAlign.center),
       const Gap(),
       _Counter(label: 'Daily Order Capacity', value: _daily, onChanged: (v) => setState(() => _daily = v)),

@@ -26,6 +26,7 @@ packages/stitchlink_core/           HTTP client, tokens, realtime, file saving (
 packages/stitchlink_mobile_kit/     Query/Command data layer, providers, mobile widgets
 packages/stitchlink_features/       sign-in, notifications, chat, support, settings, wallet for tailor and rider
 design/           Approved UI — visual source of truth (do not redesign)
+tool/             Screenshot helpers for comparing screens with the designs (see docs/TESTING.md)
 docs/             Documentation; SCREEN_INVENTORY.md lists all screens and design gaps
 ```
 

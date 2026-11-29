@@ -63,7 +63,7 @@ class _FaqPageState extends ConsumerState<FaqPage> {
     children: [
       TextField(
         textInputAction: TextInputAction.search,
-        decoration: const InputDecoration(labelText: 'Search questions', prefixIcon: Icon(Icons.search)),
+        decoration: const InputDecoration(labelText: 'Search questions', prefixIcon: SlGlyph(Icons.search)),
         onSubmitted: (v) => setState(() => _search = v.trim()),
       ),
       const Gap(),
@@ -236,11 +236,12 @@ class _TicketsPageState extends State<TicketsPage> {
     title: 'Support Tickets',
     bottom: FilledButton.icon(
       onPressed: () => context.push('/help/new-ticket'),
-      icon: const Icon(Icons.add),
+      icon: const SlGlyph(Icons.add),
       label: const Text('New Ticket'),
     ),
     children: [
       SlChoices<String>(
+        row: true,
         options: const {'': 'All', 'open': 'Open', 'in_progress': 'In Progress', 'resolved': 'Resolved'},
         value: _status,
         onChanged: (v) => setState(() => _status = v),
@@ -312,7 +313,7 @@ class _TicketPageState extends ConsumerState<TicketPage> {
                   icon: Badge(
                     isLabelVisible: _files.isNotEmpty,
                     label: Text('${_files.length}'),
-                    child: const Icon(Icons.attach_file),
+                    child: const SlGlyph(Icons.attach_file),
                   ),
                 ),
                 Expanded(
@@ -327,7 +328,7 @@ class _TicketPageState extends ConsumerState<TicketPage> {
                 IconButton.filled(
                   tooltip: 'Send',
                   onPressed: ref.watch(actionProvider) ? null : _send,
-                  icon: const Icon(Icons.send),
+                  icon: const SlGlyph(Icons.send),
                 ),
               ],
             ),

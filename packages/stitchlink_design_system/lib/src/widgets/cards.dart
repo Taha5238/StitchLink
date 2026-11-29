@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../tokens.dart';
+import 'brand.dart';
+import 'glyph.dart';
 
 /// A titled surface.
 class SlSection extends StatelessWidget {
@@ -52,19 +54,33 @@ class SlStatCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final accent = color ?? theme.colorScheme.primary;
-    return Card(
+    return Container(
+      decoration: BoxDecoration(
+        gradient: SlGradients.card,
+        borderRadius: BorderRadius.circular(SlRadius.large),
+        border: Border.all(color: SlColors.border),
+        boxShadow: [
+          BoxShadow(
+            color: SlColors.primaryDark.withValues(alpha: 0.04),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
       child: Padding(
         padding: const EdgeInsets.all(SlSpace.md),
         child: Row(
           children: [
             if (icon != null) ...[
               Container(
-                padding: const EdgeInsets.all(SlSpace.xs + 2),
+                width: 44,
+                height: 44,
                 decoration: BoxDecoration(
-                  color: accent.withValues(alpha: 0.1),
+                  color: accent.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(SlRadius.medium),
                 ),
-                child: Icon(icon, color: accent, size: 22),
+                alignment: Alignment.center,
+                child: SlGlyph(icon, color: accent, size: 22),
               ),
               const SizedBox(width: SlSpace.sm),
             ],
@@ -73,16 +89,25 @@ class SlStatCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  FittedBox(fit: BoxFit.scaleDown, child: Text(value, style: theme.textTheme.titleLarge)),
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      value,
+                      style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+                    ),
+                  ),
+                  const SizedBox(height: 2),
                   Text(label, style: theme.textTheme.bodySmall, maxLines: 1, overflow: TextOverflow.ellipsis),
-                  if (change != null)
+                  if (change != null) ...[
+                    const SizedBox(height: 2),
                     Text(
-                      '${change! >= 0 ? '▲ +' : '▼ '}$change%',
+                      '${change! >= 0 ? '+ ' : ''}$change%',
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: change! >= 0 ? SlColors.success : SlColors.error,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
+                  ],
                 ],
               ),
             ),
@@ -139,9 +164,179 @@ class SlInfoRow extends StatelessWidget {
           const SizedBox(width: SlSpace.xs),
           Expanded(
             flex: 3,
-            child: trailing ??
+            child:
+                trailing ??
                 Text(value, textAlign: TextAlign.end, style: emphasise ? theme.titleSmall : theme.bodyMedium),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The wine coloured call to action on the dashboards: a drawing, a headline and one button.
+class SlBanner extends StatelessWidget {
+  const SlBanner({
+    super.key,
+    required this.art,
+    required this.title,
+    required this.subtitle,
+    required this.action,
+    required this.onPressed,
+    this.artFirst = false,
+  });
+
+  final SlArtwork art;
+  final String title;
+  final String subtitle;
+  final String action;
+  final VoidCallback onPressed;
+
+  /// Whether the drawing sits to the left of the words.
+  final bool artFirst;
+
+  @override
+  Widget build(BuildContext context) {
+    final drawing = SlArt(art, height: 110);
+    return Container(
+      padding: const EdgeInsets.all(SlSpace.md),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(SlRadius.large),
+        gradient: SlGradients.burgundy,
+        boxShadow: [
+          BoxShadow(
+            color: SlColors.primaryDark.withValues(alpha: 0.22),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Row(
+        children: [
+          if (artFirst) ...[drawing, const SizedBox(width: SlSpace.sm)],
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: Theme.of(context).textTheme.titleLarge?.copyWith(color: SlColors.onPrimary)),
+                const SizedBox(height: SlSpace.xxs),
+                Text(subtitle, style: const TextStyle(color: SlColors.onPrimary, fontSize: 12)),
+                const SizedBox(height: SlSpace.sm),
+                FilledButton(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: SlColors.surface,
+                    foregroundColor: SlColors.primary,
+                    minimumSize: const Size(64, 40),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(SlRadius.xlarge)),
+                    padding: const EdgeInsets.symmetric(horizontal: SlSpace.md),
+                  ),
+                  onPressed: onPressed,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Flexible(child: Text(action, overflow: TextOverflow.ellipsis)),
+                      const SizedBox(width: SlSpace.xs),
+                      const SlGlyph(Icons.arrow_forward, size: 16),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          if (!artFirst) drawing,
+        ],
+      ),
+    );
+  }
+}
+
+/// A premium card with subtle gradient background and rounded borders.
+class SlGradientCard extends StatelessWidget {
+  const SlGradientCard({
+    super.key,
+    required this.child,
+    this.padding,
+    this.gradient,
+    this.borderRadius,
+    this.border,
+  });
+
+  final Widget child;
+  final EdgeInsetsGeometry? padding;
+  final Gradient? gradient;
+  final BorderRadius? borderRadius;
+  final BoxBorder? border;
+
+  @override
+  Widget build(BuildContext context) {
+    final radius = borderRadius ?? BorderRadius.circular(SlRadius.large);
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: radius,
+        gradient: gradient ?? SlGradients.card,
+        border: border ?? Border.all(color: SlColors.border),
+        boxShadow: [
+          BoxShadow(
+            color: SlColors.primaryDark.withValues(alpha: 0.04),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: ClipRRect(
+        borderRadius: radius,
+        child: Padding(
+          padding: padding ?? const EdgeInsets.all(SlSpace.md),
+          child: child,
+        ),
+      ),
+    );
+  }
+}
+
+/// A detail with its icon: the label above and the value below.
+class SlFactRow extends StatelessWidget {
+  const SlFactRow({super.key, required this.icon, required this.label, required this.value, this.note, this.trailing});
+
+  final IconData icon;
+  final String label;
+  final String value;
+
+  /// Shown after the value in the accent colour, such as the days left.
+  final String? note;
+  final Widget? trailing;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: SlSpace.xs),
+      child: Row(
+        children: [
+          SlGlyph(icon, size: 22, color: theme.colorScheme.primary),
+          const SizedBox(width: SlSpace.sm),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(label, style: theme.textTheme.bodySmall),
+                Text.rich(
+                  TextSpan(
+                    text: value,
+                    children: [
+                      if (note != null)
+                        TextSpan(
+                          text: ' ($note)',
+                          style: TextStyle(color: theme.colorScheme.primary),
+                        ),
+                    ],
+                  ),
+                  style: theme.textTheme.titleSmall,
+                ),
+              ],
+            ),
+          ),
+          ?trailing,
         ],
       ),
     );

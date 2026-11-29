@@ -161,11 +161,7 @@ class _AiMeasurementPageState extends ConsumerState<AiMeasurementPage> {
     children: const [
       Text('Get estimated body measurements using your smartphone camera.', textAlign: TextAlign.center),
       Gap(SlSpace.lg),
-      CircleAvatar(
-        radius: 72,
-        backgroundColor: SlColors.blush,
-        child: Icon(Icons.accessibility_new, size: 80, color: SlColors.primary),
-      ),
+      Center(child: SlArt(SlArtwork.tape, height: 180)),
       Gap(SlSpace.lg),
       SlTiles([
         SlTile(title: 'Quick & Easy', subtitle: 'Two photos: front and side', icon: Icons.bolt),
@@ -243,7 +239,7 @@ class _AiMeasurementPageState extends ConsumerState<AiMeasurementPage> {
       ],
     ),
     children: const [
-      Icon(Icons.photo_camera, size: 80, color: SlColors.primary),
+      SlGlyph(Icons.photo_camera, size: 80, color: SlColors.primary),
       Gap(),
       Text(
         'We need your front and side photos for AI measurement. By continuing you agree that they are uploaded '
@@ -288,7 +284,7 @@ class _AiMeasurementPageState extends ConsumerState<AiMeasurementPage> {
             border: Border.all(color: SlColors.primary, width: 2),
             borderRadius: BorderRadius.circular(SlRadius.large),
           ),
-          child: Icon(
+          child: SlGlyph(
             front ? Icons.accessibility_new : Icons.directions_walk,
             size: 180,
             color: SlColors.muted,
@@ -325,7 +321,7 @@ class _AiMeasurementPageState extends ConsumerState<AiMeasurementPage> {
                     Text(label),
                     OutlinedButton.icon(
                       onPressed: () => _capture(front),
-                      icon: const Icon(Icons.photo_camera_outlined),
+                      icon: const SlGlyph(Icons.photo_camera_outlined),
                       label: const Text('Retake'),
                     ),
                   ],
@@ -355,7 +351,7 @@ class _AiMeasurementPageState extends ConsumerState<AiMeasurementPage> {
                 _front = _side = null;
                 _stage = _Stage.front;
               }),
-              icon: const Icon(Icons.photo_camera),
+              icon: const SlGlyph(Icons.photo_camera),
               label: const Text('Retake Photos'),
             ),
             const Gap(SlSpace.xs),
@@ -424,7 +420,7 @@ class _AiMeasurementPageState extends ConsumerState<AiMeasurementPage> {
         const Gap(),
         OutlinedButton.icon(
           onPressed: () => _go(_Stage.confirm),
-          icon: const Icon(Icons.edit_outlined),
+          icon: const SlGlyph(Icons.edit_outlined),
           label: const Text('Edit Measurements'),
         ),
         TextButton(
@@ -445,7 +441,7 @@ class _AiMeasurementPageState extends ConsumerState<AiMeasurementPage> {
       const Gap(),
       TextField(
         controller: _name,
-        decoration: const InputDecoration(labelText: 'Profile Name', prefixIcon: Icon(Icons.checkroom)),
+        decoration: const InputDecoration(labelText: 'Profile Name', prefixIcon: SlGlyph(Icons.checkroom)),
       ),
       const Gap(),
       for (final MapEntry(:key, :value) in _edits.entries)

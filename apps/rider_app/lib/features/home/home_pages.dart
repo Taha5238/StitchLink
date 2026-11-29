@@ -42,7 +42,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Icon(
+          SlGlyph(
             task['kind'] == 'pickup' ? Icons.inventory_2_outlined : Icons.local_shipping_outlined,
             size: 56,
             color: SlColors.primary,
@@ -94,11 +94,15 @@ class _HomeShellState extends ConsumerState<HomeShell> {
           selectedIndex: shell.currentIndex,
           onDestinationSelected: (i) => shell.goBranch(i, initialLocation: i == shell.currentIndex),
           destinations: const [
-            NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: 'Home'),
-            NavigationDestination(icon: Icon(Icons.inventory_2_outlined), label: 'Orders'),
-            NavigationDestination(icon: Icon(Icons.account_balance_wallet_outlined), label: 'Earnings'),
-            NavigationDestination(icon: Icon(Icons.event_outlined), label: 'Schedule'),
-            NavigationDestination(icon: Icon(Icons.person_outline), selectedIcon: Icon(Icons.person), label: 'Profile'),
+            NavigationDestination(icon: SlGlyph(Icons.home_outlined), selectedIcon: SlGlyph(Icons.home), label: 'Home'),
+            NavigationDestination(icon: SlGlyph(Icons.inventory_2_outlined), label: 'Orders'),
+            NavigationDestination(icon: SlGlyph(Icons.account_balance_wallet_outlined), label: 'Earnings'),
+            NavigationDestination(icon: SlGlyph(Icons.event_outlined), label: 'Schedule'),
+            NavigationDestination(
+              icon: SlGlyph(Icons.person_outline),
+              selectedIcon: SlGlyph(Icons.person),
+              label: 'Profile',
+            ),
           ],
         ),
       ),
@@ -113,7 +117,7 @@ List<Widget> notificationActions(BuildContext context, WidgetRef ref) {
     IconButton(
       tooltip: 'Notifications',
       onPressed: () => context.push('/notifications'),
-      icon: Badge(isLabelVisible: unread > 0, label: Text('$unread'), child: const Icon(Icons.notifications_none)),
+      icon: Badge(isLabelVisible: unread > 0, label: Text('$unread'), child: const SlGlyph(Icons.notifications_none)),
     ),
   ];
 }
@@ -161,7 +165,7 @@ class OnlineCard extends ConsumerWidget {
       child: SwitchListTile(
         title: Text(online ? 'You are Online' : 'You are Offline'),
         subtitle: Text(online ? 'Accepting pickup and delivery orders' : 'Go online to receive requests'),
-        secondary: Icon(Icons.circle, size: 14, color: online ? SlColors.success : SlColors.muted),
+        secondary: SlGlyph(Icons.circle, size: 14, color: online ? SlColors.success : SlColors.muted),
         value: online,
         onChanged: (v) => setOnline(context, ref, v),
       ),
@@ -203,6 +207,7 @@ class HomePage extends ConsumerWidget {
     final hour = DateTime.now().hour;
     return SlPage(
       titleWidget: const SlLogo(height: 24),
+      leading: IconButton(tooltip: 'Menu', onPressed: () => context.go('/profile'), icon: const SlGlyph(Icons.menu)),
       actions: notificationActions(context, ref),
       onRefresh: () async => ref.read(dataVersionProvider.notifier).bump(),
       children: [
@@ -241,9 +246,9 @@ class HomePage extends ConsumerWidget {
               minWidth: 90,
               spacing: SlSpace.xs,
               children: [
-                Metric("Today's Tasks", '${s['total']}', onTap: () => context.go('/tasks')),
-                Metric('Pickups', '${s['pickups']}', onTap: () => context.go('/tasks')),
-                Metric('Deliveries', '${s['deliveries']}', onTap: () => context.go('/tasks')),
+                Metric("Today's Tasks", '${s['total']}', stacked: true, onTap: () => context.go('/tasks')),
+                Metric('Pickups', '${s['pickups']}', stacked: true, onTap: () => context.go('/tasks')),
+                Metric('Deliveries', '${s['deliveries']}', stacked: true, onTap: () => context.go('/tasks')),
               ],
             );
           },
@@ -252,9 +257,9 @@ class HomePage extends ConsumerWidget {
         QueryView(
           Queries.availability(),
           skeletonRows: 1,
-          builder: (context, data) => SlTile(
-            title: "Today's Earnings",
-            subtitle: money(asMap(data)['earnings_today']),
+          builder: (context, data) => HeadlineCard(
+            label: "Today's Earnings",
+            value: money(asMap(data)['earnings_today']),
             icon: Icons.payments_outlined,
             onTap: () => context.go('/earnings'),
           ),
@@ -272,8 +277,14 @@ class HomePage extends ConsumerWidget {
             ])
               Card(
                 child: ListTile(
-                  leading: Badge(isLabelVisible: badge > 0, label: Text('$badge'), child: Icon(icon)),
-                  title: Text(label, style: Theme.of(context).textTheme.bodySmall),
+                  leading: Badge(isLabelVisible: badge > 0, label: Text('$badge'), child: SlGlyph(icon)),
+                  title: Text(
+                    label,
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: Theme.of(context).colorScheme.onSurface,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
                   onTap: () => context.push(route),
                 ),
               ),

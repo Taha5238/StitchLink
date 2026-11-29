@@ -21,17 +21,17 @@ Numbers match the labels inside the design collages.
 | G12 | Language screens list several languages | Only English exists; no translations supplied |
 | G13 | Admin 128 shows "Restore" | Restore is deliberately not exposed over HTTP (`scripts/restore_backup.py`) |
 | G14 | Admin 129 shows 24 h resource graphs | The API reports current values only; no metrics store |
-| G15 | Collages contain photographs (login mannequin, people) | No separate photo files used; brand panel and initials avatars instead |
+| G15 | Collages contain photographs (people, garments, shops, mannequins); the asset pack has no separate photo files | Drawings cut from the asset pack panels (`packages/stitchlink_design_system/assets/art`), uploaded pictures and initials avatars are used. Owner to supply originals for an exact match |
 
 ## Customer App (150) — `design/Customer APP UI/`
 
 ### Onboarding & auth — *Tailoring App UI Showcase*
 - [~] 01 Splash — plain brand gradient, no fabric photograph
-- [~] 02 Onboarding 1 (Perfect Fit) — icon instead of photograph
-- [~] 03 Onboarding 2 (Measurements) — icon instead of photograph
-- [~] 04 Onboarding 3 (Preview / Try-On) — icon instead of photograph
-- [~] 05 Onboarding 4 (Find Tailor) — icon instead of photograph
-- [~] 06 Welcome (Sign in / Create / Google) — no Google button, no mannequin photograph
+- [~] 02 Onboarding 1 (Perfect Fit) — design-pack drawing instead of the photograph
+- [~] 03 Onboarding 2 (Measurements) — design-pack drawing instead of the photograph
+- [~] 04 Onboarding 3 (Preview / Try-On) — design-pack drawing instead of the photograph
+- [~] 05 Onboarding 4 (Find Tailor) — design-pack drawing instead of the photograph
+- [~] 06 Welcome (Sign in / Create / Google) — no Google button; design-pack drawing instead of the photograph
 - [x] 07 Create Account
 - [~] 08 Login — no Google button; no "Email / Mobile | Password" toggle
 - [~] 09 OTP Verification — uses the system keypad
@@ -42,7 +42,7 @@ Numbers match the labels inside the design collages.
 - [x] 12 Location Permission
 - [x] 13 Add Address
 - [x] 14 Address Saved (sheet)
-- [~] 15 Home Dashboard — banner and category photographs replaced by icons; single banner, no carousel
+- [~] 15 Home Dashboard — banner uses a design-pack drawing and categories use icons instead of photographs; single banner, no carousel
 - [x] 16 Global Search
 - [x] 17 Search Results
 - [x] 18 Filter Tailors (sheet)
@@ -60,7 +60,7 @@ Numbers match the labels inside the design collages.
 - [x] 28 History & Compare
 
 ### AI measurement — *AI Measurement App Flow*
-- [~] 29 Intro — no model illustration
+- [~] 29 Intro — design-pack drawing instead of the model picture
 - [~] 30 Enter Height — no height illustration
 - [x] 31 Camera Permission
 - [~] 32 Front Capture — system camera with a tips list; no live camera frame
@@ -72,7 +72,7 @@ Numbers match the labels inside the design collages.
 - [x] 38 Failure
 
 ### New stitching — *New Stitching Order Flow*, *Order Journey Screens*
-- [~] 39 Intro — no mannequin artwork
+- [~] 39 Intro — design-pack drawing instead of the photograph
 - [x] 40 Garment Category
 - [x] 41 Garment Type
 - [x] 42 Fabric Details
@@ -94,7 +94,7 @@ Numbers match the labels inside the design collages.
 - [x] 58 Tailor Assigned
 
 ### Alteration — *Alteration Workflow Screens-2*
-- [~] 59 Intro — no mannequin artwork
+- [~] 59 Intro — design-pack drawing instead of the photograph
 - [x] 60 Select Garment
 - [x] 61 Upload Photos
 - [x] 62 Alteration Type
@@ -114,7 +114,7 @@ Numbers match the labels inside the design collages.
 - [~] 74 Generated Design Details — single image; no gallery thumbnails
 
 ### Virtual try-on — *Virtual Try-On UI Collage*
-- [~] 75 Intro — no artwork
+- [~] 75 Intro — design-pack drawing instead of the photograph
 - [x] 76 Upload Photo
 - [~] 77 Review & Crop — photo review only; no cropping
 - [~] 78 Select Outfit — development catalogue has no outfits: tested with fake data; no hearts
@@ -218,7 +218,7 @@ Numbers match the labels inside the design collages.
 - [x] 10 Session Expired
 
 ### Registration — *Tailor Registration Flow*
-- [~] 11 Profile Setup Intro — no illustration
+- [~] 11 Profile Setup Intro — design-pack drawing instead of the design picture
 - [x] 12 Personal Information
 - [x] 13 Workshop Information
 - [~] 14 Address & Location — location from the device; no map preview (G11)
@@ -269,7 +269,7 @@ Numbers match the labels inside the design collages.
 - [x] 51 Workshop Dashboard
 - [x] 52 Workshop Profile
 - [x] 53 Edit Workshop
-- [~] 54 Working Hours — one time range for all working days; days not set individually
+- [x] 54 Working Hours
 - [x] 55 Availability Calendar
 - [~] 56 Acceptance Settings — no order preferences screen
 - [x] 57 Temporary Closure
@@ -329,9 +329,9 @@ Numbers match the labels inside the design collages.
 
 ### Onboarding & auth — *Screen Showcase*
 - [~] 01 Splash — plain brand gradient; no rider artwork
-- [~] 02 Onboarding Earn — icon instead of artwork
-- [~] 03 Onboarding Manage Orders — icon instead of artwork
-- [~] 04 Onboarding Grow Income — icon instead of artwork
+- [~] 02 Onboarding Earn — tailoring drawing instead of the rider artwork
+- [~] 03 Onboarding Manage Orders — tailoring drawing instead of the rider artwork
+- [~] 04 Onboarding Grow Income — tailoring drawing instead of the rider artwork
 - [x] 05 Get Started
 - [x] 06 Sign Up
 - [x] 07 OTP (4 digit)
@@ -444,8 +444,8 @@ Numbers match the labels inside the design collages.
 ## Admin Dashboard (140) — `design/Admin App UI/`
 
 `[x]` = built, wired to the API and opened against the live development backend at 1440 / 820 / 390 px.
-Pixel comparison with the collages was done by eye on a few screens only (login, dashboard, order list),
-so visual fidelity of the rest still needs owner review. `[~]` = partial, with the reason.
+Screenshots of the dashboard, lists, detail pages and module overviews were compared with the collages by eye;
+the other screens share the same components but were not compared one by one. `[~]` = partial, with the reason.
 
 ### Auth & access — *Authentication UI Showcase*
 - [~] 001 Login — no "Continue with Google" button for admins (G10)

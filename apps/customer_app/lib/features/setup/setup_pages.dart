@@ -106,7 +106,7 @@ class _ProfileFormState extends ConsumerState<_ProfileForm> {
                 child: IconButton.filled(
                   tooltip: 'Change photo',
                   onPressed: busy ? null : _photo,
-                  icon: const Icon(Icons.photo_camera, size: 18),
+                  icon: const SlGlyph(Icons.photo_camera, size: 18),
                 ),
               ),
             ],
@@ -115,7 +115,7 @@ class _ProfileFormState extends ConsumerState<_ProfileForm> {
         const Gap(SlSpace.lg),
         TextField(
           controller: _name,
-          decoration: const InputDecoration(labelText: 'Full Name', prefixIcon: Icon(Icons.person_outline)),
+          decoration: const InputDecoration(labelText: 'Full Name', prefixIcon: SlGlyph(Icons.person_outline)),
         ),
         const Gap(),
         Text('Gender', style: theme.titleSmall),
@@ -132,7 +132,7 @@ class _ProfileFormState extends ConsumerState<_ProfileForm> {
           child: InputDecorator(
             decoration: const InputDecoration(
               labelText: 'Date of Birth (Optional)',
-              prefixIcon: Icon(Icons.calendar_today_outlined),
+              prefixIcon: SlGlyph(Icons.calendar_today_outlined),
             ),
             child: Text(_born == null ? 'Select date' : SlFormat.date(isoDate(_born!))),
           ),
@@ -175,7 +175,7 @@ class _LocationPageState extends ConsumerState<LocationPage> {
         const CircleAvatar(
           radius: 72,
           backgroundColor: SlColors.blush,
-          child: Icon(Icons.location_on, size: 80, color: SlColors.primary),
+          child: SlGlyph(Icons.location_on, size: 80, color: SlColors.primary),
         ),
         const Gap(SlSpace.xl),
         Text('Allow Location Access', style: theme.headlineSmall, textAlign: TextAlign.center),
@@ -191,12 +191,18 @@ class _LocationPageState extends ConsumerState<LocationPage> {
           (Icons.settings_suggest_outlined, 'Get more relevant recommendations'),
         ])
           ListTile(
-            leading: Icon(icon, color: SlColors.primary),
+            leading: SlGlyph(icon, color: SlColors.primary),
             title: Text(text),
             dense: true,
           ),
         const Gap(SlSpace.lg),
-        SlSubmitButton('Allow Location', icon: Icons.location_on_outlined, busy: _busy, onPressed: _allow),
+        SlSubmitButton(
+          'Allow Location',
+          icon: Icons.location_on_outlined,
+          iconFirst: true,
+          busy: _busy,
+          onPressed: _allow,
+        ),
         const Gap(SlSpace.xs),
         OutlinedButton(onPressed: () => context.go('/setup/address'), child: const Text('Enter Location Manually')),
         TextButton(onPressed: () => context.go('/home'), child: const Text('Not Now')),

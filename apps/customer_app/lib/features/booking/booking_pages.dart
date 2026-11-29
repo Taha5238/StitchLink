@@ -63,11 +63,7 @@ class BookingIntroPage extends ConsumerWidget {
           textAlign: TextAlign.center,
         ),
         const Gap(SlSpace.lg),
-        CircleAvatar(
-          radius: 72,
-          backgroundColor: SlColors.blush,
-          child: Icon(stitching ? Icons.checkroom : Icons.content_cut, size: 72, color: SlColors.primary),
-        ),
+        Center(child: SlArt(stitching ? SlArtwork.mannequin : SlArtwork.thread, height: 200)),
         const Gap(SlSpace.lg),
         SlTiles([for (final (icon, text) in points) SlTile(title: text, icon: icon)]),
       ],
@@ -222,7 +218,7 @@ class _ReviewState extends ConsumerState<_Review> {
       trailing: IconButton(
         tooltip: 'Edit $label',
         onPressed: () => booking.edit(step),
-        icon: const Icon(Icons.edit_outlined),
+        icon: const SlGlyph(Icons.edit_outlined),
       ),
     );
 
@@ -366,7 +362,7 @@ class _ConfirmButton extends ConsumerWidget {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Icon(Icons.assignment_turned_in_outlined, size: 56, color: SlColors.primary),
+          const SlGlyph(Icons.assignment_turned_in_outlined, size: 56, color: SlColors.primary),
           const Gap(),
           Text('Confirm Order?', style: Theme.of(context).textTheme.headlineSmall, textAlign: TextAlign.center),
           const Gap(SlSpace.xs),
@@ -518,7 +514,7 @@ class OrderPlacedPage extends ConsumerWidget {
                 await Clipboard.setData(ClipboardData(text: order.text('code')));
                 if (context.mounted) showMessage(context, 'Order ID copied');
               },
-              icon: const Icon(Icons.copy),
+              icon: const SlGlyph(Icons.copy),
             ),
           ),
           const Gap(),

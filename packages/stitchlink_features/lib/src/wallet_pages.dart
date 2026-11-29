@@ -61,33 +61,45 @@ class EarningsOverview extends StatelessWidget {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Container(
-                padding: const EdgeInsets.all(SlSpace.lg),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(SlRadius.large),
-                  gradient: const LinearGradient(colors: [SlColors.primaryDark, SlColors.primary]),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text('Total Earnings', style: TextStyle(color: SlColors.onPrimary)),
-                    Text(
-                      money(o['this_month']),
-                      style: Theme.of(context).textTheme.headlineMedium?.copyWith(color: SlColors.onPrimary),
-                    ),
-                    const Text('This Month', style: TextStyle(color: SlColors.onPrimary)),
-                  ],
-                ),
+              HeadlineCard(
+                label: 'Total Earnings',
+                value: money(o['this_month']),
+                note: 'This Month',
+                icon: Icons.payments_outlined,
               ),
               const Gap(),
               SlGrid(
                 minWidth: 140,
                 spacing: SlSpace.xs,
                 children: [
-                  Metric('Today', money(o['today']), onTap: () => context.push('/earnings/report/daily')),
-                  Metric('This Week', money(o['this_week']), onTap: () => context.push('/earnings/report/weekly')),
-                  Metric('This Month', money(o['this_month']), onTap: () => context.push('/earnings/report/monthly')),
-                  Metric('All Time', money(o['all_time']), onTap: () => context.push('/earnings/transactions')),
+                  Metric(
+                    'Today',
+                    money(o['today']),
+                    icon: Icons.today_outlined,
+                    stacked: true,
+                    onTap: () => context.push('/earnings/report/daily'),
+                  ),
+                  Metric(
+                    'This Week',
+                    money(o['this_week']),
+                    icon: Icons.date_range_outlined,
+                    stacked: true,
+                    onTap: () => context.push('/earnings/report/weekly'),
+                  ),
+                  Metric(
+                    'This Month',
+                    money(o['this_month']),
+                    icon: Icons.calendar_month_outlined,
+                    stacked: true,
+                    onTap: () => context.push('/earnings/report/monthly'),
+                  ),
+                  Metric(
+                    'All Time',
+                    money(o['all_time']),
+                    icon: Icons.payments_outlined,
+                    stacked: true,
+                    onTap: () => context.push('/earnings/transactions'),
+                  ),
                 ],
               ),
             ],
@@ -97,7 +109,7 @@ class EarningsOverview extends StatelessWidget {
       const Gap(),
       FilledButton.icon(
         onPressed: () => context.push('/earnings/payouts'),
-        icon: const Icon(Icons.account_balance_wallet_outlined),
+        icon: const SlGlyph(Icons.account_balance_wallet_outlined),
         label: const Text('Withdraw Earnings'),
       ),
       const Gap(),
@@ -221,12 +233,12 @@ class _EarningsReportPageState extends State<EarningsReportPage> {
       children: [
         Row(
           children: [
-            IconButton(tooltip: 'Previous period', onPressed: () => _move(-1), icon: const Icon(Icons.chevron_left)),
+            IconButton(tooltip: 'Previous period', onPressed: () => _move(-1), icon: const SlGlyph(Icons.chevron_left)),
             Expanded(child: Text(label, textAlign: TextAlign.center)),
             IconButton(
               tooltip: 'Next period',
               onPressed: current ? null : () => _move(1),
-              icon: const Icon(Icons.chevron_right),
+              icon: const SlGlyph(Icons.chevron_right),
             ),
           ],
         ),
@@ -318,6 +330,7 @@ class _TransactionsPageState extends State<TransactionsPage> {
     title: 'Transaction History',
     children: [
       SlChoices<String>(
+        row: true,
         options: const {'': 'All', 'earnings': 'Earnings', 'payouts': 'Payouts', 'deductions': 'Deductions'},
         value: _kind,
         onChanged: (v) => setState(() => _kind = v),
@@ -332,6 +345,7 @@ class _TransactionsPageState extends State<TransactionsPage> {
             title: _entryNames[t['entry_type']] ?? SlFormat.title(t['entry_type']),
             subtitle: '${t.text('description')}\n${SlFormat.dateTime(t['created_at'])}',
             icon: amount >= 0 ? Icons.south_west : Icons.north_east,
+            iconColor: amount >= 0 ? SlColors.success : SlColors.error,
             trailing: Text(
               '${amount >= 0 ? '+ ' : ''}${money(t['amount'])}',
               style: TextStyle(color: amount >= 0 ? SlColors.success : SlColors.error, fontWeight: FontWeight.w600),
@@ -358,21 +372,23 @@ class PayoutPage extends StatelessWidget {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              SlSection(
-                child: Column(
-                  children: [
-                    const Text('Available for Withdrawal'),
-                    Text(money(o['available']), style: Theme.of(context).textTheme.headlineSmall),
-                  ],
-                ),
+              HeadlineCard(
+                label: 'Available for Withdrawal',
+                value: money(o['available']),
+                icon: Icons.account_balance_wallet_outlined,
               ),
               const Gap(),
               SlGrid(
                 minWidth: 140,
                 spacing: SlSpace.xs,
                 children: [
-                  Metric('Total Earned', money(o['all_time'])),
-                  Metric('Total Withdrawn', money(o['total_withdrawn'])),
+                  Metric('Total Earned', money(o['all_time']), icon: Icons.payments_outlined, stacked: true),
+                  Metric(
+                    'Total Withdrawn',
+                    money(o['total_withdrawn']),
+                    icon: Icons.account_balance_outlined,
+                    stacked: true,
+                  ),
                 ],
               ),
             ],
@@ -426,7 +442,7 @@ class PayoutMethodsPage extends ConsumerWidget {
     title: 'Payment Methods',
     bottom: OutlinedButton.icon(
       onPressed: () => _edit(context),
-      icon: const Icon(Icons.add),
+      icon: const SlGlyph(Icons.add),
       label: const Text('Add New Payment Method'),
     ),
     children: [
@@ -446,7 +462,7 @@ class PayoutMethodsPage extends ConsumerWidget {
                 trailing: IconButton(
                   tooltip: 'Remove payment method',
                   onPressed: () => _delete(context, ref, '${m['id']}'),
-                  icon: const Icon(Icons.delete_outline),
+                  icon: const SlGlyph(Icons.delete_outline),
                 ),
                 onTap: () => _edit(context, m),
               ),

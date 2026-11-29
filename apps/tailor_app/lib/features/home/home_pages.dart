@@ -34,11 +34,15 @@ class HomeShell extends ConsumerWidget {
           selectedIndex: shell.currentIndex,
           onDestinationSelected: (i) => shell.goBranch(i, initialLocation: i == shell.currentIndex),
           destinations: const [
-            NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: 'Home'),
-            NavigationDestination(icon: Icon(Icons.receipt_long_outlined), label: 'Orders'),
-            NavigationDestination(icon: Icon(Icons.content_cut), label: 'Production'),
-            NavigationDestination(icon: Icon(Icons.account_balance_wallet_outlined), label: 'Earnings'),
-            NavigationDestination(icon: Icon(Icons.person_outline), selectedIcon: Icon(Icons.person), label: 'Profile'),
+            NavigationDestination(icon: SlGlyph(Icons.home_outlined), selectedIcon: SlGlyph(Icons.home), label: 'Home'),
+            NavigationDestination(icon: SlGlyph(Icons.receipt_long_outlined), label: 'Orders'),
+            NavigationDestination(icon: SlGlyph(Icons.content_cut), label: 'Production'),
+            NavigationDestination(icon: SlGlyph(Icons.account_balance_wallet_outlined), label: 'Earnings'),
+            NavigationDestination(
+              icon: SlGlyph(Icons.person_outline),
+              selectedIcon: SlGlyph(Icons.person),
+              label: 'Profile',
+            ),
           ],
         ),
       ),
@@ -87,7 +91,7 @@ List<Widget> notificationActions(BuildContext context, WidgetRef ref) {
     IconButton(
       tooltip: 'Notifications',
       onPressed: () => context.push('/notifications'),
-      icon: Badge(isLabelVisible: unread > 0, label: Text('$unread'), child: const Icon(Icons.notifications_none)),
+      icon: Badge(isLabelVisible: unread > 0, label: Text('$unread'), child: const SlGlyph(Icons.notifications_none)),
     ),
   ];
 }
@@ -99,6 +103,7 @@ class HomePage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) => SlPage(
     titleWidget: const SlLogo(height: 24),
+    leading: IconButton(tooltip: 'Menu', onPressed: () => context.go('/profile'), icon: const SlGlyph(Icons.menu)),
     actions: notificationActions(context, ref),
     onRefresh: () async => ref.read(dataVersionProvider.notifier).bump(),
     children: [
@@ -144,13 +149,13 @@ class HomePage extends ConsumerWidget {
               ),
               const Gap(),
               if (requests > 0)
-                SlTile(
+                SlBanner(
+                  art: SlArtwork.sewingMachine,
+                  artFirst: true,
                   title: 'New Order Requests',
                   subtitle: '$requests ${requests == 1 ? 'order is' : 'orders are'} waiting for your response.',
-                  icon: Icons.notification_important_outlined,
-                  selected: true,
-                  trailing: const Icon(Icons.arrow_forward),
-                  onTap: () => context.push('/requests'),
+                  action: 'View Requests',
+                  onPressed: () => context.push('/requests'),
                 ),
             ],
           );
@@ -176,7 +181,7 @@ class HomePage extends ConsumerWidget {
                       padding: const EdgeInsets.symmetric(vertical: SlSpace.sm, horizontal: 2),
                       child: Column(
                         children: [
-                          Icon(icon, color: Theme.of(context).colorScheme.primary),
+                          SlGlyph(icon, color: Theme.of(context).colorScheme.primary),
                           const Gap(SlSpace.xxs),
                           // Shrinks instead of cutting a word on narrow phones.
                           FittedBox(

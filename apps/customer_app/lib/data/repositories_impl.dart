@@ -35,6 +35,30 @@ class ApiAuthRepository implements AuthRepository {
   }) => _auth.register(fullName: fullName, password: password, acceptTerms: acceptTerms, phone: phone, email: email);
 
   @override
+  Future<CustomerUser> registerWithFirebase({
+    required String idToken,
+    required String fullName,
+    String? email,
+    String? password,
+    required bool acceptTerms,
+  }) async =>
+      CustomerUser.fromJson(
+        await _auth.registerWithFirebase(
+          idToken: idToken,
+          fullName: fullName,
+          email: email,
+          password: password,
+          acceptTerms: acceptTerms,
+        ),
+      );
+
+  @override
+  Future<CustomerUser> firebasePhoneLogin(String idToken, {String? fullName, bool remember = true}) async =>
+      CustomerUser.fromJson(
+        await _auth.firebasePhoneLogin(idToken, fullName: fullName, remember: remember),
+      );
+
+  @override
   Future<CustomerUser> verify(String identifier, String code) async =>
       CustomerUser.fromJson(await _auth.verify(identifier, code));
 

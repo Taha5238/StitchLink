@@ -7,10 +7,24 @@ Statuses: Not Started · In Progress · Implemented · Tested · Verified · Blo
 | 00 Analysis & setup | Verified |
 | 01 Backend | **Tested** (external providers blocked on credentials) |
 | 02 Admin dashboard | **Tested** (visual review pending) |
-| 03 Customer app | In Progress (screens 01–10 of 150) |
-| 04 Tailor app | Not Started |
-| 05 Rider app | Not Started |
-| 06 Integration | Not Started |
+| 03 Customer app | **Tested** (partly complete screens listed in the inventory) |
+| 04 Tailor app | **Tested** (visual review pending) |
+| 05 Rider app | **Tested** (visual review pending) |
+| 06 Integration | In Progress (no device builds) |
+
+## Design matching pass (2026-11-28)
+
+### Done
+Screenshots of sample screen groups from all four apps were compared with the collages by eye, and the shared
+components and the screens that differed were changed (see `CHANGELOG.md`). Screen status is now 409 complete and
+77 partly complete of 486.
+
+### Still different from the designs
+- Photographs (people, garments, shops, mannequins, rider artwork): the asset pack has no separate files, so
+  drawings from the pack, uploaded pictures and initials are shown (G15).
+- Street maps are route sketches (G11); some screens lack the extra elements listed as partly complete.
+- Colours, spacing and font sizes were matched by eye, not measured pixel by pixel. Not every screen was
+  screenshotted; screens that were not use the same shared components.
 
 ## Phases 04–06 handoff — tailor app, rider app, integration (2026-11-28)
 
@@ -23,7 +37,7 @@ Statuses: Not Started · In Progress · Implemented · Tested · Verified · Blo
 |---|---|---|
 | Admin | 132 | 8 |
 | Customer | 109 | 41 |
-| Tailor | 88 | 12 |
+| Tailor | 89 | 11 |
 | Rider | 79 | 17 |
 
 Each partly complete screen states its reason in `SCREEN_INVENTORY.md`.

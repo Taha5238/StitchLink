@@ -274,7 +274,7 @@ class RiderPage extends ConsumerWidget {
                     onPressed: phone == null
                         ? null
                         : () => useDevice(context, () => ref.read(deviceProvider).call(phone)),
-                    icon: const Icon(Icons.call_outlined),
+                    icon: const SlGlyph(Icons.call_outlined),
                     label: const Text('Call'),
                   ),
                 ),
@@ -282,7 +282,7 @@ class RiderPage extends ConsumerWidget {
                 Expanded(
                   child: OutlinedButton.icon(
                     onPressed: () => openOrderChat(context, ref, orderId, role: 'rider'),
-                    icon: const Icon(Icons.chat_bubble_outline),
+                    icon: const SlGlyph(Icons.chat_bubble_outline),
                     label: const Text('Chat'),
                   ),
                 ),
@@ -291,7 +291,7 @@ class RiderPage extends ConsumerWidget {
             const Gap(SlSpace.xs),
             OutlinedButton.icon(
               onPressed: () => context.push('/orders/$orderId/tracking'),
-              icon: const Icon(Icons.location_on_outlined),
+              icon: const SlGlyph(Icons.location_on_outlined),
               label: const Text('Live Location'),
             ),
             const Gap(),
@@ -324,7 +324,7 @@ class DeliveryDetailsPage extends ConsumerWidget {
       title: 'Delivery Details',
       bottom: OutlinedButton.icon(
         onPressed: () => context.push('/orders/$orderId/support'),
-        icon: const Icon(Icons.call_outlined),
+        icon: const SlGlyph(Icons.call_outlined),
         label: const Text('Contact Support'),
       ),
       children: [
@@ -522,7 +522,7 @@ class _ConfirmDeliveryPageState extends ConsumerState<ConfirmDeliveryPage> {
       ],
     ),
     builder: (context, ref, order) => [
-      const Icon(Icons.inventory_2_outlined, size: 72, color: SlColors.primary),
+      const SlGlyph(Icons.inventory_2_outlined, size: 72, color: SlColors.primary),
       const Gap(),
       Text('Did you receive your order?', style: Theme.of(context).textTheme.titleLarge, textAlign: TextAlign.center),
       const Text('Please confirm that your garment arrived in good condition.', textAlign: TextAlign.center),

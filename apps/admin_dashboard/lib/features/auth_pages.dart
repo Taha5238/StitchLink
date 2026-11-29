@@ -1,6 +1,10 @@
 /// Screens 001–004: login, forgot password, one-time code, reset password.
 library;
 
+import 'dart:async';
+
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -146,9 +150,10 @@ class _BusyButton extends StatelessWidget {
   final VoidCallback onPressed;
 
   @override
-  Widget build(BuildContext context) => FilledButton(
-    onPressed: busy ? null : onPressed,
-    child: busy ? const SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2)) : Text(label),
+  Widget build(BuildContext context) => SlSubmitButton(
+    label,
+    busy: busy,
+    onPressed: onPressed,
   );
 }
 
@@ -179,6 +184,120 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     }
   }
 
+  Future<void> _signInWithPhoneOtp(BuildContext context) async {
+    final phoneCtrl = TextEditingController();
+    final phone = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Admin Phone Sign In'),
+        content: TextField(
+          controller: phoneCtrl,
+          keyboardType: TextInputType.phone,
+          decoration: const InputDecoration(
+            labelText: 'Mobile Number (+92...)',
+            prefixIcon: SlGlyph(Icons.phone_outlined),
+          ),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, phoneCtrl.text.trim()),
+            child: const Text('Send OTP'),
+          ),
+        ],
+      ),
+    );
+    phoneCtrl.dispose();
+    if (phone == null || phone.isEmpty || !mounted) return;
+
+    try {
+      String? idToken;
+      if (kIsWeb) {
+        final confirmationResult = await FirebaseAuth.instance.signInWithPhoneNumber(phone);
+        if (!mounted) return;
+        final codeCtrl = TextEditingController();
+        final code = await showDialog<String>(
+          context: context, // ignore: use_build_context_synchronously
+          builder: (ctx) => AlertDialog(
+            title: Text('Enter OTP sent to $phone'),
+            content: TextField(
+              controller: codeCtrl,
+              keyboardType: TextInputType.number,
+              maxLength: 6,
+              decoration: const InputDecoration(labelText: '6-digit OTP'),
+            ),
+            actions: [
+              TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+              TextButton(
+                onPressed: () => Navigator.pop(ctx, codeCtrl.text.trim()),
+                child: const Text('Verify'),
+              ),
+            ],
+          ),
+        );
+        codeCtrl.dispose();
+        if (code == null || code.isEmpty) return;
+        final userCred = await confirmationResult.confirm(code);
+        idToken = await userCred.user?.getIdToken();
+      } else {
+        final completer = Completer<String?>();
+        await FirebaseAuth.instance.verifyPhoneNumber(
+          phoneNumber: phone,
+          verificationCompleted: (cred) async {
+            final u = (await FirebaseAuth.instance.signInWithCredential(cred)).user;
+            completer.complete(await u?.getIdToken());
+          },
+          verificationFailed: (e) {
+            completer.completeError(e);
+          },
+          codeSent: (vid, _) async {
+            if (!mounted) return;
+            final codeCtrl = TextEditingController();
+            final code = await showDialog<String>(
+              context: context,
+              builder: (ctx) => AlertDialog(
+                title: Text('Enter OTP sent to $phone'),
+                content: TextField(
+                  controller: codeCtrl,
+                  keyboardType: TextInputType.number,
+                  maxLength: 6,
+                  decoration: const InputDecoration(labelText: '6-digit OTP'),
+                ),
+                actions: [
+                  TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+                  TextButton(
+                    onPressed: () => Navigator.pop(ctx, codeCtrl.text.trim()),
+                    child: const Text('Verify'),
+                  ),
+                ],
+              ),
+            );
+            codeCtrl.dispose();
+            if (code == null || code.isEmpty) {
+              completer.complete(null);
+              return;
+            }
+            final cred = PhoneAuthProvider.credential(verificationId: vid, smsCode: code);
+            final u = (await FirebaseAuth.instance.signInWithCredential(cred)).user;
+            completer.complete(await u?.getIdToken());
+          },
+          codeAutoRetrievalTimeout: (_) {},
+        );
+        idToken = await completer.future;
+      }
+
+      if (idToken != null && mounted) {
+        await ref.read(sessionProvider.notifier).signInWithFirebasePhone(idToken, remember: _remember);
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar( // ignore: use_build_context_synchronously
+          SnackBar(content: Text('Firebase verification error: $e')),
+        );
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(sessionProvider);
@@ -203,7 +322,10 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                   autofillHints: const [AutofillHints.username],
                   keyboardType: TextInputType.emailAddress,
                   textInputAction: TextInputAction.next,
-                  decoration: const InputDecoration(labelText: 'Email Address', prefixIcon: Icon(Icons.mail_outline)),
+                  decoration: const InputDecoration(
+                    labelText: 'Email Address',
+                    prefixIcon: SlGlyph(Icons.mail_outline),
+                  ),
                   validator: (v) => (v ?? '').contains('@') ? null : 'Enter your email address',
                 ),
                 const SizedBox(height: SlSpace.md),
@@ -214,11 +336,11 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                   onFieldSubmitted: (_) => _submit(),
                   decoration: InputDecoration(
                     labelText: 'Password',
-                    prefixIcon: const Icon(Icons.lock_outline),
+                    prefixIcon: const SlGlyph(Icons.lock_outline),
                     suffixIcon: IconButton(
                       tooltip: _hidden ? 'Show password' : 'Hide password',
                       onPressed: () => setState(() => _hidden = !_hidden),
-                      icon: Icon(_hidden ? Icons.visibility_off_outlined : Icons.visibility_outlined),
+                      icon: SlGlyph(_hidden ? Icons.visibility_off_outlined : Icons.visibility_outlined),
                     ),
                   ),
                   validator: (v) => (v ?? '').isEmpty ? 'Enter your password' : null,
@@ -238,6 +360,12 @@ class _LoginPageState extends ConsumerState<LoginPage> {
         const SizedBox(height: SlSpace.xs),
         _ErrorText(out?.error),
         _BusyButton('Login', busy: out?.busy ?? false, onPressed: _submit),
+        const SizedBox(height: SlSpace.sm),
+        OutlinedButton.icon(
+          onPressed: (out?.busy ?? false) ? null : () => _signInWithPhoneOtp(context),
+          icon: const Icon(Icons.sms_outlined),
+          label: const Text('Sign In with Phone OTP (Firebase)'),
+        ),
       ],
     );
   }
@@ -281,7 +409,7 @@ class _TwoFactorLoginPageState extends ConsumerState<TwoFactorLoginPage> {
         const SizedBox(height: SlSpace.md),
         _ErrorText(state.error),
         _BusyButton('Verify OTP', busy: state.busy, onPressed: () => model.submitCode(_code)),
-        TextButton.icon(onPressed: model.backToLogin, icon: const Icon(Icons.arrow_back), label: const Text('Back')),
+        TextButton.icon(onPressed: model.backToLogin, icon: const SlGlyph(Icons.arrow_back), label: const Text('Back')),
       ],
     );
   }
@@ -328,7 +456,7 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
         TextField(
           controller: _email,
           keyboardType: TextInputType.emailAddress,
-          decoration: const InputDecoration(labelText: 'Email Address', prefixIcon: Icon(Icons.mail_outline)),
+          decoration: const InputDecoration(labelText: 'Email Address', prefixIcon: SlGlyph(Icons.mail_outline)),
           onSubmitted: (_) => _send(),
         ),
         const SizedBox(height: SlSpace.md),
@@ -336,7 +464,7 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
         _BusyButton('Send Reset Code', busy: ref.watch(actionProvider), onPressed: _send),
         TextButton.icon(
           onPressed: () => context.go('/login'),
-          icon: const Icon(Icons.arrow_back),
+          icon: const SlGlyph(Icons.arrow_back),
           label: const Text('Back to Login'),
         ),
       ],
@@ -420,7 +548,7 @@ class _ResetPasswordPageState extends ConsumerState<ResetPasswordPage> {
         for (final (label, met) in passwordRules(_password))
           Row(
             children: [
-              Icon(
+              SlGlyph(
                 met ? Icons.check_circle : Icons.circle_outlined,
                 size: 16,
                 color: met ? SlColors.success : SlColors.muted,

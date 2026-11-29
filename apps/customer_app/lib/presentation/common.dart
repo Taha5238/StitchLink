@@ -70,7 +70,7 @@ class Rating extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const Icon(Icons.star, size: 16, color: SlColors.warning, semanticLabel: 'Rating'),
+        const SlGlyph(Icons.star, size: 16, color: SlColors.warning, semanticLabel: 'Rating'),
         const Gap(SlSpace.xxs),
         Flexible(
           child: Text(
@@ -97,13 +97,13 @@ class Stars extends StatelessWidget {
     children: [
       for (var i = 1; i <= 5; i++)
         if (onChanged == null)
-          Icon(i <= value ? Icons.star : Icons.star_border, size: size, color: SlColors.warning)
+          SlGlyph(i <= value ? Icons.star : Icons.star_border, size: size, color: SlColors.warning)
         else
           IconButton(
             tooltip: '$i star${i == 1 ? '' : 's'}',
             visualDensity: VisualDensity.compact,
             onPressed: () => onChanged!(i),
-            icon: Icon(i <= value ? Icons.star : Icons.star_border, size: size, color: SlColors.warning),
+            icon: SlGlyph(i <= value ? Icons.star : Icons.star_border, size: size, color: SlColors.warning),
           ),
     ],
   );
@@ -137,7 +137,7 @@ class _FavoriteButtonState extends ConsumerState<FavoriteButton> {
       final (ok, _) = await perform(context, ref, Commands.favorite(widget.workshopId, next));
       if (!ok && mounted) setState(() => _on = !next);
     },
-    icon: Icon(_on ? Icons.favorite : Icons.favorite_border, color: SlColors.primary),
+    icon: SlGlyph(_on ? Icons.favorite : Icons.favorite_border, color: SlColors.primary),
   );
 }
 
@@ -186,7 +186,7 @@ class TailorCard extends StatelessWidget {
                         Flexible(child: Text(tailor.text('name'), style: theme.textTheme.titleSmall)),
                         if (tailor.flag('verified')) ...[
                           const Gap(SlSpace.xxs),
-                          const Icon(Icons.verified, size: 16, color: SlColors.primary, semanticLabel: 'Verified'),
+                          const SlGlyph(Icons.verified, size: 16, color: SlColors.primary, semanticLabel: 'Verified'),
                         ],
                       ],
                     ),
@@ -200,7 +200,7 @@ class TailorCard extends StatelessWidget {
                     Wrap(
                       spacing: SlSpace.xxs,
                       runSpacing: SlSpace.xxs,
-                      children: [for (final s in tailor.strings('specializations').take(3)) Tag(SlFormat.title(s))],
+                      children: [for (final s in tailor.strings('specializations').take(3)) Tag(specialityName(s))],
                     ),
                   ],
                 ),
@@ -213,6 +213,22 @@ class TailorCard extends StatelessWidget {
     );
   }
 }
+
+/// The server's speciality codes as the designs word them.
+const specializationNames = {
+  'mens_wear': "Men's Wear",
+  'womens_wear': "Women's Wear",
+  'kids_wear': "Kids' Wear",
+  'formal_wear': 'Formal Wear',
+  'party_wear': 'Party Wear',
+  'bridal_wear': 'Bridal Wear',
+  'casual_wear': 'Casual Wear',
+  'uniforms': 'Uniforms',
+  'custom_stitching': 'Custom Stitching',
+  'alterations': 'Alterations',
+};
+
+String specialityName(String code) => specializationNames[code] ?? SlFormat.title(code);
 
 class Tag extends StatelessWidget {
   const Tag(this.text, {super.key});
@@ -327,7 +343,7 @@ class PickTile extends StatelessWidget {
                   height: 56,
                   child: imageId != null
                       ? StoredImage(imageId, height: 56)
-                      : Icon(icon, size: 40, color: theme.colorScheme.primary),
+                      : SlGlyph(icon, size: 40, color: theme.colorScheme.primary),
                 ),
                 const Gap(SlSpace.xxs),
                 Text(
@@ -338,7 +354,7 @@ class PickTile extends StatelessWidget {
                   style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurface),
                 ),
                 if (caption != null) Text(caption!, style: theme.textTheme.bodySmall?.copyWith(fontSize: 11)),
-                if (selected) Icon(Icons.check_circle, size: 16, color: theme.colorScheme.primary),
+                if (selected) SlGlyph(Icons.check_circle, size: 16, color: theme.colorScheme.primary),
               ],
             ),
           ),
@@ -353,5 +369,5 @@ IconData garmentIcon(String slug) => switch (slug) {
   final s when s.contains('trouser') || s.contains('pant') => Icons.straighten,
   final s when s.contains('suit') || s.contains('coat') || s.contains('blazer') => Icons.business_center_outlined,
   final s when s.contains('kids') || s.contains('uniform') => Icons.child_care,
-  _ => Icons.checkroom,
+  _ => Icons.dry_cleaning,
 };

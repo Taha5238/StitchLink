@@ -149,7 +149,7 @@ class _ChatPageState extends ConsumerState<ChatPage> {
             ? const Text('This conversation is closed.', textAlign: TextAlign.center)
             : Row(
                 children: [
-                  IconButton(tooltip: 'Send a photo', onPressed: _photo, icon: const Icon(Icons.photo_outlined)),
+                  IconButton(tooltip: 'Send a photo', onPressed: _photo, icon: const SlGlyph(Icons.photo_outlined)),
                   Expanded(
                     child: TextField(
                       controller: _text,
@@ -165,7 +165,7 @@ class _ChatPageState extends ConsumerState<ChatPage> {
                   IconButton.filled(
                     tooltip: 'Send',
                     onPressed: ref.watch(actionProvider) ? null : _send,
-                    icon: const Icon(Icons.send),
+                    icon: const SlGlyph(Icons.send),
                   ),
                 ],
               ),

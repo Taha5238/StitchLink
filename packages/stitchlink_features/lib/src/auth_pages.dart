@@ -3,6 +3,9 @@ library;
 
 import 'dart:async';
 
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -76,11 +79,10 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
       ),
       children: [
         const Gap(SlSpace.xxl),
-        const Center(
-          child: CircleAvatar(
-            radius: 88,
-            backgroundColor: SlColors.blush,
-            child: Icon(Icons.content_cut, size: 80, color: SlColors.primary),
+        Center(
+          child: SlArt(
+            const [SlArtwork.sewingMachine, SlArtwork.tape, SlArtwork.fabricRolls, SlArtwork.thread][_index % 4],
+            height: 220,
           ),
         ),
         const Gap(SlSpace.xxl),
@@ -127,6 +129,102 @@ mixin Submitting<T extends ConsumerStatefulWidget> on ConsumerState<T> {
         );
 }
 
+String formatE164Phone(String input) {
+  final cleaned = input.trim();
+  final digits = cleaned.replaceAll(RegExp(r'\D'), '');
+  if (cleaned.startsWith('+')) return '+$digits';
+  if (digits.startsWith('92') && digits.length >= 11) return '+$digits';
+  if (digits.startsWith('0')) return '+92${digits.substring(1)}';
+  return '+92$digits';
+}
+
+Future<String?> verifyFirebasePhone(BuildContext context, String rawPhone) async {
+  final phone = formatE164Phone(rawPhone);
+  if (kIsWeb) {
+    final confirmationResult = await FirebaseAuth.instance.signInWithPhoneNumber(phone);
+    if (!context.mounted) return null;
+    final codeCtrl = TextEditingController();
+    final code = await showDialog<String>(
+      context: context, // ignore: use_build_context_synchronously
+      barrierDismissible: false,
+      builder: (ctx) => AlertDialog(
+        title: Text('Enter OTP sent to $phone'),
+        content: TextField(
+          controller: codeCtrl,
+          keyboardType: TextInputType.number,
+          maxLength: 6,
+          decoration: const InputDecoration(labelText: '6-digit OTP code'),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, codeCtrl.text.trim()),
+            child: const Text('Verify'),
+          ),
+        ],
+      ),
+    );
+    codeCtrl.dispose();
+    if (code == null || code.isEmpty) return null;
+    final cred = await confirmationResult.confirm(code);
+    return await cred.user?.getIdToken();
+  } else {
+    final completer = Completer<String?>();
+    await FirebaseAuth.instance.verifyPhoneNumber(
+      phoneNumber: phone,
+      timeout: const Duration(seconds: 60),
+      verificationCompleted: (PhoneAuthCredential credential) async {
+        final user = (await FirebaseAuth.instance.signInWithCredential(credential)).user;
+        completer.complete(await user?.getIdToken());
+      },
+      verificationFailed: (FirebaseAuthException e) {
+        completer.completeError(e);
+      },
+      codeSent: (String vid, int? resendToken) async {
+        if (!context.mounted) {
+          completer.complete(null);
+          return;
+        }
+        final codeCtrl = TextEditingController();
+        final code = await showDialog<String>(
+          context: context,
+          barrierDismissible: false,
+          builder: (ctx) => AlertDialog(
+            title: Text('Enter OTP sent to $phone'),
+            content: TextField(
+              controller: codeCtrl,
+              keyboardType: TextInputType.number,
+              maxLength: 6,
+              decoration: const InputDecoration(labelText: '6-digit OTP'),
+            ),
+            actions: [
+              TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+              TextButton(
+                onPressed: () => Navigator.pop(ctx, codeCtrl.text.trim()),
+                child: const Text('Verify'),
+              ),
+            ],
+          ),
+        );
+        codeCtrl.dispose();
+        if (code == null || code.isEmpty) {
+          completer.complete(null);
+          return;
+        }
+        try {
+          final credential = PhoneAuthProvider.credential(verificationId: vid, smsCode: code);
+          final user = (await FirebaseAuth.instance.signInWithCredential(credential)).user;
+          completer.complete(await user?.getIdToken());
+        } catch (e) {
+          completer.completeError(e);
+        }
+      },
+      codeAutoRetrievalTimeout: (_) {},
+    );
+    return completer.future;
+  }
+}
+
 class LoginPage extends ConsumerStatefulWidget {
   const LoginPage({super.key});
 
@@ -166,6 +264,40 @@ class _LoginPageState extends ConsumerState<LoginPage> with Submitting {
     );
   }
 
+  Future<void> _signInWithPhoneOtp(BuildContext context) async {
+    final phoneCtrl = TextEditingController();
+    final phone = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Phone OTP Sign In'),
+        content: TextField(
+          controller: phoneCtrl,
+          keyboardType: TextInputType.phone,
+          autofillHints: const [AutofillHints.telephoneNumber],
+          decoration: const InputDecoration(
+            labelText: 'Mobile Number (+92...)',
+            prefixIcon: SlGlyph(Icons.phone_outlined),
+          ),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, phoneCtrl.text.trim()),
+            child: const Text('Send OTP'),
+          ),
+        ],
+      ),
+    );
+    phoneCtrl.dispose();
+    if (phone == null || phone.isEmpty || !mounted) return;
+
+    await submit(() async {
+      final idToken = await verifyFirebasePhone(context, phone);
+      if (idToken == null) throw Exception('Phone verification cancelled.');
+      await ref.read(sessionProvider.notifier).signInWithFirebasePhone(idToken);
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context).textTheme;
@@ -199,7 +331,7 @@ class _LoginPageState extends ConsumerState<LoginPage> with Submitting {
                   autofillHints: const [AutofillHints.username],
                   decoration: const InputDecoration(
                     labelText: 'Email or Mobile Number',
-                    prefixIcon: Icon(Icons.person_outline),
+                    prefixIcon: SlGlyph(Icons.person_outline),
                   ),
                   validator: (v) => (v ?? '').trim().isEmpty ? 'Enter your email or mobile number' : null,
                 ),
@@ -228,15 +360,20 @@ class _LoginPageState extends ConsumerState<LoginPage> with Submitting {
         ),
         errorText,
         SlSubmitButton('Sign In', busy: busy, onPressed: _signIn),
+        const Gap(SlSpace.sm),
+        SlSecondaryButton(
+          'Sign In with Phone OTP',
+          icon: Icons.sms_outlined,
+          iconFirst: true,
+          onPressed: busy ? null : () => _signInWithPhoneOtp(context),
+        ),
+        const Gap(SlSpace.sm),
+        SlSecondaryButton('Create Account', onPressed: () => context.push('/register')),
         const Gap(),
-        OutlinedButton(onPressed: () => context.push('/register'), child: const Text('Create Account')),
-        const Gap(),
-        Wrap(
-          alignment: WrapAlignment.center,
-          children: [
-            TextButton(onPressed: () => context.push('/legal/terms'), child: const Text('Terms & Conditions')),
-            TextButton(onPressed: () => context.push('/legal/privacy'), child: const Text('Privacy Policy')),
-          ],
+        SlLegalLine(
+          lead: 'By continuing, you agree to our',
+          onTerms: () => context.push('/legal/terms'),
+          onPrivacy: () => context.push('/legal/privacy'),
         ),
       ],
     );
@@ -270,17 +407,27 @@ class _RegisterPageState extends ConsumerState<RegisterPage> with Submitting {
   Future<void> _create() async {
     if (!_form.currentState!.validate()) return;
     if (!_accepted) return setState(() => error = 'Accept the Terms & Conditions to continue.');
-    await submit(
-      () => ref
-          .read(sessionProvider.notifier)
-          .register(
+    await submit(() async {
+      if (Firebase.apps.isEmpty) {
+        await ref.read(sessionProvider.notifier).register(
+          fullName: _name.text.trim(),
+          phone: _phone.text.trim(),
+          email: _email.text.trim(),
+          password: _password.text,
+          acceptTerms: _accepted,
+        );
+        return;
+      }
+      final idToken = await verifyFirebasePhone(context, _phone.text.trim());
+      if (idToken == null) throw Exception('Phone verification cancelled.');
+      await ref.read(sessionProvider.notifier).registerWithFirebase(
+            idToken: idToken,
             fullName: _name.text.trim(),
-            phone: _phone.text.trim(),
             email: _email.text.trim(),
             password: _password.text,
             acceptTerms: _accepted,
-          ),
-    );
+          );
+    });
   }
 
   Widget _field(
@@ -294,7 +441,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> with Submitting {
     child: TextFormField(
       controller: c,
       keyboardType: keyboard,
-      decoration: InputDecoration(labelText: label, prefixIcon: Icon(icon)),
+      decoration: InputDecoration(labelText: label, prefixIcon: SlGlyph(icon)),
       validator: (v) => check((v ?? '').trim()),
     ),
   );
@@ -337,14 +484,12 @@ class _RegisterPageState extends ConsumerState<RegisterPage> with Submitting {
           ],
         ),
       ),
-      const Gap(SlSpace.xs),
-      SlPasswordChecklist(_password.text),
-      CheckboxListTile(
-        contentPadding: EdgeInsets.zero,
-        controlAffinity: ListTileControlAffinity.leading,
+      if (_password.text.isNotEmpty) ...[const Gap(SlSpace.xs), SlPasswordChecklist(_password.text)],
+      SlAgreement(
         value: _accepted,
-        onChanged: (v) => setState(() => _accepted = v!),
-        title: const Text('I accept the Terms & Conditions and Privacy Policy'),
+        onChanged: (v) => setState(() => _accepted = v),
+        onTerms: () => context.push('/legal/terms'),
+        onPrivacy: () => context.push('/legal/privacy'),
       ),
       errorText,
       SlSubmitButton('Create Account', busy: busy, onPressed: _create),
@@ -458,7 +603,10 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> with Su
       const Gap(SlSpace.lg),
       TextField(
         controller: _identifier,
-        decoration: const InputDecoration(labelText: 'Email or Mobile Number', prefixIcon: Icon(Icons.person_outline)),
+        decoration: const InputDecoration(
+          labelText: 'Email or Mobile Number',
+          prefixIcon: SlGlyph(Icons.person_outline),
+        ),
       ),
       errorText,
       SlSubmitButton('Send Code', busy: busy, onPressed: _send),
@@ -572,7 +720,7 @@ Future<void> showSessionExpired(BuildContext context) => showSlSheet<void>(
     mainAxisSize: MainAxisSize.min,
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      const Icon(Icons.lock_clock_outlined, size: 64, color: SlColors.primary),
+      const SlGlyph(Icons.lock_clock_outlined, size: 64, color: SlColors.primary),
       const Gap(),
       Text('Session Expired', style: Theme.of(context).textTheme.headlineSmall, textAlign: TextAlign.center),
       const Gap(SlSpace.xs),

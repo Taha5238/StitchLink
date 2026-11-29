@@ -1,3 +1,4 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:stitchlink_core/stitchlink_core.dart';
@@ -6,8 +7,11 @@ import 'package:stitchlink_mobile_kit/stitchlink_mobile_kit.dart';
 
 import 'app/router.dart';
 import 'app/spec.dart';
+import 'firebase_options.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   // Failed requests show a Retry button instead of retrying silently.
   runApp(ProviderScope(retry: (_, _) => null, overrides: appOverrides, child: const TailorApp()));
 }

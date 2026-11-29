@@ -39,7 +39,7 @@ class DeadlineDashboardPage extends ConsumerWidget {
         Align(
           alignment: Alignment.centerRight,
           child: OutlinedButton.icon(
-            icon: const Icon(Icons.radar),
+            icon: const SlGlyph(Icons.radar),
             label: const Text('Run risk scan now'),
             onPressed: () => perform(context, ref, Commands.scanDeadlines, success: 'Scan complete.'),
           ),
@@ -208,12 +208,12 @@ class DeadlineDetailPage extends ConsumerWidget {
           actions: [
             SlStatusBadge(r['risk_level'], label: 'Risk ${r['risk_score']}%'),
             OutlinedButton.icon(
-              icon: const Icon(Icons.assignment_ind_outlined),
+              icon: const SlGlyph(Icons.assignment_ind_outlined),
               label: const Text('Reassign Tailor'),
               onPressed: () => context.push('/assignments/orders/$id'),
             ),
             FilledButton.icon(
-              icon: const Icon(Icons.trending_up),
+              icon: const SlGlyph(Icons.trending_up),
               label: const Text('Escalate to Manager'),
               onPressed: () => _escalate(context, ref),
             ),

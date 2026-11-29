@@ -16,6 +16,9 @@ class SlPage extends StatelessWidget {
     this.onBack,
     this.floating,
     this.controller,
+    this.leading,
+    this.titleAtStart = false,
+    this.backgroundGradient,
   });
 
   final String? title;
@@ -23,12 +26,21 @@ class SlPage extends StatelessWidget {
   final List<Widget>? actions;
   final List<Widget> children;
 
+  /// Optional background gradient (e.g. SlGradients.background).
+  final Gradient? backgroundGradient;
+
   /// Pinned under the body, usually the primary button.
   final Widget? bottom;
   final Future<void> Function()? onRefresh;
   final VoidCallback? onBack;
   final Widget? floating;
   final ScrollController? controller;
+
+  /// A menu button in place of the back arrow, on dashboards.
+  final Widget? leading;
+
+  /// The customer dashboard puts its logo at the left.
+  final bool titleAtStart;
 
   @override
   Widget build(BuildContext context) {
@@ -52,13 +64,17 @@ class SlPage extends StatelessWidget {
           ? AppBar(
               title: titleWidget ?? (title == null ? null : Text(title!)),
               actions: actions,
-              leading: onBack == null ? null : BackButton(onPressed: onBack),
+              centerTitle: titleAtStart ? false : null,
+              leading: leading ?? (onBack == null ? null : BackButton(onPressed: onBack)),
             )
           : null,
       floatingActionButton: floating,
-      body: SafeArea(
-        bottom: bottom == null,
-        child: onRefresh == null ? list : RefreshIndicator(onRefresh: onRefresh!, child: list),
+      body: Container(
+        decoration: backgroundGradient != null ? BoxDecoration(gradient: backgroundGradient) : null,
+        child: SafeArea(
+          bottom: bottom == null,
+          child: onRefresh == null ? list : RefreshIndicator(onRefresh: onRefresh!, child: list),
+        ),
       ),
       bottomNavigationBar: bottom == null ? null : SlBottomBar(child: bottom!),
     );
@@ -131,6 +147,7 @@ class SlTile extends StatelessWidget {
     this.onTap,
     this.selected = false,
     this.destructive = false,
+    this.iconColor,
   });
 
   final String title;
@@ -141,6 +158,9 @@ class SlTile extends StatelessWidget {
   final VoidCallback? onTap;
   final bool selected;
   final bool destructive;
+
+  /// Colours the round icon when it carries a meaning, such as money in or out.
+  final Color? iconColor;
 
   @override
   Widget build(BuildContext context) {
@@ -163,8 +183,8 @@ class SlTile extends StatelessWidget {
                 if (leading == null && icon != null) ...[
                   CircleAvatar(
                     radius: 20,
-                    backgroundColor: accent.withValues(alpha: 0.08),
-                    child: Icon(icon, size: 20, color: accent),
+                    backgroundColor: (iconColor ?? accent).withValues(alpha: 0.08),
+                    child: SlGlyph(icon, size: 20, color: iconColor ?? accent),
                   ),
                   const Gap(),
                 ],
@@ -186,10 +206,10 @@ class SlTile extends StatelessWidget {
                     child:
                         trailing ??
                         (selected
-                            ? Icon(Icons.check_circle, color: accent)
+                            ? SlGlyph(Icons.check_circle, color: accent)
                             : onTap == null
                             ? const SizedBox.shrink()
-                            : const Icon(Icons.chevron_right, color: SlColors.muted)),
+                            : const SlGlyph(Icons.chevron_right, color: SlColors.muted)),
                   ),
                 ),
               ],
@@ -248,7 +268,7 @@ class SlSteps extends StatelessWidget {
                           radius: 12,
                           backgroundColor: i <= current ? theme.colorScheme.primary : theme.colorScheme.outlineVariant,
                           child: i < current
-                              ? const Icon(Icons.check, size: 14, color: SlColors.onPrimary)
+                              ? const SlGlyph(Icons.check, size: 14, color: SlColors.onPrimary)
                               : Text(
                                   '${i + 1}',
                                   style: TextStyle(
@@ -287,22 +307,37 @@ class SlSteps extends StatelessWidget {
 
 /// Single choice chips.
 class SlChoices<T> extends StatelessWidget {
-  const SlChoices({super.key, required this.options, required this.value, required this.onChanged});
+  const SlChoices({super.key, required this.options, required this.value, required this.onChanged, this.row = false});
 
   /// Value to label.
   final Map<T, String> options;
   final T? value;
   final ValueChanged<T> onChanged;
 
+  /// Filters and tabs stay on one line and scroll sideways, as drawn. Pickers wrap so that every
+  /// choice is visible.
+  final bool row;
+
   @override
-  Widget build(BuildContext context) => Wrap(
-    spacing: SlSpace.xs,
-    runSpacing: SlSpace.xs,
-    children: [
+  Widget build(BuildContext context) {
+    final chips = [
       for (final MapEntry(key: option, value: label) in options.entries)
         ChoiceChip(label: Text(label), selected: value == option, onSelected: (_) => onChanged(option)),
-    ],
-  );
+    ];
+    if (!row) return Wrap(spacing: SlSpace.xs, runSpacing: SlSpace.xs, children: chips);
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: [
+          for (final chip in chips)
+            Padding(
+              padding: const EdgeInsets.only(right: SlSpace.xs),
+              child: chip,
+            ),
+        ],
+      ),
+    );
+  }
 }
 
 /// A vertical progress timeline.
@@ -324,7 +359,7 @@ class SlTimeline extends StatelessWidget {
               children: [
                 Column(
                   children: [
-                    Icon(
+                    SlGlyph(
                       steps[i].$3 ? Icons.check_circle : Icons.radio_button_unchecked,
                       size: 22,
                       color: steps[i].$3 ? theme.colorScheme.primary : SlColors.muted,
@@ -385,7 +420,7 @@ class SlResult extends StatelessWidget {
             child: CircleAvatar(
               radius: 40,
               backgroundColor: color,
-              child: Icon(icon ?? (success ? Icons.check : Icons.close), size: 44, color: SlColors.onPrimary),
+              child: SlGlyph(icon ?? (success ? Icons.check : Icons.close), size: 44, color: SlColors.onPrimary),
             ),
           ),
           const Gap(SlSpace.md),

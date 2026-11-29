@@ -51,6 +51,7 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
     onRefresh: () async => ref.read(dataVersionProvider.notifier).bump(),
     children: [
       SlChoices<String>(
+        row: true,
         options: {'': 'All', ...widget.categories},
         value: _category,
         onChanged: (v) => setState(() => _category = v),
@@ -68,7 +69,7 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
           subtitle: '${n.text('body')}\n${SlFormat.dateTime(n['created_at'])}',
           icon: notificationIcon(n['category']),
           trailing: n['read_at'] == null
-              ? const Icon(Icons.circle, size: 10, color: SlColors.primary, semanticLabel: 'Unread')
+              ? const SlGlyph(Icons.circle, size: 10, color: SlColors.primary, semanticLabel: 'Unread')
               : null,
           onTap: () => context.push('/notifications/${n['id']}'),
         ),
@@ -96,7 +97,7 @@ class NotificationDetailsPage extends ConsumerWidget {
           final (ok, _) = await perform(context, ref, SharedCommands.deleteNotification(notificationId));
           if (ok && context.mounted) context.leave();
         },
-        icon: const Icon(Icons.delete_outline),
+        icon: const SlGlyph(Icons.delete_outline),
       ),
     ],
     children: [
@@ -113,7 +114,7 @@ class NotificationDetailsPage extends ConsumerWidget {
               CircleAvatar(
                 radius: 40,
                 backgroundColor: SlColors.blush,
-                child: Icon(notificationIcon(n['category']), size: 40, color: SlColors.primary),
+                child: SlGlyph(notificationIcon(n['category']), size: 40, color: SlColors.primary),
               ),
               const Gap(),
               Text(n.text('title'), style: Theme.of(context).textTheme.headlineSmall, textAlign: TextAlign.center),
@@ -148,7 +149,7 @@ class NotificationPreferencesPage extends ConsumerWidget {
         skeletonRows: 1,
         builder: (context, data) => SwitchListTile(
           contentPadding: EdgeInsets.zero,
-          secondary: const Icon(Icons.notifications_none),
+          secondary: const SlGlyph(Icons.notifications_none),
           title: const Text('Push Notifications'),
           subtitle: const Text('Receive instant updates on your device'),
           value: asMap(data).flag('push_enabled'),
@@ -166,7 +167,7 @@ class NotificationPreferencesPage extends ConsumerWidget {
               for (final MapEntry(key: category, value: label) in categories.entries)
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
-                  secondary: Icon(notificationIcon(category)),
+                  secondary: SlGlyph(notificationIcon(category)),
                   title: Text(label),
                   subtitle: mandatory.contains(category) ? const Text('Always on') : null,
                   value: preferences[category] != false,

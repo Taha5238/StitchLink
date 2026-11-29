@@ -139,6 +139,7 @@ class _SavedDesignsPageState extends ConsumerState<SavedDesignsPage> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               SlChoices<String>(
+                row: true,
                 options: {
                   '': 'All (${all.length})',
                   'ai': 'AI Designs (${ai.length})',
@@ -157,7 +158,7 @@ class _SavedDesignsPageState extends ConsumerState<SavedDesignsPage> {
                     trailing: IconButton(
                       tooltip: 'Remove saved design',
                       onPressed: () => perform(context, ref, Commands.removeDesign('${d['id']}'), success: 'Removed'),
-                      icon: const Icon(Icons.favorite, color: SlColors.primary),
+                      icon: const SlGlyph(Icons.favorite, color: SlColors.primary),
                     ),
                     onTap: () => d['ai_design_id'] != null
                         ? context.push('/studio/designs/${d['ai_design_id']}')
@@ -208,7 +209,7 @@ class SettingsPage extends ConsumerWidget {
     title: 'Settings',
     bottom: OutlinedButton.icon(
       onPressed: () => confirmLogout(context, ref),
-      icon: const Icon(Icons.logout),
+      icon: const SlGlyph(Icons.logout),
       label: const Text('Log Out'),
     ),
     children: [
@@ -251,7 +252,7 @@ class PrivacyPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) => SlPage(
     title: 'Privacy & Data',
     children: [
-      const Icon(Icons.verified_user, size: 72, color: SlColors.primary),
+      const SlGlyph(Icons.verified_user, size: 72, color: SlColors.primary),
       const Gap(),
       Text('Your Privacy Matters', style: Theme.of(context).textTheme.titleLarge, textAlign: TextAlign.center),
       const Text(
@@ -314,7 +315,7 @@ class SecurityPage extends ConsumerWidget {
                       tooltip: 'Sign this device out',
                       onPressed: () =>
                           perform(context, ref, Commands.revokeSession('${s['id']}'), success: 'Device signed out'),
-                      icon: const Icon(Icons.logout),
+                      icon: const SlGlyph(Icons.logout),
                     ),
             ),
         ]),
@@ -365,7 +366,7 @@ class _ChangePasswordPageState extends ConsumerState<ChangePasswordPage> {
     title: 'Change Password',
     bottom: SlSubmitButton('Update Password', busy: ref.watch(actionProvider), onPressed: _submit),
     children: [
-      const Icon(Icons.lock, size: 64, color: SlColors.primary),
+      const SlGlyph(Icons.lock, size: 64, color: SlColors.primary),
       const Text('Update your password to keep your account secure.', textAlign: TextAlign.center),
       const Gap(),
       Form(

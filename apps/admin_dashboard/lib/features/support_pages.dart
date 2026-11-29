@@ -47,7 +47,7 @@ class TicketsPage extends StatelessWidget {
       tabs: const ModuleTabs(_tabs),
       actions: [
         FilledButton.icon(
-          icon: const Icon(Icons.add),
+          icon: const SlGlyph(Icons.add),
           label: const Text('Report an Issue'),
           onPressed: () => showFormDialog(
             context,
@@ -230,7 +230,7 @@ class _TicketPageState extends ConsumerState<TicketPage> {
                       alignment: Alignment.centerRight,
                       child: FilledButton.icon(
                         onPressed: ref.watch(actionProvider) ? null : _send,
-                        icon: const Icon(Icons.send),
+                        icon: const SlGlyph(Icons.send),
                         label: const Text('Send Reply'),
                       ),
                     ),
@@ -296,7 +296,7 @@ class HelpCenterPage extends StatelessWidget {
                 ListTile(
                   contentPadding: EdgeInsets.zero,
                   title: Text(label),
-                  trailing: const Icon(Icons.chevron_right),
+                  trailing: const SlGlyph(Icons.chevron_right),
                   onTap: () => context.push('/help/read/$slug'),
                 ),
             ],

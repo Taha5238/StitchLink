@@ -20,24 +20,31 @@ class SplashPage extends StatelessWidget {
       body: DecoratedBox(
         decoration: BoxDecoration(
           gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [SlColors.primary, SlColors.primaryDark],
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color(0xFF3B0512), Color(0xFF5A0820), Color(0xFF7A0D2C), Color(0xFF880D2E), Color(0xFF5A0820)],
+            stops: [0.0, 0.25, 0.55, 0.8, 1.0],
           ),
         ),
         child: SizedBox.expand(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              SlLogo(height: 56, color: white, stacked: true),
-              SizedBox(height: SlSpace.md),
+              SlLogo(height: 64, color: white, stacked: true),
+              SizedBox(height: SlSpace.lg),
               Text(
                 'Your Tailor, Your Style,\nYour Perfect Fit.',
                 textAlign: TextAlign.center,
-                style: TextStyle(color: white, fontSize: 16),
+                style: TextStyle(
+                  color: white,
+                  fontSize: 18,
+                  fontWeight: FontWeight.w500,
+                  letterSpacing: 0.5,
+                  height: 1.4,
+                ),
               ),
               SizedBox(height: SlSpace.xxxl),
-              CircularProgressIndicator(color: white),
+              CircularProgressIndicator(color: white, strokeWidth: 2.5),
             ],
           ),
         ),
@@ -52,22 +59,22 @@ class OnboardingPage extends ConsumerStatefulWidget {
 
   static const slides = [
     (
-      Icons.checkroom,
+      SlArtwork.mannequin,
       'Your Perfect Fit\nStarts Here.',
       'Get custom-stitched outfits, alterations, and a fit that\'s made just for you.',
     ),
     (
-      Icons.straighten,
+      SlArtwork.tape,
       'Your Measurements,\nAlways With You.',
       'Save, manage, and reuse your measurements anytime for a perfect fit.',
     ),
     (
-      Icons.auto_awesome,
+      SlArtwork.fabricRolls,
       'Preview Before\nYou Stitch.',
       'Try your outfits virtually with AI and see how they look on you.',
     ),
     (
-      Icons.content_cut,
+      SlArtwork.sewingMachine,
       'Find Your\nPerfect Tailor.',
       'Discover verified tailors, check reviews, and get doorstep pickup & delivery.',
     ),
@@ -115,17 +122,13 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                 controller: _pages,
                 onPageChanged: (i) => setState(() => _index = i),
                 children: [
-                  for (final (icon, title, body) in OnboardingPage.slides)
+                  for (final (art, title, body) in OnboardingPage.slides)
                     Center(
                       child: SingleChildScrollView(
                         padding: const EdgeInsets.symmetric(horizontal: SlSpace.xxl),
                         child: Column(
                           children: [
-                            CircleAvatar(
-                              radius: 88,
-                              backgroundColor: SlColors.blush,
-                              child: Icon(icon, size: 80, color: SlColors.primary),
-                            ),
+                            SlArt(art, height: 240),
                             const SizedBox(height: SlSpace.xxl),
                             Text(
                               title,
@@ -184,55 +187,48 @@ class _WelcomePageState extends ConsumerState<WelcomePage> {
     final session = ref.watch(sessionProvider);
     final notice = session is SignedOut ? session.notice : null;
     return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(SlSpace.xl),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 440),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const SlLogo(height: 44, stacked: true),
-                  const SizedBox(height: SlSpace.xl),
-                  Text('Welcome to\nStitchLink', style: theme.headlineMedium?.copyWith(color: SlColors.primaryDark)),
-                  const SizedBox(height: SlSpace.sm),
-                  const Text('Your one-stop platform for custom stitching, alterations, AI measurements and more.'),
-                  if (notice != null) ...[
-                    const SizedBox(height: SlSpace.sm),
-                    Text(notice, style: const TextStyle(color: SlColors.warning)),
-                  ],
-                  const SizedBox(height: SlSpace.xxl),
-                  SlSubmitButton('Sign In', onPressed: () => context.push('/login')),
-                  const SizedBox(height: SlSpace.sm),
-                  SizedBox(
-                    width: double.infinity,
-                    child: OutlinedButton(
-                      onPressed: () => context.push('/register'),
-                      child: const Text('Create Account'),
-                    ),
-                  ),
-                  const SizedBox(height: SlSpace.lg),
-                  SizedBox(
-                    width: double.infinity,
-                    child: Wrap(
-                      alignment: WrapAlignment.center,
-                      crossAxisAlignment: WrapCrossAlignment.center,
+      body: Container(
+        decoration: const BoxDecoration(gradient: SlGradients.background),
+        child: SafeArea(
+          child: Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(SlSpace.xl),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 440),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
-                        Text('By continuing, you agree to our', style: theme.bodySmall),
-                        TextButton(
-                          onPressed: () => context.push('/legal/terms'),
-                          child: const Text('Terms & Conditions'),
-                        ),
-                        Text('and', style: theme.bodySmall),
-                        TextButton(
-                          onPressed: () => context.push('/legal/privacy'),
-                          child: const Text('Privacy Policy'),
-                        ),
+                        Flexible(child: SlLogo(height: 48, stacked: true)),
+                        SlArt(SlArtwork.mannequin, height: 180),
                       ],
                     ),
-                  ),
-                ],
+                    const SizedBox(height: SlSpace.xl),
+                    Text('Welcome to\nStitchLink', style: theme.headlineMedium?.copyWith(color: SlColors.primaryDark, fontWeight: FontWeight.bold)),
+                    const SizedBox(height: SlSpace.sm),
+                    const Text('Your one-stop platform for custom stitching, alterations, AI measurements and more.'),
+                    if (notice != null) ...[
+                      const SizedBox(height: SlSpace.sm),
+                      Text(notice, style: const TextStyle(color: SlColors.warning)),
+                    ],
+                    const SizedBox(height: SlSpace.xxl),
+                    SlSubmitButton('Sign In', onPressed: () => context.push('/login')),
+                    const SizedBox(height: SlSpace.sm),
+                    SlSecondaryButton('Create Account', onPressed: () => context.push('/register')),
+                    const SizedBox(height: SlSpace.lg),
+                    SizedBox(
+                      width: double.infinity,
+                      child: SlLegalLine(
+                        lead: 'By continuing, you agree to our',
+                        onTerms: () => context.push('/legal/terms'),
+                        onPrivacy: () => context.push('/legal/privacy'),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),

@@ -109,6 +109,11 @@ Screen-level checklist: `docs/SCREEN_INVENTORY.md`.
 - [~] Docker Compose, CI workflows, deployment & backup docs (written; Docker and GitHub Actions never run)
 - [x] README, progress report, changelog
 
+## Design match
+- [~] Screens compared with the collages by screenshot and adjusted (sample groups of all four apps; photographs
+  and street maps still differ)
+- [ ] Original photographs / artwork files from the owner
+
 ## Waiting on the owner (credentials / approvals)
 - [ ] MediaPipe pose model file download (`backend/scripts/download_models.py`)
 - [ ] LLM, virtual try-on, SMS, email, push, payment gateway, maps and S3 credentials

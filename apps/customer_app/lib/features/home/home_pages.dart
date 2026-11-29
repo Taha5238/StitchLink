@@ -34,11 +34,15 @@ class HomeShell extends ConsumerWidget {
           selectedIndex: shell.currentIndex,
           onDestinationSelected: (i) => shell.goBranch(i, initialLocation: i == shell.currentIndex),
           destinations: const [
-            NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: 'Home'),
-            NavigationDestination(icon: Icon(Icons.search), label: 'Explore'),
-            NavigationDestination(icon: Icon(Icons.receipt_long_outlined), label: 'My Orders'),
-            NavigationDestination(icon: Icon(Icons.auto_awesome_outlined), label: 'AI Studio'),
-            NavigationDestination(icon: Icon(Icons.person_outline), selectedIcon: Icon(Icons.person), label: 'Profile'),
+            NavigationDestination(icon: SlGlyph(Icons.home_outlined), selectedIcon: SlGlyph(Icons.home), label: 'Home'),
+            NavigationDestination(icon: SlGlyph(Icons.search), label: 'Explore'),
+            NavigationDestination(icon: SlGlyph(Icons.receipt_long_outlined), label: 'My Orders'),
+            NavigationDestination(icon: SlGlyph(Icons.auto_awesome_outlined), label: 'AI Studio'),
+            NavigationDestination(
+              icon: SlGlyph(Icons.person_outline),
+              selectedIcon: SlGlyph(Icons.person),
+              label: 'Profile',
+            ),
           ],
         ),
       ),
@@ -62,11 +66,16 @@ class HomePage extends ConsumerWidget {
     final place = rows.where((a) => a.flag('is_default')).firstOrNull ?? rows.firstOrNull;
     return SlPage(
       titleWidget: const SlLogo(height: 24),
+      titleAtStart: true,
       actions: [
         IconButton(
           tooltip: 'Notifications',
           onPressed: () => context.push('/notifications'),
-          icon: Badge(isLabelVisible: unread > 0, label: Text('$unread'), child: const Icon(Icons.notifications_none)),
+          icon: Badge(
+            isLabelVisible: unread > 0,
+            label: Text('$unread'),
+            child: const SlGlyph(Icons.notifications_none),
+          ),
         ),
       ],
       onRefresh: () async => ref.read(dataVersionProvider.notifier).bump(),
@@ -85,7 +94,7 @@ class HomePage extends ConsumerWidget {
               ],
             ),
             ActionChip(
-              avatar: const Icon(Icons.location_on_outlined, size: 18),
+              avatar: const SlGlyph(Icons.location_on_outlined, size: 18),
               label: Text(place == null ? 'Add address' : place.text('city')),
               onPressed: () => context.push('/addresses'),
             ),
@@ -132,40 +141,12 @@ class _Banner extends StatelessWidget {
   const _Banner();
 
   @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.all(SlSpace.lg),
-    decoration: BoxDecoration(
-      borderRadius: BorderRadius.circular(SlRadius.large),
-      gradient: const LinearGradient(colors: [SlColors.primaryDark, SlColors.primary]),
-    ),
-    child: Row(
-      children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Custom Stitching\nMade Simple.',
-                style: Theme.of(context).textTheme.titleLarge?.copyWith(color: SlColors.onPrimary),
-              ),
-              const Gap(SlSpace.xxs),
-              const Text('Design - Stitch - Fit - Deliver', style: TextStyle(color: SlColors.onPrimary, fontSize: 12)),
-              const Gap(),
-              FilledButton(
-                style: FilledButton.styleFrom(
-                  backgroundColor: SlColors.surface,
-                  foregroundColor: SlColors.primary,
-                  minimumSize: const Size(64, 40),
-                ),
-                onPressed: () => context.push('/book/stitching'),
-                child: const Text('Start Stitching →'),
-              ),
-            ],
-          ),
-        ),
-        const ExcludeSemantics(child: Icon(Icons.checkroom, size: 72, color: SlColors.onPrimary)),
-      ],
-    ),
+  Widget build(BuildContext context) => SlBanner(
+    art: SlArtwork.mannequin,
+    title: 'Custom Stitching\nMade Simple.',
+    subtitle: 'Design - Stitch - Fit - Deliver',
+    action: 'Start Stitching',
+    onPressed: () => context.push('/book/stitching'),
   );
 }
 
@@ -184,7 +165,7 @@ class _QuickAction extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: SlSpace.sm, horizontal: 2),
         child: Column(
           children: [
-            Icon(icon, color: Theme.of(context).colorScheme.primary),
+            SlGlyph(icon, color: Theme.of(context).colorScheme.primary),
             const Gap(SlSpace.xxs),
             Text(
               label,
@@ -200,7 +181,7 @@ class _QuickAction extends StatelessWidget {
   );
 }
 
-/// Garments as a horizontal strip; tapping one shows tailors for it.
+/// Garments as a horizontal strip of round pictures; tapping one shows tailors for it.
 class GarmentStrip extends StatelessWidget {
   const GarmentStrip({super.key});
 
@@ -209,18 +190,41 @@ class GarmentStrip extends StatelessWidget {
     Queries.garments(),
     skeletonRows: 1,
     builder: (context, data) => SizedBox(
-      height: 124 + MediaQuery.textScalerOf(context).scale(16),
+      height: 80 + MediaQuery.textScalerOf(context).scale(34),
       child: ListView(
         scrollDirection: Axis.horizontal,
         children: [
           for (final g in asRows(data))
-            SizedBox(
-              width: 92,
-              child: PickTile(
-                label: g.text('name'),
-                imageId: g['image_file_id'] as String?,
-                icon: garmentIcon(g.text('slug')),
+            Semantics(
+              button: true,
+              child: InkWell(
                 onTap: () => context.push(searchRoute(garment: g)),
+                borderRadius: BorderRadius.circular(SlRadius.medium),
+                child: SizedBox(
+                  width: 84,
+                  child: Column(
+                    children: [
+                      const Gap(SlSpace.xxs),
+                      g['image_file_id'] != null
+                          ? StoredImage('${g['image_file_id']}', height: 64, radius: 32)
+                          : CircleAvatar(
+                              radius: 32,
+                              backgroundColor: SlColors.ivory,
+                              child: SlGlyph(garmentIcon(g.text('slug')), size: 32, color: SlColors.primary),
+                            ),
+                      const Gap(SlSpace.xxs),
+                      Text(
+                        g.text('name'),
+                        textAlign: TextAlign.center,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(
+                          context,
+                        ).textTheme.bodySmall?.copyWith(color: Theme.of(context).colorScheme.onSurface),
+                      ),
+                    ],
+                  ),
+                ),
               ),
             ),
         ],
@@ -281,11 +285,11 @@ class _SearchPageState extends ConsumerState<SearchPage> {
         onSubmitted: _search,
         decoration: InputDecoration(
           labelText: 'Search tailors, services, designs',
-          prefixIcon: const Icon(Icons.search),
+          prefixIcon: const SlGlyph(Icons.search),
           suffixIcon: IconButton(
             tooltip: 'Search',
             onPressed: () => _search(_text.text),
-            icon: const Icon(Icons.arrow_forward),
+            icon: const SlGlyph(Icons.arrow_forward),
           ),
         ),
       ),
@@ -303,7 +307,7 @@ class _SearchPageState extends ConsumerState<SearchPage> {
           children: [
             for (final term in _recent)
               ActionChip(
-                avatar: const Icon(Icons.history, size: 16),
+                avatar: const SlGlyph(Icons.history, size: 16),
                 label: Text(term),
                 onPressed: () => _search(term),
               ),
@@ -327,7 +331,7 @@ class _SearchPageState extends ConsumerState<SearchPage> {
       const Gap(),
       OutlinedButton.icon(
         onPressed: () => context.push(searchRoute()),
-        icon: const Icon(Icons.storefront_outlined),
+        icon: const SlGlyph(Icons.storefront_outlined),
         label: const Text('Browse All Tailors'),
       ),
     ],
@@ -351,19 +355,6 @@ class TailorFilter {
     if (specializations.isNotEmpty) 'specialization': specializations.toList()..sort(),
   };
 }
-
-const specializationNames = {
-  'mens_wear': "Men's Wear",
-  'womens_wear': "Women's Wear",
-  'kids_wear': "Kids' Wear",
-  'formal_wear': 'Formal Wear',
-  'party_wear': 'Party Wear',
-  'bridal_wear': 'Bridal Wear',
-  'casual_wear': 'Casual Wear',
-  'uniforms': 'Uniforms',
-  'custom_stitching': 'Custom Stitching',
-  'alterations': 'Alterations',
-};
 
 const _sorts = {'recommended': 'Recommended', 'nearby': 'Nearby', 'top_rated': 'Top Rated', 'price': 'Price'};
 
@@ -432,7 +423,7 @@ class _SearchResultsPageState extends ConsumerState<SearchResultsPage> {
                 onChanged: (v) => _sortBy(v!),
               ),
             ),
-            IconButton.outlined(tooltip: 'Filter tailors', onPressed: _openFilter, icon: const Icon(Icons.tune)),
+            IconButton.outlined(tooltip: 'Filter tailors', onPressed: _openFilter, icon: const SlGlyph(Icons.tune)),
           ],
         ),
         PagedView(

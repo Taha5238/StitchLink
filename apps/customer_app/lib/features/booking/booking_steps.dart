@@ -263,7 +263,7 @@ class _FabricState extends ConsumerState<_Fabric> {
               onPressed: d.fabricMeters <= 0.5
                   ? null
                   : () => booking.update((x) => x.copyWith(fabricMeters: x.fabricMeters - 0.5)),
-              icon: const Icon(Icons.remove),
+              icon: const SlGlyph(Icons.remove),
             ),
             Expanded(child: Text('${d.fabricMeters} meters', textAlign: TextAlign.center)),
             IconButton.outlined(
@@ -271,7 +271,7 @@ class _FabricState extends ConsumerState<_Fabric> {
               onPressed: d.fabricMeters >= 50
                   ? null
                   : () => booking.update((x) => x.copyWith(fabricMeters: x.fabricMeters + 0.5)),
-              icon: const Icon(Icons.add),
+              icon: const SlGlyph(Icons.add),
             ),
           ],
         ),
@@ -318,6 +318,7 @@ class _DesignState extends ConsumerState<_Design> {
           children: [
             if (selected != null) ...[
               SlChoices<String>(
+                row: true,
                 options: {for (final g in names) g: SlFormat.title(g)},
                 value: selected,
                 onChanged: (g) => setState(() => _group = g),
@@ -388,7 +389,7 @@ class _Preview extends _Step {
         trailing: IconButton(
           tooltip: 'Edit design',
           onPressed: () => booking.update((x) => x.copyWith(step: BookingStep.design)),
-          icon: const Icon(Icons.edit_outlined),
+          icon: const SlGlyph(Icons.edit_outlined),
         ),
       ),
     ],
@@ -709,6 +710,7 @@ class _TailorState extends ConsumerState<_Tailor> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SlChoices<String>(
+          row: true,
           options: const {'recommended': 'Recommended', 'nearby': 'Nearby', 'top_rated': 'Top Rated'},
           value: _sort,
           onChanged: (v) async {
@@ -750,7 +752,7 @@ class _TailorState extends ConsumerState<_Tailor> {
               trailing: IconButton(
                 tooltip: 'View profile',
                 onPressed: () => context.push('/tailors/${row['id']}'),
-                icon: Icon(chosen ? Icons.check_circle : Icons.info_outline, color: SlColors.primary),
+                icon: SlGlyph(chosen ? Icons.check_circle : Icons.info_outline, color: SlColors.primary),
               ),
             );
           },
@@ -830,7 +832,7 @@ class _Address extends _Step {
       const Gap(),
       OutlinedButton.icon(
         onPressed: () => context.push('/addresses/new'),
-        icon: const Icon(Icons.add),
+        icon: const SlGlyph(Icons.add),
         label: const Text('Add New Address'),
       ),
     ],

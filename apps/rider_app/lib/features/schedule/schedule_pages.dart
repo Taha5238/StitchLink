@@ -66,9 +66,14 @@ class SchedulePage extends ConsumerWidget {
                 minWidth: 90,
                 spacing: SlSpace.xs,
                 children: [
-                  Metric('Online Today', onlineTime(a.number('online_seconds_today'))),
-                  Metric('Orders', '${a['completed_today']}'),
-                  Metric('Earnings', money(a['earnings_today'])),
+                  Metric(
+                    'Online Today',
+                    onlineTime(a.number('online_seconds_today')),
+                    icon: Icons.schedule,
+                    stacked: true,
+                  ),
+                  Metric('Orders', '${a['completed_today']}', icon: Icons.inventory_2_outlined, stacked: true),
+                  Metric('Earnings', money(a['earnings_today']), icon: Icons.payments_outlined, stacked: true),
                 ],
               ),
               if (a.flag('on_break')) const SlTile(title: 'You are on a break', icon: Icons.coffee_outlined),
@@ -216,7 +221,7 @@ class _WeekFormState extends ConsumerState<_WeekForm> {
         ),
       OutlinedButton.icon(
         onPressed: () => context.push('/schedule/hours'),
-        icon: const Icon(Icons.edit_outlined),
+        icon: const SlGlyph(Icons.edit_outlined),
         label: const Text('Edit Hours'),
       ),
     ],
@@ -288,7 +293,7 @@ class _HoursFormState extends ConsumerState<_HoursForm> {
     title: 'Set Working Hours',
     bottom: SlSubmitButton('Save Hours', busy: ref.watch(actionProvider), onPressed: _save),
     children: [
-      const Icon(Icons.schedule, size: 72, color: SlColors.primary),
+      const SlGlyph(Icons.schedule, size: 72, color: SlColors.primary),
       const Text('Set your daily working hours', textAlign: TextAlign.center),
       const Gap(),
       SlTiles([
@@ -358,7 +363,7 @@ class _BreakFormState extends ConsumerState<_BreakForm> {
     title: 'Break Time Management',
     bottom: SlSubmitButton('Save Break Time', busy: ref.watch(actionProvider), onPressed: _save),
     children: [
-      const Icon(Icons.coffee_outlined, size: 72, color: SlColors.primary),
+      const SlGlyph(Icons.coffee_outlined, size: 72, color: SlColors.primary),
       const Text('Add break time to avoid receiving orders temporarily.', textAlign: TextAlign.center),
       SwitchListTile(
         contentPadding: EdgeInsets.zero,
@@ -422,9 +427,9 @@ class ProfilePage extends ConsumerWidget {
               minWidth: 90,
               spacing: SlSpace.xs,
               children: [
-                Metric('Rating', p.number('rating_count') == 0 ? '—' : '${p['rating']}'),
-                Metric('Orders', '${p['completed_tasks']}'),
-                Metric('On-Time', '${p['on_time_percent']}%'),
+                Metric('Rating', p.number('rating_count') == 0 ? '—' : '${p['rating']}', stacked: true),
+                Metric('Orders', '${p['completed_tasks']}', stacked: true),
+                Metric('On-Time', '${p['on_time_percent']}%', stacked: true),
               ],
             );
           },
@@ -477,7 +482,7 @@ class AccountPage extends ConsumerWidget {
                               await Clipboard.setData(ClipboardData(text: rider.text('code')));
                               if (context.mounted) showMessage(context, 'Rider ID copied');
                             },
-                            icon: const Icon(Icons.copy, size: 16),
+                            icon: const SlGlyph(Icons.copy, size: 16),
                           ),
                         ],
                       ),

@@ -66,7 +66,7 @@ Future<void> showSecret(BuildContext context, String title, String secret) => sh
     ),
     actions: [
       TextButton.icon(
-        icon: const Icon(Icons.copy),
+        icon: const SlGlyph(Icons.copy),
         label: const Text('Copy'),
         onPressed: () => Clipboard.setData(ClipboardData(text: secret)),
       ),
@@ -112,7 +112,7 @@ class AdminUsersPage extends StatelessWidget {
                 Align(
                   alignment: Alignment.centerRight,
                   child: FilledButton.icon(
-                    icon: const Icon(Icons.person_add_alt),
+                    icon: const SlGlyph(Icons.person_add_alt),
                     label: const Text('Add New Admin'),
                     onPressed: () => showFormDialog(
                       context,
@@ -224,7 +224,7 @@ class _RolesPageState extends ConsumerState<RolesPage> {
       tabs: const ModuleTabs(userTabs),
       actions: [
         FilledButton.icon(
-          icon: const Icon(Icons.add),
+          icon: const SlGlyph(Icons.add),
           label: const Text('Create Role'),
           onPressed: () => showFormDialog(
             context,
@@ -265,10 +265,10 @@ class _RolesPageState extends ConsumerState<RolesPage> {
                             title: Text('${r['name']}'),
                             subtitle: Text('${r['description']} · ${r['user_count']} user(s)'),
                             trailing: r['is_system'] == true
-                                ? const Icon(Icons.lock_outline, size: 18)
+                                ? const SlGlyph(Icons.lock_outline, size: 18)
                                 : IconButton(
                                     tooltip: 'Delete role',
-                                    icon: const Icon(Icons.delete_outline),
+                                    icon: const SlGlyph(Icons.delete_outline),
                                     onPressed: () async {
                                       final ok = await confirm(
                                         context,
@@ -590,7 +590,7 @@ class ApiKeysPage extends ConsumerWidget {
       tabs: const ModuleTabs(securityTabs),
       actions: [
         FilledButton.icon(
-          icon: const Icon(Icons.vpn_key_outlined),
+          icon: const SlGlyph(Icons.vpn_key_outlined),
           label: const Text('Generate Key'),
           onPressed: () async {
             final data = await showFormDialog(
@@ -687,7 +687,7 @@ class WebhooksPage extends StatelessWidget {
                   Align(
                     alignment: Alignment.centerRight,
                     child: FilledButton.icon(
-                      icon: const Icon(Icons.add_link),
+                      icon: const SlGlyph(Icons.add_link),
                       label: const Text('Add Webhook'),
                       onPressed: () async {
                         final created = await showFormDialog(
@@ -791,7 +791,7 @@ class BackupsPage extends ConsumerWidget {
       tabs: const ModuleTabs(securityTabs),
       actions: [
         FilledButton.icon(
-          icon: const Icon(Icons.backup_outlined),
+          icon: const SlGlyph(Icons.backup_outlined),
           label: const Text('Create Backup Now'),
           onPressed: ref.watch(actionProvider)
               ? null
@@ -847,7 +847,7 @@ class HealthPage extends ConsumerWidget {
       tabs: const ModuleTabs(securityTabs),
       actions: [
         OutlinedButton.icon(
-          icon: const Icon(Icons.refresh),
+          icon: const SlGlyph(Icons.refresh),
           label: const Text('Refresh'),
           onPressed: () => ref.invalidate(queryProvider(Queries.health())),
         ),

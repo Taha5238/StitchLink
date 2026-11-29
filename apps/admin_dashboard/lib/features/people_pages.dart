@@ -255,7 +255,7 @@ class PeopleListPage extends ConsumerWidget {
       actions: [
         FilledButton.icon(
           onPressed: () => addAccount(context, kind),
-          icon: const Icon(Icons.add),
+          icon: const SlGlyph(Icons.add),
           label: Text('Add ${kind.singular}'),
         ),
       ],
@@ -382,12 +382,12 @@ class _PersonProfilePageState extends ConsumerState<PersonProfilePage> {
           actions: [
             OutlinedButton.icon(
               onPressed: () => editAccount(context, kind, summary),
-              icon: const Icon(Icons.edit_outlined),
+              icon: const SlGlyph(Icons.edit_outlined),
               label: const Text('Edit'),
             ),
             FilledButton.tonalIcon(
               onPressed: () => changeAccountStatus(context, ref, kind, summary),
-              icon: Icon(summary['status'] == 'active' ? Icons.block : Icons.lock_open),
+              icon: SlGlyph(summary['status'] == 'active' ? Icons.block : Icons.lock_open),
               label: Text(summary['status'] == 'active' ? 'Block / Suspend' : 'Reactivate'),
             ),
           ],
@@ -797,7 +797,7 @@ class _Documents extends ConsumerWidget {
           Align(
             alignment: Alignment.centerLeft,
             child: TextButton.icon(
-              icon: const Icon(Icons.badge_outlined),
+              icon: const SlGlyph(Icons.badge_outlined),
               label: const Text('Reveal full CNIC (recorded in the audit log)'),
               onPressed: () => showDialog<void>(
                 context: context,
@@ -894,7 +894,7 @@ class _TailorServices extends ConsumerWidget {
         SlSection(
           title: 'Specializations',
           trailing: TextButton.icon(
-            icon: const Icon(Icons.edit_outlined),
+            icon: const SlGlyph(Icons.edit_outlined),
             label: const Text('Edit'),
             onPressed: () => showFormDialog(
               context,
@@ -941,7 +941,7 @@ class _TailorServices extends ConsumerWidget {
                       DataCell(
                         IconButton(
                           tooltip: 'Edit service',
-                          icon: const Icon(Icons.edit_outlined),
+                          icon: const SlGlyph(Icons.edit_outlined),
                           onPressed: () => showFormDialog(
                             context,
                             title: '${services[i]['service_name']}',
@@ -1009,7 +1009,7 @@ class _Portfolio extends ConsumerWidget {
                       subtitle: Text(specializationLabels[item['category']] ?? ''),
                       trailing: IconButton(
                         tooltip: 'Remove photo',
-                        icon: const Icon(Icons.delete_outline, color: SlColors.error),
+                        icon: const SlGlyph(Icons.delete_outline, color: SlColors.error),
                         onPressed: () async {
                           final ok = await confirm(
                             context,

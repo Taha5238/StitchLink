@@ -1,6 +1,10 @@
 /// Two-factor setup and profile (005–007) and profile & global screens (131–135, 138, 139).
 library;
 
+import 'dart:async';
+
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -30,6 +34,113 @@ const timezones = {
   'America/New_York': 'US Eastern',
   'UTC': 'UTC',
 };
+
+/// Verify phone number via Firebase and update admin profile
+Future<void> _verifyAdminPhoneFirebase(BuildContext context, WidgetRef ref, String? currentPhone) async {
+  final phoneCtrl = TextEditingController(text: currentPhone ?? '');
+  final phone = await showDialog<String>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      title: const Text('Verify Phone with Firebase'),
+      content: TextField(
+        controller: phoneCtrl,
+        keyboardType: TextInputType.phone,
+        decoration: const InputDecoration(
+          labelText: 'Mobile Number (+92...)',
+          prefixIcon: SlGlyph(Icons.phone_outlined),
+        ),
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+        TextButton(onPressed: () => Navigator.pop(ctx, phoneCtrl.text.trim()), child: const Text('Send OTP')),
+      ],
+    ),
+  );
+  phoneCtrl.dispose();
+  if (phone == null || phone.isEmpty) return;
+
+  try {
+    String? idToken;
+    if (kIsWeb) {
+      final confirmationResult = await FirebaseAuth.instance.signInWithPhoneNumber(phone);
+      if (!context.mounted) return;
+      final codeCtrl = TextEditingController();
+      final code = await showDialog<String>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: Text('Enter OTP sent to $phone'),
+          content: TextField(
+            controller: codeCtrl,
+            keyboardType: TextInputType.number,
+            maxLength: 6,
+            decoration: const InputDecoration(labelText: '6-digit OTP'),
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+            TextButton(onPressed: () => Navigator.pop(ctx, codeCtrl.text.trim()), child: const Text('Verify')),
+          ],
+        ),
+      );
+      codeCtrl.dispose();
+      if (code == null || code.isEmpty) return;
+      final cred = await confirmationResult.confirm(code);
+      idToken = await cred.user?.getIdToken();
+    } else {
+      final completer = Completer<String?>();
+      await FirebaseAuth.instance.verifyPhoneNumber(
+        phoneNumber: phone,
+        verificationCompleted: (cred) async {
+          final u = (await FirebaseAuth.instance.signInWithCredential(cred)).user;
+          completer.complete(await u?.getIdToken());
+        },
+        verificationFailed: (e) => completer.completeError(e),
+        codeSent: (vid, _) async {
+          if (!context.mounted) return;
+          final codeCtrl = TextEditingController();
+          final code = await showDialog<String>(
+            context: context,
+            builder: (ctx) => AlertDialog(
+              title: Text('Enter OTP sent to $phone'),
+              content: TextField(
+                controller: codeCtrl,
+                keyboardType: TextInputType.number,
+                maxLength: 6,
+                decoration: const InputDecoration(labelText: '6-digit OTP'),
+              ),
+              actions: [
+                TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+                TextButton(onPressed: () => Navigator.pop(ctx, codeCtrl.text.trim()), child: const Text('Verify')),
+              ],
+            ),
+          );
+          codeCtrl.dispose();
+          if (code == null || code.isEmpty) {
+            completer.complete(null);
+            return;
+          }
+          final cred = PhoneAuthProvider.credential(verificationId: vid, smsCode: code);
+          final u = (await FirebaseAuth.instance.signInWithCredential(cred)).user;
+          completer.complete(await u?.getIdToken());
+        },
+        codeAutoRetrievalTimeout: (_) {},
+      );
+      idToken = await completer.future;
+    }
+
+    if (idToken != null) {
+      await ref.read(sessionProvider.notifier).verifyPhoneFirebase(idToken);
+      if (context.mounted) {
+        showMessage(context, 'Phone number successfully verified with Firebase!');
+      }
+    }
+  } catch (e) {
+    if (context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Firebase verification error: $e')),
+      );
+    }
+  }
+}
 
 /// Save profile fields, then reload the signed-in user so the shell shows them.
 Future<void> _saveProfile(BuildContext context, WidgetRef ref, Map<String, dynamic> body) async {
@@ -76,7 +187,7 @@ class ProfilePage extends ConsumerWidget {
       tabs: const ModuleTabs(profileTabs),
       actions: [
         FilledButton.icon(
-          icon: const Icon(Icons.edit_outlined),
+          icon: const SlGlyph(Icons.edit_outlined),
           label: const Text('Edit Profile'),
           onPressed: () => editProfile(context, ref, user),
         ),
@@ -110,7 +221,19 @@ class ProfilePage extends ConsumerWidget {
             children: [
               SlInfoRow('Full Name', user.fullName),
               SlInfoRow('Email Address', user.email ?? '—'),
-              SlInfoRow('Phone Number', user.phone ?? '—'),
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: SlSpace.xs),
+                child: Row(
+                  children: [
+                    Expanded(child: SlInfoRow('Phone Number', user.phone ?? 'Not verified')),
+                    OutlinedButton.icon(
+                      onPressed: () => _verifyAdminPhoneFirebase(context, ref, user.phone),
+                      icon: const Icon(Icons.verified_outlined, size: 16),
+                      label: Text(user.phone == null ? 'Verify with Firebase' : 'Re-verify with Firebase'),
+                    ),
+                  ],
+                ),
+              ),
               SlInfoRow('Role', user.roles.join(', ')),
               SlInfoRow('Time Zone', timezones[user.timezone] ?? user.timezone),
               SlInfoRow('Joined On', SlFormat.dateTime(user.createdAt)),
@@ -253,7 +376,7 @@ class _ProfileSecurityPageState extends ConsumerState<ProfileSecurityPage> {
                   const Text('Changing your password signs out your other devices.'),
                   const SizedBox(height: SlSpace.sm),
                   OutlinedButton.icon(
-                    icon: const Icon(Icons.lock_outline),
+                    icon: const SlGlyph(Icons.lock_outline),
                     label: const Text('Change Password'),
                     onPressed: _changePassword,
                   ),
@@ -271,7 +394,7 @@ class _ProfileSecurityPageState extends ConsumerState<ProfileSecurityPage> {
                 for (final s in asRows(data))
                   ListTile(
                     contentPadding: EdgeInsets.zero,
-                    leading: const Icon(Icons.devices),
+                    leading: const SlGlyph(Icons.devices),
                     title: Text(s.text('device_name', 'Unknown device')),
                     subtitle: Text('${s.text('ip_address')} · last active ${SlFormat.dateTime(s['last_used_at'])}'),
                     trailing: s['current'] == true
@@ -347,7 +470,7 @@ class LanguagePage extends ConsumerWidget {
           title: 'Language',
           child: const ListTile(
             contentPadding: EdgeInsets.zero,
-            leading: Icon(Icons.check_circle, color: SlColors.primary),
+            leading: SlGlyph(Icons.check_circle, color: SlColors.primary),
             title: Text('English'),
             subtitle: Text('The only language available at the moment.'),
           ),
@@ -436,8 +559,11 @@ class InboxPage extends ConsumerWidget {
           columns: [
             Col(
               '',
-              (r) =>
-                  Icon(r['read_at'] == null ? Icons.circle : Icons.circle_outlined, size: 10, color: SlColors.primary),
+              (r) => SlGlyph(
+                r['read_at'] == null ? Icons.circle : Icons.circle_outlined,
+                size: 10,
+                color: SlColors.primary,
+              ),
             ),
             Col.text('Title', 'title'),
             Col.text('Message', 'body'),
@@ -484,7 +610,7 @@ class _SearchPageState extends State<SearchPage> {
           textInputAction: TextInputAction.search,
           decoration: const InputDecoration(
             hintText: 'Search orders, customers, tailors, riders, tickets…',
-            prefixIcon: Icon(Icons.search),
+            prefixIcon: SlGlyph(Icons.search),
           ),
           onFieldSubmitted: (v) => context.go(Uri(path: '/search', queryParameters: {'q': v.trim()}).toString()),
         ),
@@ -572,7 +698,7 @@ class _ActivityPageState extends State<ActivityPage> {
                       contentPadding: EdgeInsets.zero,
                       leading: CircleAvatar(
                         backgroundColor: SlColors.blush,
-                        child: Icon(_icons[item['type']] ?? Icons.history, color: SlColors.primary),
+                        child: SlGlyph(_icons[item['type']] ?? Icons.history, color: SlColors.primary),
                       ),
                       title: Text(
                         item['type'] == 'order'

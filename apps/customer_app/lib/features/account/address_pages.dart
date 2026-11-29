@@ -28,7 +28,7 @@ class AddressBookPage extends StatelessWidget {
     title: 'Address Book',
     bottom: FilledButton.icon(
       onPressed: () => context.push('/addresses/new'),
-      icon: const Icon(Icons.add),
+      icon: const SlGlyph(Icons.add),
       label: const Text('Add New Address'),
     ),
     children: [
@@ -194,7 +194,7 @@ class _AddressFormState extends ConsumerState<_AddressForm> {
           minLines: 1,
           maxLines: lines,
           maxLength: lines > 1 ? 200 : null,
-          decoration: InputDecoration(labelText: label, prefixIcon: Icon(icon)),
+          decoration: InputDecoration(labelText: label, prefixIcon: SlGlyph(icon)),
           validator: (v) => (v ?? '').trim().length < min ? 'Enter ${label.toLowerCase()}' : null,
         ),
       );
@@ -206,7 +206,7 @@ class _AddressFormState extends ConsumerState<_AddressForm> {
     return SlPage(
       title: editing ? 'Edit Address' : (widget.setup ? 'Add Address' : 'Add New Address'),
       actions: editing
-          ? [IconButton(tooltip: 'Delete address', onPressed: _delete, icon: const Icon(Icons.delete_outline))]
+          ? [IconButton(tooltip: 'Delete address', onPressed: _delete, icon: const SlGlyph(Icons.delete_outline))]
           : null,
       bottom: SlSubmitButton(editing ? 'Update Address' : 'Save Address', busy: busy, onPressed: _save),
       children: [

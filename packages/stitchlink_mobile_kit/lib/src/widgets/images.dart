@@ -41,7 +41,7 @@ class StoredImage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     Widget icon(IconData data) => Center(
-      child: Icon(data, color: SlColors.primary, size: (height * 0.4).clamp(18, 64)),
+      child: SlGlyph(data, color: SlColors.primary, size: (height * 0.4).clamp(18, 64)),
     );
     Widget box(Widget child) => Container(
       width: width ?? height,
@@ -172,7 +172,7 @@ class UploadStrip extends ConsumerWidget {
                   visualDensity: VisualDensity.compact,
                   iconSize: 14,
                   onPressed: () => onChanged([...fileIds]..remove(id)),
-                  icon: const Icon(Icons.close),
+                  icon: const SlGlyph(Icons.close),
                 ),
               ),
             ],
@@ -194,7 +194,7 @@ class UploadStrip extends ConsumerWidget {
                   : Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Icon(Icons.add_a_photo_outlined, size: 22),
+                        const SlGlyph(Icons.add_a_photo_outlined, size: 22),
                         const Gap(SlSpace.xxs),
                         Text(label, textAlign: TextAlign.center, style: const TextStyle(fontSize: 11)),
                       ],

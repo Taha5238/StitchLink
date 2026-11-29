@@ -340,6 +340,131 @@ def google_login(db: Session, data: s.GoogleLoginIn, ip: str | None, agent: str 
     return tokens
 
 
+FIREBASE_JWKS = "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com"
+
+
+def verify_firebase_token(id_token: str) -> dict:
+    project_id = get_settings().firebase_project_id
+    if not project_id:
+        raise Unavailable("Firebase authentication is not configured.", code="firebase_not_configured")
+    try:
+        key = jwt.PyJWKClient(FIREBASE_JWKS).get_signing_key_from_jwt(id_token).key
+        claims = jwt.decode(
+            id_token,
+            key,
+            algorithms=["RS256"],
+            audience=project_id,
+            issuer=f"https://securetoken.google.com/{project_id}",
+        )
+    except jwt.PyJWTError as exc:
+        raise Unauthorized("Firebase phone verification failed.", code="firebase_failed") from exc
+    if not claims.get("sub") or not claims.get("phone_number"):
+        raise Unauthorized(
+            "Firebase token does not contain a verified phone number.",
+            code="firebase_phone_missing",
+        )
+    return claims
+
+
+def firebase_phone_login(
+    db: Session, data: s.FirebasePhoneLoginIn, ip: str | None, agent: str | None
+) -> s.TokenOut:
+    claims = verify_firebase_token(data.id_token)
+    phone = s.normalize_phone(claims["phone_number"])
+    user = find_user(db, data.account_type, phone)
+    if user is None:
+        if data.account_type == AccountType.ADMIN:
+            if data.admin_email and data.admin_password:
+                admin_user = find_user(db, AccountType.ADMIN, data.admin_email.strip())
+                if not admin_user or not verify_password(data.admin_password, admin_user.password_hash):
+                    raise Unauthorized("Invalid admin credentials.", code="bad_credentials")
+                admin_user.phone = phone
+                admin_user.phone_verified_at = utcnow()
+                user = admin_user
+            else:
+                raise Forbidden(
+                    "No admin account exists for this phone number.",
+                    code="admin_not_found",
+                )
+        else:
+            name = (data.full_name or "").strip() or f"User {phone[-4:]}"
+            user = User(
+                account_type=data.account_type,
+                status=UserStatus.ACTIVE,
+                full_name=name,
+                phone=phone,
+                phone_verified_at=utcnow(),
+            )
+            db.add(user)
+            db.flush()
+            create_profile(db, user)
+    elif user.status == UserStatus.PENDING:
+        user.status = UserStatus.ACTIVE
+    check_admin_ip(db, user, ip)
+    _ensure_can_sign_in(db, user)
+    user.phone_verified_at = user.phone_verified_at or utcnow()
+    _log_login(db, data.account_type, phone, user, True, "firebase_phone", ip, agent)
+    tokens = _open_session(db, user, data, ip, agent)
+    db.commit()
+    return tokens
+
+
+def verify_phone_firebase(db: Session, user: User, id_token: str) -> str:
+    claims = verify_firebase_token(id_token)
+    phone = s.normalize_phone(claims["phone_number"])
+    existing = find_user(db, user.account_type, phone)
+    if existing and existing.id != user.id:
+        raise Conflict("This phone number is already linked to another account.")
+    user.phone = phone
+    user.phone_verified_at = utcnow()
+    db.commit()
+    return phone
+
+
+def register_firebase(
+    db: Session, data: s.RegisterFirebaseIn, ip: str | None, agent: str | None
+) -> s.TokenOut:
+    if not data.accept_terms:
+        raise Invalid("You must accept the terms of service to create an account.")
+    claims = verify_firebase_token(data.id_token)
+    phone = s.normalize_phone(claims["phone_number"])
+    email = data.email.lower() if data.email else None
+
+    user = find_user(db, data.account_type, phone)
+    if user:
+        if user.status == UserStatus.SUSPENDED:
+            raise Forbidden("Your account is suspended. Please contact support.")
+        if user.status == UserStatus.PENDING:
+            user.status = UserStatus.ACTIVE
+            user.phone_verified_at = utcnow()
+        tokens = _open_session(db, user, data, ip, agent)
+        db.commit()
+        return tokens
+
+    if email:
+        existing_email = find_user(db, data.account_type, email)
+        if existing_email:
+            raise Conflict("An account with this email address already exists.", code="email_exists")
+
+    pwd_hash = hash_password(data.password) if data.password else None
+    user = User(
+        account_type=data.account_type,
+        status=UserStatus.ACTIVE,
+        full_name=data.full_name.strip(),
+        phone=phone,
+        email=email,
+        password_hash=pwd_hash,
+        phone_verified_at=utcnow(),
+    )
+    db.add(user)
+    db.flush()
+    create_profile(db, user)
+    _log_login(db, data.account_type, phone, user, True, "firebase_register", ip, agent)
+    tokens = _open_session(db, user, data, ip, agent)
+    db.commit()
+    return tokens
+
+
 # ---------------------------------------------------------------- sessions
 
 

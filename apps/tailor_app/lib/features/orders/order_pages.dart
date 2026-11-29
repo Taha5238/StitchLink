@@ -18,34 +18,79 @@ int daysLeft(Object? due, [DateTime? now]) {
   return DateUtils.dateOnly(date).difference(today).inDays;
 }
 
-String dueText(Object? due) {
+/// How close the due date is: "3 Days Left", "Today" or "2 days late".
+String dueNote(Object? due) {
   final left = daysLeft(due);
-  final when = SlFormat.date(due);
-  if (left < 0) return '$when (${-left} days late)';
-  if (left == 0) return '$when (Today)';
-  return '$when ($left ${left == 1 ? 'Day' : 'Days'} Left)';
+  if (left < 0) return '${-left} days late';
+  if (left == 0) return 'Today';
+  return '$left ${left == 1 ? 'Day' : 'Days'} Left';
 }
 
+/// An order in a list: picture, code, garment, customer, price and due date.
 class OrderTile extends StatelessWidget {
-  const OrderTile(this.order, {super.key, this.onTap});
+  const OrderTile(this.order, {super.key, this.to}) : linked = true;
+
+  /// The order at the top of a page about it, which leads nowhere.
+  const OrderTile.summary(this.order, {super.key}) : to = null, linked = false;
 
   final JsonMap order;
-  final VoidCallback? onTap;
+
+  /// Where a tap goes when it is not the order's own page.
+  final String? to;
+  final bool linked;
 
   @override
-  Widget build(BuildContext context) => SlTile(
-    leading: StoredImage(order['image_file_id'] as String?, height: 64),
-    title: '#${order.text('code')}',
-    subtitle: [
-      order.text('title'),
-      order.text('customer_name'),
-      '${money(order['total'])} • Due ${SlFormat.date(order['due_date'])}',
-    ].join('\n'),
-    trailing: order['urgency'] != null && order['urgency'] != 'normal'
-        ? const SlStatusBadge('high', label: 'Urgent')
-        : SlStatusBadge(order['status']),
-    onTap: onTap ?? () => context.push('/orders/${order['id']}'),
-  );
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final urgent = order['urgency'] != null && order['urgency'] != 'normal';
+    return Card(
+      child: InkWell(
+        onTap: linked ? () => context.push(to ?? '/orders/${order['id']}') : null,
+        child: Padding(
+          padding: const EdgeInsets.all(SlSpace.sm),
+          child: Row(
+            children: [
+              StoredImage(order['image_file_id'] as String?, height: 84),
+              const Gap(),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Wrap(
+                      alignment: WrapAlignment.spaceBetween,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      spacing: SlSpace.xs,
+                      children: [
+                        Text('#${order.text('code')}', style: theme.textTheme.titleSmall),
+                        urgent ? const SlStatusBadge('high', label: 'Urgent') : SlStatusBadge(order['status']),
+                      ],
+                    ),
+                    Text(order.text('title'), style: theme.textTheme.bodySmall),
+                    Row(
+                      children: [
+                        SlGlyph(Icons.person_outline, size: 14, color: theme.colorScheme.primary),
+                        const Gap(SlSpace.xxs),
+                        Flexible(child: Text(order.text('customer_name'), style: theme.textTheme.bodySmall)),
+                      ],
+                    ),
+                    Text(money(order['total']), style: theme.textTheme.titleSmall),
+                    Text(
+                      'Due: ${SlFormat.date(order['due_date'])}',
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.primary,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              if (linked) const SlGlyph(Icons.chevron_right, color: SlColors.muted),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 /// 22 (and 98 when there are none).
@@ -66,7 +111,7 @@ class _RequestsPageState extends State<RequestsPage> {
       IconButton(
         tooltip: 'Pause new requests',
         onPressed: () => context.push('/workshop/acceptance'),
-        icon: const Icon(Icons.pause_circle_outline),
+        icon: const SlGlyph(Icons.pause_circle_outline),
       ),
     ],
     children: [
@@ -80,6 +125,7 @@ class _RequestsPageState extends State<RequestsPage> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               SlChoices<bool>(
+                row: true,
                 options: {false: 'All (${all.length})', true: 'Urgent (${urgent.length})'},
                 value: _urgentOnly,
                 onChanged: (v) => setState(() => _urgentOnly = v),
@@ -91,7 +137,7 @@ class _RequestsPageState extends State<RequestsPage> {
                   message: 'New requests appear here as soon as customers book you.',
                   icon: Icons.inbox_outlined,
                 ),
-              SlTiles([for (final o in shown) OrderTile(o, onTap: () => context.push('/requests/${o['id']}'))]),
+              SlTiles([for (final o in shown) OrderTile(o, to: '/requests/${o['id']}')]),
             ],
           );
         },
@@ -148,17 +194,17 @@ class RequestDetailsPage extends ConsumerWidget {
           Text('Respond to Order', style: Theme.of(context).textTheme.titleLarge, textAlign: TextAlign.center),
           Text('Do you want to accept this ${order['order_type']} order?', textAlign: TextAlign.center),
           const Gap(),
-          OrderTile(order, onTap: () {}),
+          OrderTile.summary(order),
           const Gap(),
           FilledButton.icon(
             onPressed: () => Navigator.pop(context, true),
-            icon: const Icon(Icons.check),
+            icon: const SlGlyph(Icons.check),
             label: const Text('Accept Order'),
           ),
           const Gap(SlSpace.xs),
           OutlinedButton.icon(
             onPressed: () => Navigator.pop(context, false),
-            icon: const Icon(Icons.close),
+            icon: const SlGlyph(Icons.close),
             label: const Text('Reject Order'),
           ),
         ],
@@ -190,7 +236,7 @@ class RequestDetailsPage extends ConsumerWidget {
             ],
           ),
     builder: (context, ref, order) => [
-      OrderTile(order, onTap: () {}),
+      OrderTile.summary(order),
       const Gap(),
       OrderFacts(order),
       const SectionTitle('Items in This Order'),
@@ -253,50 +299,65 @@ class OrderFacts extends ConsumerWidget {
     final address = order.child('pickup_address').isNotEmpty
         ? order.child('pickup_address')
         : order.child('delivery_address');
-    return Column(
-      children: [
-        SlTile(
-          title: 'Customer',
-          subtitle: order.text('customer_name'),
-          icon: Icons.person_outline,
-          trailing: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (phone != null)
-                IconButton.outlined(
-                  tooltip: 'Call customer',
-                  onPressed: () => useDevice(context, () => ref.read(deviceProvider).call(phone)),
-                  icon: const Icon(Icons.call_outlined),
-                ),
-              if (order['accepted_at'] != null)
-                IconButton.outlined(
-                  tooltip: 'Message customer',
-                  onPressed: () => openOrderChat(context, ref, '${order['id']}', role: 'customer'),
-                  icon: const Icon(Icons.chat_bubble_outline),
-                ),
-            ],
+    return SlSection(
+      padding: const EdgeInsets.symmetric(horizontal: SlSpace.md, vertical: SlSpace.xs),
+      child: Column(
+        children: [
+          SlFactRow(
+            icon: Icons.person_outline,
+            label: 'Customer',
+            value: order.text('customer_name'),
+            trailing: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (phone != null)
+                  IconButton.outlined(
+                    tooltip: 'Call customer',
+                    onPressed: () => useDevice(context, () => ref.read(deviceProvider).call(phone)),
+                    icon: const SlGlyph(Icons.call_outlined),
+                  ),
+                if (order['accepted_at'] != null)
+                  IconButton.outlined(
+                    tooltip: 'Message customer',
+                    onPressed: () => openOrderChat(context, ref, '${order['id']}', role: 'customer'),
+                    icon: const SlGlyph(Icons.chat_bubble_outline),
+                  ),
+              ],
+            ),
           ),
-        ),
-        const Gap(SlSpace.xs),
-        SlSection(
-          child: Column(
-            children: [
-              SlInfoRow('Order Amount', money(order['total']), emphasise: true),
-              SlInfoRow('Required By', dueText(order['due_date'])),
-              SlInfoRow(
-                'Pickup / Delivery',
-                order['pickup_method'] == 'doorstep' ? 'Pickup by Rider' : 'Customer brings it',
-              ),
-              if (address.isNotEmpty) SlInfoRow('Location', '${address['area']}, ${address['city']}'),
-              SlInfoRow(
-                'Payment',
+          const Divider(height: 1),
+          SlFactRow(icon: Icons.payments_outlined, label: 'Order Amount', value: money(order['total'])),
+          const Divider(height: 1),
+          SlFactRow(
+            icon: Icons.event_outlined,
+            label: 'Required By',
+            value: SlFormat.date(order['due_date']),
+            note: dueNote(order['due_date']),
+          ),
+          const Divider(height: 1),
+          SlFactRow(
+            icon: Icons.local_shipping_outlined,
+            label: 'Pickup / Delivery',
+            value: order['pickup_method'] == 'doorstep' ? 'Pickup by Rider' : 'Customer brings it',
+          ),
+          if (address.isNotEmpty) ...[
+            const Divider(height: 1),
+            SlFactRow(
+              icon: Icons.location_on_outlined,
+              label: 'Location',
+              value: '${address['area']}, ${address['city']}',
+            ),
+          ],
+          const Divider(height: 1),
+          SlFactRow(
+            icon: Icons.account_balance_wallet_outlined,
+            label: 'Payment',
+            value:
                 '${SlFormat.title(order['payment_method'])} • '
-                    '${SlFormat.title(order['payment_status'])}',
-              ),
-            ],
+                '${SlFormat.title(order['payment_status'])}',
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
@@ -320,12 +381,13 @@ class _OrdersPageState extends State<OrdersPage> {
         IconButton(
           tooltip: 'New requests',
           onPressed: () => context.push('/requests'),
-          icon: const Icon(Icons.mark_email_unread_outlined),
+          icon: const SlGlyph(Icons.mark_email_unread_outlined),
         ),
       ],
       onRefresh: () async => ref.read(dataVersionProvider.notifier).bump(),
       children: [
         SlChoices<String>(
+          row: true,
           options: const {
             'active': 'Active',
             'in_progress': 'In Progress',
@@ -448,7 +510,7 @@ class _OrderDetailsPageState extends ConsumerState<OrderDetailsPage> {
     ],
     bottom: _primary,
     builder: (context, ref, order) => [
-      OrderTile(order, onTap: () {}),
+      OrderTile.summary(order),
       const Gap(),
       if (order['pickup_qr_code'] != null) ...[
         SlTile(
@@ -459,6 +521,7 @@ class _OrderDetailsPageState extends ConsumerState<OrderDetailsPage> {
         const Gap(),
       ],
       SlChoices<int>(
+        row: true,
         options: const {0: 'Details', 1: 'Measurements', 2: 'Notes'},
         value: _tab,
         onChanged: (v) => setState(() => _tab = v),
@@ -533,6 +596,7 @@ class _GarmentImagesPageState extends State<GarmentImagesPage> {
       final shown = _reference ? references : garments;
       return [
         SlChoices<bool>(
+          row: true,
           options: {false: 'Order Images (${garments.length})', true: 'Reference (${references.length})'},
           value: _reference,
           onChanged: (v) => setState(() => _reference = v),
@@ -616,7 +680,7 @@ class OrderMeasurementsPage extends StatelessWidget {
     title: 'Customer Measurements',
     bottom: (context, ref, order) => OutlinedButton.icon(
       onPressed: () => context.push('/orders/$orderId/clarification'),
-      icon: const Icon(Icons.help_outline),
+      icon: const SlGlyph(Icons.help_outline),
       label: const Text('Ask for Clarification'),
     ),
     builder: (context, ref, order) => [OrderMeasurements(order)],
@@ -797,7 +861,7 @@ class CommunicationHistoryPage extends ConsumerWidget {
     title: 'Communication History',
     bottom: FilledButton.icon(
       onPressed: () => openOrderChat(context, ref, orderId, role: 'customer'),
-      icon: const Icon(Icons.chat_bubble_outline),
+      icon: const SlGlyph(Icons.chat_bubble_outline),
       label: const Text('Open Chat'),
     ),
     children: [

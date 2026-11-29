@@ -15,24 +15,37 @@ class FormPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context).textTheme;
     return Scaffold(
-      appBar: AppBar(leading: onBack == null ? null : BackButton(onPressed: onBack)),
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(SlSpace.xl),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 440),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(title, style: theme.headlineSmall, textAlign: TextAlign.center),
-                  if (subtitle != null) ...[
-                    const SizedBox(height: SlSpace.xs),
-                    Text(subtitle!, style: theme.bodySmall, textAlign: TextAlign.center),
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        scrolledUnderElevation: 0,
+        leading: onBack == null ? null : BackButton(onPressed: onBack),
+      ),
+      body: Container(
+        decoration: const BoxDecoration(gradient: SlGradients.background),
+        child: SafeArea(
+          // The designs start at the top, under the back arrow.
+          child: Align(
+            alignment: Alignment.topCenter,
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(SlSpace.xl),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 440),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      title,
+                      style: theme.headlineSmall?.copyWith(color: SlColors.primaryDark, fontWeight: FontWeight.bold),
+                      textAlign: TextAlign.center,
+                    ),
+                    if (subtitle != null) ...[
+                      const SizedBox(height: SlSpace.xs),
+                      Text(subtitle!, style: theme.bodySmall?.copyWith(color: SlColors.textSecondary), textAlign: TextAlign.center),
+                    ],
+                    const SizedBox(height: SlSpace.xl),
+                    ...children,
                   ],
-                  const SizedBox(height: SlSpace.xl),
-                  ...children,
-                ],
+                ),
               ),
             ),
           ),

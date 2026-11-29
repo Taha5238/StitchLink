@@ -91,7 +91,15 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
         const Text('Stay updated with your orders, fittings, deliveries and more.', textAlign: TextAlign.center),
         const Gap(),
         SlChoices<String>(
-          options: {'': 'All', for (final MapEntry(:key, :value) in notificationGroups.entries) key: value.$1},
+          row: true,
+          options: const {
+            '': 'All',
+            'orders': 'Orders',
+            'fittings': 'Fittings',
+            'revisions': 'Revisions',
+            'promotions': 'Offers',
+            'general': 'Updates',
+          },
           value: _group,
           onChanged: (v) => setState(() => _group = v),
         ),
@@ -112,7 +120,7 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
               subtitle: '${n.text('body')}\n${SlFormat.dateTime(n['created_at'])}',
               icon: notificationIcon(n['category']),
               trailing: n['read_at'] == null
-                  ? const Icon(Icons.circle, size: 10, color: SlColors.primary, semanticLabel: 'Unread')
+                  ? const SlGlyph(Icons.circle, size: 10, color: SlColors.primary, semanticLabel: 'Unread')
                   : null,
               onTap: () => context.push('/notifications/${n['id']}'),
             );
@@ -169,7 +177,7 @@ class NotificationDetailsPage extends ConsumerWidget {
           final (ok, _) = await perform(context, ref, Commands.deleteNotification(notificationId));
           if (ok && context.mounted) context.leave();
         },
-        icon: const Icon(Icons.delete_outline),
+        icon: const SlGlyph(Icons.delete_outline),
       ),
     ],
     children: [
@@ -185,7 +193,7 @@ class NotificationDetailsPage extends ConsumerWidget {
               CircleAvatar(
                 radius: 40,
                 backgroundColor: SlColors.blush,
-                child: Icon(notificationIcon(n['category']), size: 40, color: SlColors.primary),
+                child: SlGlyph(notificationIcon(n['category']), size: 40, color: SlColors.primary),
               ),
               const Gap(),
               Text(n.text('title'), style: Theme.of(context).textTheme.headlineSmall, textAlign: TextAlign.center),
@@ -254,7 +262,7 @@ class NotificationPreferencesPage extends ConsumerWidget {
             children: [
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
-                secondary: const Icon(Icons.notifications_none),
+                secondary: const SlGlyph(Icons.notifications_none),
                 title: const Text('Push Notifications'),
                 subtitle: const Text('Receive instant updates on your device'),
                 value: profile.flag('push_enabled'),
@@ -262,14 +270,14 @@ class NotificationPreferencesPage extends ConsumerWidget {
               ),
               ListTile(
                 contentPadding: EdgeInsets.zero,
-                leading: const Icon(Icons.schedule),
+                leading: const SlGlyph(Icons.schedule),
                 title: const Text('Quiet Hours'),
                 subtitle: Text(
                   quiet == null
                       ? 'Not set'
                       : '${'$quiet'.substring(0, 5)} – ${profile.text('quiet_hours_end').substring(0, 5)}',
                 ),
-                trailing: const Icon(Icons.chevron_right),
+                trailing: const SlGlyph(Icons.chevron_right),
                 onTap: () => _quietHours(context, ref),
               ),
             ],
@@ -290,7 +298,7 @@ class NotificationPreferencesPage extends ConsumerWidget {
                     final optional = categories.where((c) => !mandatory.contains(c)).toList();
                     return SwitchListTile(
                       contentPadding: EdgeInsets.zero,
-                      secondary: Icon(icon),
+                      secondary: SlGlyph(icon),
                       title: Text(title),
                       subtitle: optional.length < categories.length
                           ? const Text('Essential alerts are always on')
@@ -348,7 +356,7 @@ class PushPermissionPage extends ConsumerWidget {
       ],
     ),
     children: const [
-      Icon(Icons.notifications_active_outlined, size: 96, color: SlColors.primary),
+      SlGlyph(Icons.notifications_active_outlined, size: 96, color: SlColors.primary),
       Gap(),
       Text('Stay in the Loop!', textAlign: TextAlign.center, style: TextStyle(fontSize: 22)),
       Gap(SlSpace.xs),

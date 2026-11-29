@@ -86,6 +86,27 @@ class GoogleLoginIn(DeviceInfo):
     id_token: str = Field(max_length=4096)
 
 
+class FirebasePhoneLoginIn(DeviceInfo):
+    account_type: AccountType
+    id_token: str = Field(max_length=4096)
+    full_name: str | None = Field(default=None, max_length=120)
+    admin_email: str | None = Field(default=None, max_length=255)
+    admin_password: str | None = Field(default=None, max_length=128)
+
+
+class FirebaseVerifyPhoneIn(Schema):
+    id_token: str = Field(max_length=4096)
+
+
+class RegisterFirebaseIn(DeviceInfo):
+    account_type: AccountType
+    id_token: str = Field(max_length=4096)
+    full_name: str = Field(min_length=2, max_length=120)
+    email: EmailStr | None = None
+    password: str | None = Field(default=None, max_length=128)
+    accept_terms: bool = True
+
+
 class TwoFactorLoginIn(DeviceInfo):
     challenge_token: str
     code: str = Field(min_length=4, max_length=8)

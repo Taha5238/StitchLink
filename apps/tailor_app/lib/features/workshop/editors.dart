@@ -121,7 +121,7 @@ class _WorkshopEditorState extends ConsumerState<WorkshopEditor> with _Saves {
       const Gap(),
       TextField(
         controller: _name,
-        decoration: const InputDecoration(labelText: 'Workshop Name', prefixIcon: Icon(Icons.storefront_outlined)),
+        decoration: const InputDecoration(labelText: 'Workshop Name', prefixIcon: SlGlyph(Icons.storefront_outlined)),
       ),
       const Gap(),
       DropdownButtonFormField<String>(
@@ -219,7 +219,7 @@ class _AddressEditorState extends ConsumerState<AddressEditor> with _Saves {
     children: [
       OutlinedButton.icon(
         onPressed: _locate,
-        icon: const Icon(Icons.my_location),
+        icon: const SlGlyph(Icons.my_location),
         label: const Text('Use My Current Location'),
       ),
       Padding(
@@ -429,17 +429,25 @@ class HoursEditor extends Editor {
 
 class _HoursEditorState extends ConsumerState<HoursEditor> with _Saves {
   late final Set<int> _open;
-  late TimeOfDay _from;
-  late TimeOfDay _to;
+
+  /// Opening and closing time of each weekday, kept while a day is switched off.
+  late final List<(TimeOfDay, TimeOfDay)> _hours;
 
   @override
   void initState() {
     super.initState();
-    final hours = widget.workshop.rows('hours');
-    final open = hours.where((h) => h.flag('is_open')).toList();
-    _open = open.isEmpty ? {0, 1, 2, 3, 4, 5} : {for (final h in open) h.number('weekday').toInt()};
-    _from = _time(open.firstOrNull?['opens'], 10);
-    _to = _time(open.firstOrNull?['closes'], 19);
+    final saved = {for (final h in widget.workshop.rows('hours')) h.number('weekday').toInt(): h};
+    final open = {
+      for (final MapEntry(key: day, value: h) in saved.entries)
+        if (h.flag('is_open')) day,
+    };
+    _open = open.isEmpty ? {0, 1, 2, 3, 4, 5} : open;
+    // A day without its own times starts from the first open day's.
+    final usual = open.isEmpty ? null : saved[open.first];
+    _hours = [
+      for (var day = 0; day < 7; day++)
+        (_time(saved[day]?['opens'] ?? usual?['opens'], 10), _time(saved[day]?['closes'] ?? usual?['closes'], 19)),
+    ];
   }
 
   TimeOfDay _time(Object? value, int fallback) {
@@ -453,14 +461,17 @@ class _HoursEditorState extends ConsumerState<HoursEditor> with _Saves {
 
   String _text(TimeOfDay t) => '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}:00';
 
-  Future<void> _pick(bool from) async {
-    final picked = await showTimePicker(context: context, initialTime: from ? _from : _to);
-    if (picked != null && mounted) setState(() => from ? _from = picked : _to = picked);
+  Future<void> _pick(int day) async {
+    final (opens, closes) = _hours[day];
+    final from = await showTimePicker(context: context, initialTime: opens, helpText: 'Opening time');
+    if (from == null || !mounted) return;
+    final to = await showTimePicker(context: context, initialTime: closes, helpText: 'Closing time');
+    if (to != null && mounted) setState(() => _hours[day] = (from, to));
   }
 
   void _submit() {
     if (_open.isEmpty) return warn('Choose at least one working day.');
-    if (_to.hour * 60 + _to.minute <= _from.hour * 60 + _from.minute) {
+    if (_open.any((day) => _minutes(_hours[day].$2) <= _minutes(_hours[day].$1))) {
       return warn('The closing time must be after the opening time.');
     }
     save(
@@ -469,34 +480,57 @@ class _HoursEditorState extends ConsumerState<HoursEditor> with _Saves {
           {
             'weekday': day,
             'is_open': _open.contains(day),
-            if (_open.contains(day)) ...{'opens': _text(_from), 'closes': _text(_to)},
+            if (_open.contains(day)) ...{'opens': _text(_hours[day].$1), 'closes': _text(_hours[day].$2)},
           },
       ]),
     );
   }
 
+  int _minutes(TimeOfDay t) => t.hour * 60 + t.minute;
+
   @override
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      Text('Set Your Working Days', style: Theme.of(context).textTheme.titleSmall),
+      Text('Set your regular working hours.', style: Theme.of(context).textTheme.titleSmall),
       const Gap(SlSpace.xs),
-      Wrap(
-        spacing: SlSpace.xs,
-        children: [
-          for (var day = 0; day < 7; day++)
-            FilterChip(
-              label: Text(weekdays[day].substring(0, 3)),
-              selected: _open.contains(day),
-              onSelected: (on) => setState(() => on ? _open.add(day) : _open.remove(day)),
-            ),
-        ],
+      SlSection(
+        padding: const EdgeInsets.symmetric(horizontal: SlSpace.sm, vertical: SlSpace.xs),
+        child: Column(
+          children: [
+            for (var day = 0; day < 7; day++)
+              Row(
+                children: [
+                  Expanded(flex: 2, child: Text(weekdays[day], style: Theme.of(context).textTheme.titleSmall)),
+                  Expanded(
+                    flex: 3,
+                    child: _open.contains(day)
+                        ? OutlinedButton(
+                            onPressed: () => _pick(day),
+                            style: OutlinedButton.styleFrom(
+                              padding: const EdgeInsets.symmetric(horizontal: SlSpace.xxs),
+                            ),
+                            // Shrinks instead of wrapping on narrow phones.
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text('${_hours[day].$1.format(context)} – ${_hours[day].$2.format(context)}'),
+                            ),
+                          )
+                        : Text('Closed', textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodySmall),
+                  ),
+                  const Gap(SlSpace.xxs),
+                  Semantics(
+                    label: weekdays[day],
+                    child: Switch(
+                      value: _open.contains(day),
+                      onChanged: (on) => setState(() => on ? _open.add(day) : _open.remove(day)),
+                    ),
+                  ),
+                ],
+              ),
+          ],
+        ),
       ),
-      const Gap(),
-      SlTiles([
-        SlTile(title: 'Start Time', subtitle: _from.format(context), icon: Icons.schedule, onTap: () => _pick(true)),
-        SlTile(title: 'End Time', subtitle: _to.format(context), icon: Icons.schedule, onTap: () => _pick(false)),
-      ]),
       submit(_submit),
     ],
   );
@@ -555,7 +589,7 @@ class _PortfolioEditorState extends ConsumerState<PortfolioEditor> with _Saves {
                       visualDensity: VisualDensity.compact,
                       iconSize: 14,
                       onPressed: () => _remove('${item['id']}'),
-                      icon: const Icon(Icons.close),
+                      icon: const SlGlyph(Icons.close),
                     ),
                   ),
                 ],
@@ -567,7 +601,7 @@ class _PortfolioEditorState extends ConsumerState<PortfolioEditor> with _Saves {
                 onPressed: ref.watch(actionProvider) ? null : _add,
                 child: const Column(
                   mainAxisAlignment: MainAxisAlignment.center,
-                  children: [Icon(Icons.add_photo_alternate_outlined), Text('Add More')],
+                  children: [SlGlyph(Icons.add_photo_alternate_outlined), Text('Add More')],
                 ),
               ),
             ),

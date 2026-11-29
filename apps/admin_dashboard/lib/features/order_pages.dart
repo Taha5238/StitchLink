@@ -206,7 +206,7 @@ class DashboardPage extends StatelessWidget {
                             padding: const EdgeInsets.symmetric(vertical: SlSpace.xs),
                             child: Row(
                               children: [
-                                Icon(icon, color: SlColors.primary),
+                                SlGlyph(icon, color: SlColors.primary),
                                 const SizedBox(width: SlSpace.sm),
                                 Expanded(child: Text(label)),
                                 Text(value$(d, 'today.$key'), style: Theme.of(context).textTheme.titleMedium),
@@ -227,9 +227,9 @@ class DashboardPage extends StatelessWidget {
                       padding: const EdgeInsets.only(top: SlSpace.sm),
                       child: Card(
                         child: ListTile(
-                          leading: const Icon(Icons.how_to_reg_outlined, color: SlColors.primary),
+                          leading: const SlGlyph(Icons.how_to_reg_outlined, color: SlColors.primary),
                           title: Text('${d['pending_$kind']} $label application(s) waiting for review'),
-                          trailing: const Icon(Icons.chevron_right),
+                          trailing: const SlGlyph(Icons.chevron_right),
                           onTap: () => context.go('/$kind/requests'),
                         ),
                       ),
@@ -399,7 +399,7 @@ class _OrderDetailPageState extends ConsumerState<OrderDetailPage> {
               if (reassignable)
                 FilledButton.icon(
                   onPressed: () => context.push('/assignments/orders/${widget.id}'),
-                  icon: const Icon(Icons.assignment_ind_outlined),
+                  icon: const SlGlyph(Icons.assignment_ind_outlined),
                   label: Text(o['workshop'] == null ? 'Assign Tailor' : 'Reassign'),
                 ),
               if (cancellable)
@@ -421,7 +421,7 @@ class _OrderDetailPageState extends ConsumerState<OrderDetailPage> {
                     action: 'Cancel order',
                     submit: (b) => Commands.cancelOrder(widget.id, '${b['note']}', b['refund'] as String?),
                   ),
-                  icon: const Icon(Icons.cancel_outlined),
+                  icon: const SlGlyph(Icons.cancel_outlined),
                   label: const Text('Cancel'),
                 ),
             ],
@@ -610,7 +610,7 @@ class _Timeline extends StatelessWidget {
             for (final event in asRows(data))
               ListTile(
                 dense: true,
-                leading: const Icon(Icons.check_circle, color: SlColors.primary, size: 20),
+                leading: const SlGlyph(Icons.check_circle, color: SlColors.primary, size: 20),
                 title: Text(SlFormat.title(event['event'])),
                 subtitle: Text([SlFormat.dateTime(event['created_at']), ?event['note']].join(' · ')),
                 trailing: SlStatusBadge(event['status']),
@@ -637,7 +637,7 @@ class _Pricing extends StatelessWidget {
           title: 'Pricing Details',
           trailing: order['payment_status'] == 'paid' || order['payment_status'] == 'partially_refunded'
               ? OutlinedButton.icon(
-                  icon: const Icon(Icons.currency_exchange),
+                  icon: const SlGlyph(Icons.currency_exchange),
                   label: const Text('Refund'),
                   onPressed: () => showFormDialog(
                     context,
@@ -704,7 +704,7 @@ class _Legs extends ConsumerWidget {
               Align(
                 alignment: Alignment.centerRight,
                 child: OutlinedButton.icon(
-                  icon: const Icon(Icons.add_road),
+                  icon: const SlGlyph(Icons.add_road),
                   label: Text('Create new ${status == 'assigned' ? 'pickup' : 'delivery'}'),
                   onPressed: () => perform(
                     context,

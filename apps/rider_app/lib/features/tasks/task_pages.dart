@@ -71,18 +71,20 @@ class _TasksPageState extends State<TasksPage> {
         IconButton(
           tooltip: 'New requests',
           onPressed: () => context.push('/requests'),
-          icon: const Icon(Icons.mark_email_unread_outlined),
+          icon: const SlGlyph(Icons.mark_email_unread_outlined),
         ),
       ],
       onRefresh: () async => ref.read(dataVersionProvider.notifier).bump(),
       children: [
         SlChoices<String>(
+          row: true,
           options: const {'active': 'Active', 'today': 'Today', 'history': 'History'},
           value: _scope,
           onChanged: (v) => setState(() => _scope = v),
         ),
         const Gap(SlSpace.xs),
         SlChoices<String>(
+          row: true,
           options: const {'': 'All', 'pickup': 'Pickup', 'delivery': 'Delivery'},
           value: _kind,
           onChanged: (v) => setState(() => _kind = v),
@@ -164,13 +166,13 @@ Future<void> respondToRequest(BuildContext context, WidgetRef ref, JsonMap task)
         const Gap(),
         FilledButton.icon(
           onPressed: () => Navigator.pop(context, true),
-          icon: const Icon(Icons.check),
+          icon: const SlGlyph(Icons.check),
           label: const Text('Accept Request'),
         ),
         const Gap(SlSpace.xs),
         OutlinedButton.icon(
           onPressed: () => Navigator.pop(context, false),
-          icon: const Icon(Icons.close),
+          icon: const SlGlyph(Icons.close),
           label: const Text('Reject Request'),
         ),
       ],
@@ -234,7 +236,7 @@ class TaskFacts extends ConsumerWidget {
         trailing: IconButton.outlined(
           tooltip: 'Navigate',
           onPressed: () => openNavigation(context, ref, stop),
-          icon: const Icon(Icons.navigation_outlined),
+          icon: const SlGlyph(Icons.navigation_outlined),
         ),
       ),
       if (phone != null)
@@ -251,16 +253,20 @@ class TaskFacts extends ConsumerWidget {
           icon: Icons.lock_outline,
         ),
       SlSection(
+        padding: const EdgeInsets.symmetric(horizontal: SlSpace.md, vertical: SlSpace.xs),
         child: Column(
           children: [
-            SlInfoRow('Order Type', '${SlFormat.title(task['order_type'])} • ${task['title']}'),
-            SlInfoRow('Items', '${task['item_count']}'),
-            SlInfoRow('${kindName(task)} Time', taskTime(task)),
-            if (task['distance_km'] != null) SlInfoRow('Estimated Distance', '${task['distance_km']} km'),
-            SlInfoRow('Your Earning', money(task['earning']), emphasise: true),
-            if (task.number('cash_to_collect') > 0)
-              SlInfoRow('Cash to Collect', money(task['cash_to_collect']), emphasise: true),
-            if (task['notes'] != null) SlInfoRow('Notes', task.text('notes')),
+            for (final (i, (icon, label, value)) in [
+              (Icons.sell_outlined, 'Order Type', '${SlFormat.title(task['order_type'])} • ${task['title']}'),
+              (Icons.inventory_2_outlined, 'Items', '${task['item_count']}'),
+              (Icons.schedule, '${kindName(task)} Time', taskTime(task)),
+              if (task['distance_km'] != null)
+                (Icons.route_outlined, 'Estimated Distance', '${task['distance_km']} km'),
+              (Icons.payments_outlined, 'Your Earning', money(task['earning'])),
+              if (task.number('cash_to_collect') > 0)
+                (Icons.account_balance_wallet_outlined, 'Cash to Collect', money(task['cash_to_collect'])),
+              if (task['notes'] != null) (Icons.description_outlined, 'Notes', task.text('notes')),
+            ].indexed) ...[if (i > 0) const Divider(height: 1), SlFactRow(icon: icon, label: label, value: value)],
           ],
         ),
       ),
@@ -501,7 +507,7 @@ class _ScanPageState extends ConsumerState<ScanPage> {
       TextField(
         controller: _code,
         autocorrect: false,
-        decoration: const InputDecoration(labelText: 'Parcel code', prefixIcon: Icon(Icons.qr_code)),
+        decoration: const InputDecoration(labelText: 'Parcel code', prefixIcon: SlGlyph(Icons.qr_code)),
         onSubmitted: _submit,
       ),
     ],
@@ -558,7 +564,7 @@ class _CompletePageState extends ConsumerState<CompletePage> {
     ),
     builder: (context, ref, task) => [
       if (task['kind'] == 'delivery') ...[
-        const Icon(Icons.lock_outline, size: 64, color: SlColors.primary),
+        const SlGlyph(Icons.lock_outline, size: 64, color: SlColors.primary),
         Text('Enter Delivery OTP', style: Theme.of(context).textTheme.titleLarge, textAlign: TextAlign.center),
         const Text('Ask the customer for the code to complete the delivery.', textAlign: TextAlign.center),
         const Gap(),
@@ -602,7 +608,19 @@ class ContactPage extends ConsumerWidget {
           padding: const EdgeInsets.symmetric(horizontal: SlSpace.xxs),
           child: OutlinedButton(
             onPressed: onTap,
-            child: Column(mainAxisSize: MainAxisSize.min, children: [Icon(icon), Text(label)]),
+            style: OutlinedButton.styleFrom(
+              minimumSize: const Size.fromHeight(84),
+              padding: const EdgeInsets.symmetric(horizontal: SlSpace.xxs),
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                SlGlyph(icon, size: 28),
+                const Gap(SlSpace.xs),
+                // Shrinks instead of breaking a word on narrow phones.
+                FittedBox(fit: BoxFit.scaleDown, child: Text(label)),
+              ],
+            ),
           ),
         ),
       );

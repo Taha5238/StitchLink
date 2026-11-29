@@ -66,7 +66,7 @@ class Stars extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         for (var i = 1; i <= 5; i++)
-          Icon(i <= value.round() ? Icons.star : Icons.star_border, size: size, color: SlColors.warning),
+          SlGlyph(i <= value.round() ? Icons.star : Icons.star_border, size: size, color: SlColors.warning),
       ],
     ),
   );
@@ -74,37 +74,99 @@ class Stars extends StatelessWidget {
 
 /// A number with its label, used in dashboard grids.
 class Metric extends StatelessWidget {
-  const Metric(this.label, this.value, {super.key, this.icon, this.onTap});
+  const Metric(this.label, this.value, {super.key, this.icon, this.onTap, this.stacked = false});
 
   final String label;
   final String value;
   final IconData? icon;
   final VoidCallback? onTap;
 
+  /// Icon above a centred value and label, for three or more to a row.
+  final bool stacked;
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final glyph = icon == null ? null : SlGlyph(icon, color: theme.colorScheme.primary);
+    final words = Column(
+      crossAxisAlignment: stacked ? CrossAxisAlignment.center : CrossAxisAlignment.start,
+      children: [
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(value, style: theme.textTheme.titleLarge),
+        ),
+        Text(
+          label,
+          textAlign: stacked ? TextAlign.center : null,
+          style: theme.textTheme.bodySmall,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+        ),
+      ],
+    );
     return Card(
       child: InkWell(
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.all(SlSpace.sm),
-          child: Row(
-            children: [
-              if (icon != null) ...[Icon(icon, color: theme.colorScheme.primary), const Gap(SlSpace.xs)],
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+          child: stacked
+              ? Column(children: [?glyph, const Gap(SlSpace.xxs), words])
+              : Row(
                   children: [
-                    FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Text(value, style: theme.textTheme.titleLarge),
-                    ),
-                    Text(label, style: theme.textTheme.bodySmall, maxLines: 2, overflow: TextOverflow.ellipsis),
+                    if (glyph != null) ...[glyph, const Gap(SlSpace.xs)],
+                    Expanded(child: words),
                   ],
                 ),
-              ),
-            ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The wine coloured card that carries a headline figure, such as earnings or a rating.
+class HeadlineCard extends StatelessWidget {
+  const HeadlineCard({super.key, required this.label, required this.value, required this.icon, this.note, this.onTap});
+
+  final String label;
+  final String value;
+  final IconData icon;
+  final String? note;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    const white = TextStyle(color: SlColors.onPrimary);
+    return Material(
+      borderRadius: BorderRadius.circular(SlRadius.large),
+      clipBehavior: Clip.antiAlias,
+      child: Ink(
+        decoration: const BoxDecoration(gradient: LinearGradient(colors: [SlColors.primaryDark, SlColors.primary])),
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.all(SlSpace.lg),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(label, style: white),
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          value,
+                          style: Theme.of(context).textTheme.headlineMedium?.copyWith(color: SlColors.onPrimary),
+                        ),
+                      ),
+                      if (note != null) Text(note!, style: white),
+                    ],
+                  ),
+                ),
+                const Gap(),
+                SlGlyph(icon, size: 48, color: SlColors.gold),
+              ],
+            ),
           ),
         ),
       ),

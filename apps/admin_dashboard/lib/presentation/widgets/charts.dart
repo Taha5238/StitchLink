@@ -117,6 +117,30 @@ class TrendChart extends StatelessWidget {
 }
 
 /// Donut with a legend showing each share; [values] maps a key to a count.
+/// Slices that carry a meaning keep the design's colour for it; the rest take the series in turn,
+/// skipping the colours already spoken for.
+const _meanings = {
+  'completed': SlColors.success,
+  'delivered': SlColors.success,
+  'low': SlColors.success,
+  'in_production': SlColors.warning,
+  'in_progress': SlColors.warning,
+  'medium': SlColors.warning,
+  'cancelled': SlColors.error,
+  'failed': SlColors.error,
+  'high': SlColors.error,
+};
+
+List<Color> _colors(List<String> keys) {
+  final taken = {for (final key in keys) ?_meanings[key]};
+  final free = [
+    for (final color in SlColors.series)
+      if (!taken.contains(color)) color,
+  ];
+  var next = 0;
+  return [for (final key in keys) _meanings[key] ?? free[next++ % free.length]];
+}
+
 class DonutChart extends StatelessWidget {
   const DonutChart(this.values, {super.key, this.caption = 'Total'});
 
@@ -128,7 +152,8 @@ class DonutChart extends StatelessWidget {
     final entries = values.entries.where((e) => _number(e.value) > 0).toList();
     final total = entries.fold<double>(0, (sum, e) => sum + _number(e.value));
     if (total == 0) return const SizedBox(height: 140, child: SlMessageState(title: 'No data yet'));
-    Color color(int i) => SlColors.series[i % SlColors.series.length];
+    final colors = _colors([for (final e in entries) e.key]);
+    Color color(int i) => colors[i];
     return Wrap(
       alignment: WrapAlignment.center,
       crossAxisAlignment: WrapCrossAlignment.center,

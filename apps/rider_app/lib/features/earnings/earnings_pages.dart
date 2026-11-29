@@ -117,25 +117,19 @@ class PerformancePage extends StatelessWidget {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              SlSection(
-                child: Column(
-                  children: [
-                    Text(
-                      rated ? '${p['rating']} / 5.0' : 'Not rated yet',
-                      style: Theme.of(context).textTheme.headlineSmall,
-                    ),
-                    Text('Your Rider Rating (${p['rating_count']})'),
-                  ],
-                ),
+              HeadlineCard(
+                label: 'Your Rider Rating (${p['rating_count']})',
+                value: rated ? '${p['rating']} / 5.0' : 'Not rated yet',
+                icon: Icons.star,
               ),
               const Gap(),
               SlGrid(
                 minWidth: 90,
                 spacing: SlSpace.xs,
                 children: [
-                  Metric('Total Orders', '${p['completed_tasks']}'),
-                  Metric('On-Time', '${p['on_time_percent']}%'),
-                  Metric('Avg. Distance', '${p['average_distance_km']} km'),
+                  Metric('Total Orders', '${p['completed_tasks']}', icon: Icons.inventory_2_outlined, stacked: true),
+                  Metric('On-Time', '${p['on_time_percent']}%', icon: Icons.check_circle_outline, stacked: true),
+                  Metric('Avg. Distance', '${p['average_distance_km']} km', icon: Icons.route_outlined, stacked: true),
                 ],
               ),
               const SectionTitle('Performance Overview'),
@@ -195,14 +189,14 @@ class SummaryPage extends ConsumerWidget {
                       'Pickups: ${r['pickups']}\nDeliveries: ${r['deliveries']}\nTotal: ${money(r['net'])}',
                     ),
               ),
-              icon: const Icon(Icons.share_outlined),
+              icon: const SlGlyph(Icons.share_outlined),
               label: const Text('Share Summary'),
             ),
       children: [
         if (r == null)
           value.hasError ? errorState(value.error!, () => ref.invalidate(queryProvider(query))) : const SlSkeleton()
         else ...[
-          const Icon(Icons.savings_outlined, size: 72, color: SlColors.primary),
+          const SlGlyph(Icons.savings_outlined, size: 72, color: SlColors.primary),
           Text(money(r['net']), style: Theme.of(context).textTheme.headlineMedium, textAlign: TextAlign.center),
           const Text('Total Earnings This Month', textAlign: TextAlign.center),
           const Gap(),

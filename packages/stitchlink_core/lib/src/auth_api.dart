@@ -73,6 +73,35 @@ class AuthApi {
         remember,
       );
 
+  Future<Json> firebasePhoneLogin(String idToken, {String? fullName, bool remember = true}) async => _open(
+        await _post('/auth/firebase-phone', {
+          'account_type': accountType,
+          'id_token': idToken,
+          if (fullName != null && fullName.trim().isNotEmpty) 'full_name': fullName.trim(),
+          ...device,
+        }),
+        remember,
+      );
+
+  Future<Json> registerWithFirebase({
+    required String idToken,
+    required String fullName,
+    String? email,
+    String? password,
+    required bool acceptTerms,
+  }) async => _open(
+        await _post('/auth/register-firebase', {
+          'account_type': accountType,
+          'id_token': idToken,
+          'full_name': fullName.trim(),
+          'email': (email ?? '').trim().isEmpty ? null : email!.trim(),
+          'password': (password ?? '').trim().isEmpty ? null : password,
+          'accept_terms': acceptTerms,
+          ...device,
+        }),
+        true,
+      );
+
   Future<OtpInfo> register({
     required String fullName,
     required String password,

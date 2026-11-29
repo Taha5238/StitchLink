@@ -96,7 +96,7 @@ class CrudSection extends StatelessWidget {
           alignment: Alignment.centerRight,
           child: FilledButton.icon(
             onPressed: () => _edit(context, null),
-            icon: const Icon(Icons.add),
+            icon: const SlGlyph(Icons.add),
             label: Text('Add $noun'),
           ),
         ),
@@ -149,7 +149,7 @@ class SettingsCard extends StatelessWidget {
         return SlSection(
           title: title,
           trailing: TextButton.icon(
-            icon: const Icon(Icons.edit_outlined),
+            icon: const SlGlyph(Icons.edit_outlined),
             label: const Text('Edit'),
             onPressed: () => showFormDialog(
               context,
@@ -251,7 +251,7 @@ class SettingsDashboardPage extends StatelessWidget {
                             ListTile(
                               dense: true,
                               title: Text(label),
-                              trailing: const Icon(Icons.chevron_right),
+                              trailing: const SlGlyph(Icons.chevron_right),
                               onTap: () => context.go(route),
                             ),
                         ],
@@ -721,7 +721,7 @@ class CommissionSettingsPage extends StatelessWidget {
                           subtitle: Text('${tiers[i]['rate']}%'),
                           trailing: IconButton(
                             tooltip: 'Edit tier',
-                            icon: const Icon(Icons.edit_outlined),
+                            icon: const SlGlyph(Icons.edit_outlined),
                             onPressed: () => editTier(i),
                           ),
                         ),

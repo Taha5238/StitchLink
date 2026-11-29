@@ -164,7 +164,7 @@ class _ReportPageState extends ConsumerState<ReportPage> {
       subtitle: '${SlFormat.date(_iso(_range.start))} – ${SlFormat.date(_iso(_range.end))}',
       tabs: const ModuleTabs(_tabs),
       actions: [
-        OutlinedButton.icon(onPressed: _pickRange, icon: const Icon(Icons.date_range), label: const Text('Dates')),
+        OutlinedButton.icon(onPressed: _pickRange, icon: const SlGlyph(Icons.date_range), label: const Text('Dates')),
         // Screen 090.
         PopupMenuButton<String>(
           tooltip: 'Export',
@@ -179,7 +179,7 @@ class _ReportPageState extends ConsumerState<ReportPage> {
             PopupMenuItem(value: 'xlsx', child: Text('Excel (.xlsx)')),
             PopupMenuItem(value: 'csv', child: Text('CSV (.csv)')),
           ],
-          child: const Chip(avatar: Icon(Icons.download, size: 18), label: Text('Export Report')),
+          child: const Chip(avatar: SlGlyph(Icons.download, size: 18), label: Text('Export Report')),
         ),
       ],
       children: [
@@ -227,13 +227,13 @@ class _ReportPageState extends ConsumerState<ReportPage> {
                                 IconButton(
                                   tooltip: 'Previous page',
                                   onPressed: _page > 1 ? () => setState(() => _page--) : null,
-                                  icon: const Icon(Icons.chevron_left),
+                                  icon: const SlGlyph(Icons.chevron_left),
                                 ),
                                 Text('Page $_page'),
                                 IconButton(
                                   tooltip: 'Next page',
                                   onPressed: _page * 50 < count ? () => setState(() => _page++) : null,
-                                  icon: const Icon(Icons.chevron_right),
+                                  icon: const SlGlyph(Icons.chevron_right),
                                 ),
                               ],
                             ),
@@ -322,7 +322,7 @@ class _ReportBuilderPageState extends State<ReportBuilderPage> {
           ),
         ),
         FilledButton.icon(
-          icon: const Icon(Icons.bar_chart),
+          icon: const SlGlyph(Icons.bar_chart),
           label: const Text('Generate Report'),
           onPressed: () => context.push(
             Uri(

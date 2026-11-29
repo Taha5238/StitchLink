@@ -82,7 +82,7 @@ void showMessage(BuildContext context, String text, {bool error = false}) {
       SnackBar(
         content: Row(
           children: [
-            Icon(error ? Icons.error_outline : Icons.check_circle_outline, color: SlColors.onPrimary, size: 20),
+            SlGlyph(error ? Icons.error_outline : Icons.check_circle_outline, color: SlColors.onPrimary, size: 20),
             const SizedBox(width: SlSpace.xs),
             Expanded(child: Text(text)),
           ],

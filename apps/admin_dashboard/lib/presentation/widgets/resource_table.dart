@@ -146,7 +146,7 @@ class _ResourceTableState extends ConsumerState<ResourceTable> {
                     width: 320,
                     child: TextFormField(
                       initialValue: state.search,
-                      decoration: InputDecoration(hintText: widget.searchHint, prefixIcon: const Icon(Icons.search)),
+                      decoration: InputDecoration(hintText: widget.searchHint, prefixIcon: const SlGlyph(Icons.search)),
                       onChanged: (value) {
                         _debounce?.cancel();
                         _debounce = Timer(const Duration(milliseconds: 350), () => model.search(value));
@@ -216,13 +216,13 @@ class _ResourceTableState extends ConsumerState<ResourceTable> {
     if (visible.isEmpty) return const SizedBox(width: 40);
     return PopupMenuButton<RowAction>(
       tooltip: 'Actions',
-      icon: const Icon(Icons.more_vert),
+      icon: const SlGlyph(Icons.more_vert),
       onSelected: (action) => action.run(context, ref, row),
       itemBuilder: (_) => [
         for (final action in visible)
           PopupMenuItem(
             value: action,
-            child: ListTile(dense: true, leading: Icon(action.icon), title: Text(action.label)),
+            child: ListTile(dense: true, leading: SlGlyph(action.icon), title: Text(action.label)),
           ),
       ],
     );
@@ -314,13 +314,13 @@ class _ResourceTableState extends ConsumerState<ResourceTable> {
             IconButton(
               tooltip: 'Previous page',
               onPressed: page.page > 1 ? () => model.goTo(page.page - 1) : null,
-              icon: const Icon(Icons.chevron_left),
+              icon: const SlGlyph(Icons.chevron_left),
             ),
             Text('${page.page} / ${page.pages}'),
             IconButton(
               tooltip: 'Next page',
               onPressed: page.page < page.pages ? () => model.goTo(page.page + 1) : null,
-              icon: const Icon(Icons.chevron_right),
+              icon: const SlGlyph(Icons.chevron_right),
             ),
           ],
         ],

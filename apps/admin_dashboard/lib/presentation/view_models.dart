@@ -79,6 +79,33 @@ class SessionViewModel extends Notifier<SessionState> {
     }
   }
 
+  Future<void> signInWithFirebasePhone(
+    String idToken, {
+    String? adminEmail,
+    String? adminPassword,
+    bool remember = true,
+  }) async {
+    state = const SessionState.signedOut(busy: true);
+    try {
+      final user = await _auth.firebasePhoneLogin(
+        idToken,
+        adminEmail: adminEmail,
+        adminPassword: adminPassword,
+        remember: remember,
+      );
+      state = SessionState.signedIn(user);
+    } on ApiException catch (e) {
+      state = SessionState.signedOut(error: e.fullMessage);
+    } catch (e) {
+      state = SessionState.signedOut(error: e.toString());
+    }
+  }
+
+  Future<void> verifyPhoneFirebase(String idToken) async {
+    await _auth.verifyPhoneFirebase(idToken);
+    await reload();
+  }
+
   Future<void> submitCode(String code) async {
     final current = state;
     if (current is! AwaitingCode) return;

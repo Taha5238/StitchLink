@@ -11,7 +11,6 @@ import '../../domain/customer_api.dart';
 import '../../presentation/common.dart';
 import '../../presentation/view_models.dart';
 import '../chat/chat_pages.dart';
-import '../home/home_pages.dart';
 
 const _weekdays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
@@ -65,7 +64,7 @@ class _TailorPageState extends ConsumerState<TailorPage> {
                   .read(deviceProvider)
                   .shareText('${shop.text('name')} on StitchLink — ${shop.text('area')}, ${shop.text('city')}'),
             ),
-            icon: const Icon(Icons.share_outlined),
+            icon: const SlGlyph(Icons.share_outlined),
           ),
       ],
       bottom: shop == null
@@ -75,7 +74,7 @@ class _TailorPageState extends ConsumerState<TailorPage> {
                 Expanded(
                   child: OutlinedButton.icon(
                     onPressed: _chat,
-                    icon: const Icon(Icons.chat_bubble_outline),
+                    icon: const SlGlyph(Icons.chat_bubble_outline),
                     label: const Text('Chat'),
                   ),
                 ),
@@ -106,6 +105,7 @@ class _TailorPageState extends ConsumerState<TailorPage> {
           const Gap(),
           if (fromOrder) _Contact(shop, onChat: _chat),
           SlChoices<int>(
+            row: true,
             options: const {0: 'Overview', 1: 'Portfolio', 2: 'Reviews', 3: 'Info'},
             value: _tab,
             onChanged: (v) => setState(() => _tab = v),
@@ -145,7 +145,7 @@ class _Header extends StatelessWidget {
                   Flexible(child: Text(shop.text('name'), style: theme.titleLarge)),
                   if (shop.flag('verified')) ...[
                     const Gap(SlSpace.xxs),
-                    const Icon(Icons.verified, color: SlColors.primary, semanticLabel: 'Verified'),
+                    const SlGlyph(Icons.verified, color: SlColors.primary, semanticLabel: 'Verified'),
                   ],
                 ],
               ),
@@ -191,7 +191,7 @@ class _Contact extends ConsumerWidget {
         padding: const EdgeInsets.symmetric(horizontal: SlSpace.xxs),
         child: OutlinedButton(
           onPressed: onTap,
-          child: Column(mainAxisSize: MainAxisSize.min, children: [Icon(icon, size: 20), Text(label)]),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [SlGlyph(icon, size: 20), Text(label)]),
         ),
       ),
     );
@@ -233,15 +233,42 @@ class _Overview extends StatelessWidget {
       const SectionTitle('About'),
       Text(shop.text('description', 'This tailor has not written a description yet.')),
       const Gap(),
-      SlInfoRow('Experience', '${shop.number('experience_years')}+ years'),
-      SlInfoRow('Completed orders', '${shop.number('completed_orders')}'),
-      if (shop['starting_price'] != null)
-        SlInfoRow('Price range', '${money(shop['starting_price'])} – ${money(shop['max_price'])}'),
-      if (shop['min_days'] != null) SlInfoRow('Turnaround', '${shop['min_days']} – ${shop['max_days']} days'),
-      SlInfoRow('Home fitting', shop.flag('home_fitting') ? 'Available' : 'At the shop'),
+      Wrap(
+        spacing: SlSpace.md,
+        runSpacing: SlSpace.xs,
+        children: [
+          _Fact(Icons.workspace_premium_outlined, '${shop.number('experience_years')}+ Years Experience'),
+          _Fact(Icons.shopping_bag_outlined, '${shop.number('completed_orders')} Orders'),
+          if (shop['starting_price'] != null)
+            _Fact(
+              Icons.payments_outlined,
+              'Price Range: ${money(shop['starting_price'])} – ${money(shop['max_price'])}',
+            ),
+          if (shop['min_days'] != null)
+            _Fact(Icons.schedule, 'Turnaround: ${shop['min_days']} – ${shop['max_days']} Days'),
+          _Fact(Icons.home_outlined, shop.flag('home_fitting') ? 'Home fitting available' : 'Fitting at the shop'),
+        ],
+      ),
       const SectionTitle('Services & Pricing'),
       for (final s in shop.rows('services').where((s) => s.flag('is_active')))
         SlInfoRow(s.text('service_name'), money(s['price'])),
+    ],
+  );
+}
+
+class _Fact extends StatelessWidget {
+  const _Fact(this.icon, this.text);
+
+  final IconData icon;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      SlGlyph(icon, size: 20, color: Theme.of(context).colorScheme.primary),
+      const Gap(SlSpace.xs),
+      Flexible(child: Text(text, style: Theme.of(context).textTheme.bodySmall)),
     ],
   );
 }

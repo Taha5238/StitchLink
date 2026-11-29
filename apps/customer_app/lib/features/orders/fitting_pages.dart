@@ -218,13 +218,13 @@ class _Appointment extends ConsumerWidget {
         ],
         FilledButton.icon(
           onPressed: () => _reschedule(context, ref),
-          icon: const Icon(Icons.event_repeat),
+          icon: const SlGlyph(Icons.event_repeat),
           label: const Text('Reschedule Appointment'),
         ),
         const Gap(SlSpace.xs),
         OutlinedButton.icon(
           onPressed: () => _cancel(context, ref),
-          icon: const Icon(Icons.close),
+          icon: const SlGlyph(Icons.close),
           label: const Text('Cancel Fitting'),
         ),
       ],

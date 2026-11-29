@@ -20,6 +20,10 @@ class Settings(BaseSettings):
     cors_origins: list[str] = ["http://localhost:3000", "http://localhost:8080"]
 
     database_url: str = "postgresql+psycopg://postgres:postgres@localhost:5432/stitchlink"
+    supabase_url: str | None = None
+    supabase_publishable_key: str | None = None
+    supabase_secret_key: str | None = None
+    supabase_jwks_url: str | None = None
     redis_url: str | None = None
 
     secret_key: str = _DEV_SECRET
@@ -54,8 +58,10 @@ class Settings(BaseSettings):
     smtp_password: str | None = None
     email_from: str = "StitchLink <no-reply@stitchlink.local>"
     push_provider: Literal["console", "fcm"] = "console"
-    fcm_project_id: str | None = None
+    fcm_project_id: str | None = "stitchlink-3a969"
     fcm_access_token: str | None = None
+    firebase_project_id: str | None = "stitchlink-3a969"
+    map_provider: Literal["osrm", "haversine"] = "osrm"
     payment_provider: Literal["mock", "disabled"] = "mock"
     payment_webhook_secret: str = "dev-webhook-secret"
 

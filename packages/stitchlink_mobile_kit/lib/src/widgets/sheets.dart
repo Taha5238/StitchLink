@@ -43,7 +43,7 @@ Future<bool> confirmSheet(
           child: CircleAvatar(
             radius: 32,
             backgroundColor: accent.withValues(alpha: 0.1),
-            child: Icon(icon, size: 32, color: accent),
+            child: SlGlyph(icon, size: 32, color: accent),
           ),
         ),
         const Gap(SlSpace.md),

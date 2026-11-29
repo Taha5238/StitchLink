@@ -165,6 +165,31 @@ class SessionViewModel extends Notifier<SessionState> {
     }
   }
 
+  Future<void> signInWithFirebasePhone(String idToken, {String? fullName, bool remember = true}) async {
+    state = SessionState.signedIn(
+      await _auth.firebasePhoneLogin(idToken, fullName: fullName, remember: remember),
+    );
+  }
+
+  Future<void> registerWithFirebase({
+    required String idToken,
+    required String fullName,
+    String? email,
+    String? password,
+    required bool acceptTerms,
+  }) async {
+    state = SessionState.signedIn(
+      await _auth.registerWithFirebase(
+        idToken: idToken,
+        fullName: fullName,
+        email: email,
+        password: password,
+        acceptTerms: acceptTerms,
+      ),
+      isNew: true,
+    );
+  }
+
   Future<void> register({
     required String fullName,
     required String phone,

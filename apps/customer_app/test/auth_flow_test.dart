@@ -42,6 +42,24 @@ class _Auth implements AuthRepository {
   }
 
   @override
+  Future<CustomerUser> registerWithFirebase({
+    required String idToken,
+    required String fullName,
+    String? email,
+    String? password,
+    required bool acceptTerms,
+  }) async {
+    calls.add('registerFirebase $fullName');
+    return _user;
+  }
+
+  @override
+  Future<CustomerUser> firebasePhoneLogin(String idToken, {String? fullName, bool remember = true}) async {
+    calls.add('firebasePhoneLogin $idToken');
+    return _user;
+  }
+
+  @override
   Future<CustomerUser> verify(String identifier, String code) async {
     if (code != '123456') throw const ApiException('The code is incorrect.');
     return _user;

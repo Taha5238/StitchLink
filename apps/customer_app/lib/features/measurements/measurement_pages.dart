@@ -92,7 +92,7 @@ class _MeasurementProfilesPageState extends State<MeasurementProfilesPage> {
       IconButton(
         tooltip: 'New profile',
         onPressed: () => context.push('/measurements/new'),
-        icon: const Icon(Icons.add_circle, color: SlColors.primary),
+        icon: const SlGlyph(Icons.add_circle, color: SlColors.primary),
       ),
     ],
     children: [
@@ -117,6 +117,7 @@ class _MeasurementProfilesPageState extends State<MeasurementProfilesPage> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               SlChoices<String>(
+                row: true,
                 options: {
                   '': 'All (${rows.length})',
                   for (final MapEntry(:key, :value) in garments.entries) key: '$key ($value)',
@@ -190,7 +191,7 @@ class _CreateProfilePageState extends ConsumerState<CreateProfilePage> {
           maxLength: 80,
           decoration: const InputDecoration(
             labelText: 'Profile Name',
-            prefixIcon: Icon(Icons.person_outline),
+            prefixIcon: SlGlyph(Icons.person_outline),
             counterText: '',
           ),
         ),
@@ -203,7 +204,7 @@ class _CreateProfilePageState extends ConsumerState<CreateProfilePage> {
           DropdownButtonFormField<String>(
             initialValue: _garment,
             isExpanded: true,
-            decoration: const InputDecoration(labelText: 'Garment Category', prefixIcon: Icon(Icons.checkroom)),
+            decoration: const InputDecoration(labelText: 'Garment Category', prefixIcon: SlGlyph(Icons.checkroom)),
             items: [for (final g in garments) DropdownMenuItem(value: '${g['id']}', child: Text('${g['name']}'))],
             onChanged: (v) => setState(() => _garment = v),
           ),
@@ -413,7 +414,7 @@ class _EntryState extends ConsumerState<_Entry> {
                           ],
                         ),
                       ),
-                      icon: const Icon(Icons.info_outline),
+                      icon: const SlGlyph(Icons.info_outline),
                     ),
                   ),
                 ),
@@ -533,7 +534,7 @@ class _ProfileDetailsPageState extends ConsumerState<ProfileDetailsPage> {
                 Expanded(
                   child: OutlinedButton.icon(
                     onPressed: () => context.push('/measurements/${widget.profileId}/edit'),
-                    icon: const Icon(Icons.edit_outlined),
+                    icon: const SlGlyph(Icons.edit_outlined),
                     label: const Text('Edit'),
                   ),
                 ),
@@ -546,7 +547,7 @@ class _ProfileDetailsPageState extends ConsumerState<ProfileDetailsPage> {
                             context.push('/book/flow');
                           }
                         : null,
-                    icon: const Icon(Icons.shopping_cart_outlined),
+                    icon: const SlGlyph(Icons.shopping_cart_outlined),
                     label: const Text('Use in Order'),
                   ),
                 ),
@@ -562,6 +563,7 @@ class _ProfileDetailsPageState extends ConsumerState<ProfileDetailsPage> {
           ),
           const Gap(),
           SlChoices<int>(
+            row: true,
             options: const {0: 'Measurements', 1: 'History', 2: 'Used In'},
             value: _tab,
             onChanged: (v) => setState(() => _tab = v),
@@ -666,7 +668,7 @@ class _History extends StatelessWidget {
                 profile.text('unit'),
               ),
             ),
-            icon: const Icon(Icons.compare_arrows),
+            icon: const SlGlyph(Icons.compare_arrows),
             label: const Text('Compare Versions'),
           ),
       ],

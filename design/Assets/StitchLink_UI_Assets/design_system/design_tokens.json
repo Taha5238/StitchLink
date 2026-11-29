@@ -1,0 +1,60 @@
+{
+  "brand": "StitchLink",
+  "colors": {
+    "primary": "#7A0D2C",
+    "primaryDark": "#5A0820",
+    "primaryLight": "#B83A56",
+    "background": "#FFF8F4",
+    "surface": "#FFFFFF",
+    "ivory": "#F9EDE6",
+    "textPrimary": "#1F1F1F",
+    "textSecondary": "#6B6B6B",
+    "border": "#E7D6D6",
+    "success": "#16A34A",
+    "warning": "#F59E0B",
+    "error": "#DC2626",
+    "info": "#2563EB",
+    "muted": "#A78899",
+    "goldAccent": "#D4AF37"
+  },
+  "typography": {
+    "family": "Poppins",
+    "fallback": "Inter",
+    "sizes": {
+      "display": 32,
+      "h1": 28,
+      "h2": 24,
+      "h3": 20,
+      "body": 16,
+      "caption": 14,
+      "small": 12
+    },
+    "weights": {
+      "regular": 400,
+      "medium": 500,
+      "semibold": 600,
+      "bold": 700
+    }
+  },
+  "spacing": {
+    "xxs": 4,
+    "xs": 8,
+    "sm": 12,
+    "md": 16,
+    "lg": 20,
+    "xl": 24,
+    "xxl": 32,
+    "xxxl": 40
+  },
+  "radius": {
+    "small": 8,
+    "medium": 12,
+    "large": 16,
+    "xlarge": 24
+  },
+  "breakpoints": {
+    "mobile": 600,
+    "tablet": 900,
+    "desktop": 1200
+  }
+}

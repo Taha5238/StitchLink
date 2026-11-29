@@ -8,6 +8,7 @@ ThemeData buildStitchLinkTheme({
   Brightness brightness = Brightness.light,
   bool useGoogleFonts = true,
   bool compact = false,
+  Color? switchColor,
 }) {
   final dark = brightness == Brightness.dark;
   final surface = dark ? const Color(0xFF211A1C) : SlColors.surface;
@@ -50,10 +51,10 @@ ThemeData buildStitchLinkTheme({
   );
 
   OutlineInputBorder input(Color color, [double width = 1]) => OutlineInputBorder(
-        borderRadius: BorderRadius.circular(SlRadius.medium),
-        borderSide: BorderSide(color: color, width: width),
-      );
-  final buttonShape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(SlRadius.medium));
+    borderRadius: BorderRadius.circular(SlRadius.medium),
+    borderSide: BorderSide(color: color, width: width),
+  );
+  final buttonShape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(SlRadius.xlarge));
   final buttonHeight = compact ? 42.0 : 50.0;
 
   return ThemeData(
@@ -97,15 +98,16 @@ ThemeData buildStitchLinkTheme({
       style: FilledButton.styleFrom(
         minimumSize: Size(64, buttonHeight),
         shape: buttonShape,
-        textStyle: textTheme.labelLarge,
+        textStyle: textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w600),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
         minimumSize: Size(64, buttonHeight),
         shape: buttonShape,
-        side: BorderSide(color: border),
-        textStyle: textTheme.labelLarge,
+        side: BorderSide(color: primary, width: 1.5),
+        foregroundColor: primary,
+        textStyle: textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w600),
       ),
     ),
     chipTheme: ChipThemeData(
@@ -114,7 +116,12 @@ ThemeData buildStitchLinkTheme({
       side: BorderSide(color: border),
       shape: const StadiumBorder(),
       showCheckmark: false,
-      labelStyle: textTheme.bodySmall?.copyWith(color: text),
+      // Filter chips take their label colour from here in both states.
+      labelStyle: textTheme.bodySmall?.copyWith(
+        color: WidgetStateColor.resolveWith(
+          (states) => states.contains(WidgetState.selected) ? SlColors.onPrimary : text,
+        ),
+      ),
       secondaryLabelStyle: textTheme.bodySmall?.copyWith(color: SlColors.onPrimary),
     ),
     dialogTheme: DialogThemeData(
@@ -124,10 +131,38 @@ ThemeData buildStitchLinkTheme({
     bottomSheetTheme: BottomSheetThemeData(
       backgroundColor: surface,
       showDragHandle: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(SlRadius.xlarge)),
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(SlRadius.xlarge))),
+    ),
+    // The designs' bottom bar: a white strip where only the colour marks the chosen tab.
+    navigationBarTheme: NavigationBarThemeData(
+      backgroundColor: surface,
+      surfaceTintColor: surface,
+      indicatorColor: surface.withValues(alpha: 0),
+      overlayColor: WidgetStatePropertyAll(primary.withValues(alpha: 0.06)),
+      elevation: 3,
+      height: 64,
+      iconTheme: WidgetStateProperty.resolveWith(
+        (states) => IconThemeData(size: 24, color: states.contains(WidgetState.selected) ? primary : subtle),
+      ),
+      labelTextStyle: WidgetStateProperty.resolveWith(
+        (states) => textTheme.bodySmall?.copyWith(
+          fontSize: 11,
+          fontWeight: states.contains(WidgetState.selected) ? FontWeight.w600 : FontWeight.w400,
+          color: states.contains(WidgetState.selected) ? primary : subtle,
+        ),
       ),
     ),
+    // The tailor and rider designs mark a switch that is on in green.
+    switchTheme: switchColor == null
+        ? null
+        : SwitchThemeData(
+            thumbColor: WidgetStateProperty.resolveWith(
+              (states) => states.contains(WidgetState.selected) ? SlColors.onPrimary : null,
+            ),
+            trackColor: WidgetStateProperty.resolveWith(
+              (states) => states.contains(WidgetState.selected) ? switchColor : null,
+            ),
+          ),
     snackBarTheme: const SnackBarThemeData(behavior: SnackBarBehavior.floating),
   );
 }

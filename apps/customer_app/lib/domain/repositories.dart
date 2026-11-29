@@ -31,6 +31,14 @@ abstract interface class AuthRepository {
     String? phone,
     String? email,
   });
+  Future<CustomerUser> registerWithFirebase({
+    required String idToken,
+    required String fullName,
+    String? email,
+    String? password,
+    required bool acceptTerms,
+  });
+  Future<CustomerUser> firebasePhoneLogin(String idToken, {String? fullName, bool remember = true});
   Future<CustomerUser> verify(String identifier, String code);
   Future<void> resendCode(String identifier);
   Future<void> forgotPassword(String identifier);

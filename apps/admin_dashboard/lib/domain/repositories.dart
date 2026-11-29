@@ -5,6 +5,13 @@ import 'entities.dart';
 abstract interface class AuthRepository {
   Future<LoginOutcome> login(String identifier, String password, {required bool remember});
   Future<SessionUser> completeTwoFactor(String challenge, String code, {required bool remember});
+  Future<SessionUser> firebasePhoneLogin(
+    String idToken, {
+    String? adminEmail,
+    String? adminPassword,
+    bool remember = true,
+  });
+  Future<void> verifyPhoneFirebase(String idToken);
   Future<SessionUser?> restore();
   Future<SessionUser> currentUser();
   Future<void> logout({bool everywhere = false});

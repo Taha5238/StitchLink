@@ -327,7 +327,7 @@ class CampaignsPage extends StatelessWidget {
       tabs: const ModuleTabs(_tabs),
       actions: [
         FilledButton.icon(
-          icon: const Icon(Icons.add),
+          icon: const SlGlyph(Icons.add),
           label: const Text('Create Campaign'),
           onPressed: () => context.go('/notifications/broadcast'),
         ),
@@ -537,7 +537,7 @@ class _BroadcastPageState extends ConsumerState<BroadcastPage> {
                     const SizedBox(height: SlSpace.sm),
                     FilledButton.icon(
                       onPressed: ref.watch(actionProvider) ? null : _submit,
-                      icon: Icon(_schedule ? Icons.schedule_send : Icons.send),
+                      icon: SlGlyph(_schedule ? Icons.schedule_send : Icons.send),
                       label: Text(_schedule ? 'Schedule Campaign' : 'Send Broadcast'),
                     ),
                   ],
@@ -605,7 +605,7 @@ class ProvidersPage extends StatelessWidget {
   Widget build(BuildContext context) {
     Widget test(String channel, String label, String destination) => Builder(
       builder: (context) => OutlinedButton.icon(
-        icon: const Icon(Icons.send_outlined),
+        icon: const SlGlyph(Icons.send_outlined),
         label: Text('Send test $label'),
         onPressed: () => showFormDialog(
           context,

@@ -112,6 +112,7 @@ class _ReviewsPageState extends State<ReviewsPage> {
     title: 'Customer Reviews',
     children: [
       SlChoices<int>(
+        row: true,
         options: const {0: 'All', 5: '5 ★', 4: '4 ★', 3: '3 ★', 2: '2 ★', 1: '1 ★'},
         value: _rating,
         onChanged: (v) => setState(() => _rating = v),
@@ -170,7 +171,7 @@ class ReviewPage extends StatelessWidget {
               ],
               FilledButton.icon(
                 onPressed: () => context.push('/ratings/reviews/$reviewId/respond'),
-                icon: const Icon(Icons.reply),
+                icon: const SlGlyph(Icons.reply),
                 label: Text(r['response'] == null ? 'Respond' : 'Edit Response'),
               ),
             ],
@@ -189,7 +190,7 @@ class FeedbackPage extends StatelessWidget {
   Widget build(BuildContext context) => SlPage(
     title: 'Customer Feedback',
     children: [
-      const Icon(Icons.forum_outlined, size: 72, color: SlColors.primary),
+      const SlGlyph(Icons.forum_outlined, size: 72, color: SlColors.primary),
       const Text('What customers say about your stitching, quality and service.', textAlign: TextAlign.center),
       const Gap(),
       QueryView(
@@ -277,6 +278,7 @@ class _AnalyticsPageState extends State<AnalyticsPage> {
     title: 'Workshop Performance',
     children: [
       SlChoices<int>(
+        row: true,
         options: const {30: 'Last 30 Days', 90: 'Last 3 Months', 0: 'All Time'},
         value: _days,
         onChanged: (v) => setState(() => _days = v),
@@ -346,6 +348,7 @@ class _CompletionPageState extends State<CompletionPage> {
     title: 'Order Completion Statistics',
     children: [
       SlChoices<int>(
+        row: true,
         options: const {30: 'This Month', 90: 'Last 3 Months', 0: 'All Time'},
         value: _days,
         onChanged: (v) => setState(() => _days = v),
@@ -449,7 +452,7 @@ class InsightsPage extends StatelessWidget {
   Widget build(BuildContext context) => SlPage(
     title: 'Business Growth Insights',
     children: [
-      const Icon(Icons.trending_up, size: 72, color: SlColors.primary),
+      const SlGlyph(Icons.trending_up, size: 72, color: SlColors.primary),
       Text('Growth Insights', style: Theme.of(context).textTheme.headlineSmall, textAlign: TextAlign.center),
       const Text('Recommendations from your own numbers.', textAlign: TextAlign.center),
       const Gap(),

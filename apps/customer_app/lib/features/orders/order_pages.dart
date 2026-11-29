@@ -33,12 +33,12 @@ class _OrdersPageState extends State<OrdersPage> {
         IconButton(
           tooltip: 'Messages',
           onPressed: () => context.push('/chats'),
-          icon: const Icon(Icons.chat_bubble_outline),
+          icon: const SlGlyph(Icons.chat_bubble_outline),
         ),
         IconButton(
           tooltip: 'Notifications',
           onPressed: () => context.push('/notifications'),
-          icon: const Icon(Icons.notifications_none),
+          icon: const SlGlyph(Icons.notifications_none),
         ),
       ],
       onRefresh: () async => ref.read(dataVersionProvider.notifier).bump(),
@@ -50,12 +50,14 @@ class _OrdersPageState extends State<OrdersPage> {
         ),
         const Gap(),
         SlChoices<String>(
+          row: true,
           options: const {'': 'All', 'stitching': 'Stitching', 'alteration': 'Alteration'},
           value: _type,
           onChanged: (v) => setState(() => _type = v),
         ),
         const Gap(SlSpace.xs),
         SlChoices<String>(
+          row: true,
           options: const {'': 'Any Status', 'active': 'Active', 'completed': 'Completed', 'cancelled': 'Cancelled'},
           value: _group,
           onChanged: (v) => setState(() => _group = v),
@@ -147,7 +149,7 @@ class OrderDetailsPage extends StatelessWidget {
         Expanded(
           child: OutlinedButton.icon(
             onPressed: () => context.push('/orders/$orderId/support'),
-            icon: const Icon(Icons.headset_mic_outlined),
+            icon: const SlGlyph(Icons.headset_mic_outlined),
             label: const Text('Need Help?'),
           ),
         ),
@@ -240,7 +242,7 @@ class OrderDetailsPage extends StatelessWidget {
         if (unpaid) ...[
           FilledButton.icon(
             onPressed: () => startPayment(context, ref, orderId, '${order['payment_method']}'),
-            icon: const Icon(Icons.payment),
+            icon: const SlGlyph(Icons.payment),
             label: Text('Pay ${money(order['total'])}'),
           ),
           const Gap(),
@@ -381,7 +383,7 @@ class AssignmentPage extends StatelessWidget {
       }
       final waiting = status == 'awaiting_acceptance';
       return [
-        const Icon(Icons.hourglass_top, size: 80, color: SlColors.primary),
+        const SlGlyph(Icons.hourglass_top, size: 80, color: SlColors.primary),
         const Gap(),
         Text('Assigning a Tailor', style: Theme.of(context).textTheme.headlineSmall, textAlign: TextAlign.center),
         const Gap(SlSpace.xs),
@@ -592,7 +594,7 @@ class ReceiptPage extends StatelessWidget {
         Expanded(
           child: OutlinedButton.icon(
             onPressed: () => _download(context, ref, order),
-            icon: const Icon(Icons.download),
+            icon: const SlGlyph(Icons.download),
             label: const Text('Download PDF'),
           ),
         ),
@@ -605,7 +607,7 @@ class ReceiptPage extends StatelessWidget {
                   .read(deviceProvider)
                   .shareText('StitchLink order #${order['code']} — ${order['title']} — ${money(order['total'])}'),
             ),
-            icon: const Icon(Icons.share_outlined),
+            icon: const SlGlyph(Icons.share_outlined),
             label: const Text('Share Receipt'),
           ),
         ),

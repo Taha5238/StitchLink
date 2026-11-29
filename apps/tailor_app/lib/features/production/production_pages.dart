@@ -36,10 +36,19 @@ class ProductionPage extends ConsumerWidget {
                 minWidth: 90,
                 spacing: SlSpace.xs,
                 children: [
-                  Metric('In Production', '${d['in_production']}'),
-                  Metric('Ready for Pickup', '${d['ready']}'),
-                  Metric('Due Today', '${d['due_today']}'),
+                  Metric('In Production', '${d['in_production']}', icon: Icons.design_services_outlined, stacked: true),
+                  Metric('Ready for Pickup', '${d['ready']}', icon: Icons.check_circle_outline, stacked: true),
+                  Metric('Due Today', '${d['due_today']}', icon: Icons.schedule, stacked: true),
                 ],
+              ),
+              const Gap(),
+              SlBanner(
+                art: SlArtwork.mannequin,
+                artFirst: true,
+                title: 'Continue Your Stitching Work',
+                subtitle: 'Keep orders on track and meet deadlines.',
+                action: 'View Orders',
+                onPressed: () => context.go('/orders'),
               ),
               const SectionTitle("Today's Work"),
               if (today.isEmpty)
@@ -97,12 +106,16 @@ class _Confirm extends StatelessWidget {
       ],
     ),
     builder: (context, ref, order) => [
-      Icon(icon, size: 88, color: SlColors.primary),
+      Center(
+        child: icon == Icons.content_cut
+            ? const SlArt(SlArtwork.sewingMachine, height: 180)
+            : SlGlyph(icon, size: 88, color: SlColors.primary),
+      ),
       const Gap(),
       Text(question, style: Theme.of(context).textTheme.headlineSmall, textAlign: TextAlign.center),
       Text(message(order), textAlign: TextAlign.center),
       const Gap(),
-      OrderTile(order, onTap: () {}),
+      OrderTile.summary(order),
     ],
   );
 }
@@ -219,7 +232,7 @@ class _ProgressPageState extends ConsumerState<ProgressPage> {
             ),
       builder: (context, ref, order) => switch (_step) {
         0 => [
-          OrderTile(order, onTap: () {}),
+          OrderTile.summary(order),
           const Gap(),
           QueryView(
             Queries.production(widget.orderId),
@@ -258,7 +271,7 @@ class _ProgressPageState extends ConsumerState<ProgressPage> {
                   const Gap(),
                   OutlinedButton.icon(
                     onPressed: () => context.push('/orders/${widget.orderId}/quality'),
-                    icon: const Icon(Icons.verified_outlined),
+                    icon: const SlGlyph(Icons.verified_outlined),
                     label: const Text('Quality Inspection'),
                   ),
                 ],
@@ -394,10 +407,10 @@ class FinishingPage extends StatelessWidget {
     ),
     builder: (context, ref, order) => [
       const SlResult(title: 'Work Completed', message: 'Stitching and finishing for this order are complete.'),
-      OrderTile(order, onTap: () {}),
+      OrderTile.summary(order),
       for (final check in const ['Stitching Completed', 'Finishing Done', 'Quality Checked'])
         ListTile(
-          leading: const Icon(Icons.check_circle, color: SlColors.success),
+          leading: const SlGlyph(Icons.check_circle, color: SlColors.success),
           title: Text(check),
         ),
     ],

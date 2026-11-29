@@ -113,7 +113,7 @@ class _AccountEndFormState extends ConsumerState<_AccountEndForm> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Icon(Icons.delete_forever_outlined, size: 56, color: SlColors.error),
+        const SlGlyph(Icons.delete_forever_outlined, size: 56, color: SlColors.error),
         const Gap(),
         Text(
           widget.permanent ? 'Delete Your Account?' : 'Deactivate Account?',
@@ -245,7 +245,7 @@ Future<void> showSessionExpired(BuildContext context) => showSlSheet<void>(
     mainAxisSize: MainAxisSize.min,
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      const Icon(Icons.lock_clock_outlined, size: 64, color: SlColors.primary),
+      const SlGlyph(Icons.lock_clock_outlined, size: 64, color: SlColors.primary),
       const Gap(),
       Text('Session Expired', style: Theme.of(context).textTheme.headlineSmall, textAlign: TextAlign.center),
       const Gap(SlSpace.xs),
